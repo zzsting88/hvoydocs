@@ -1,0 +1,151 @@
+---
+title: "Manual CPM Bidding"
+sidebarTitle: "Manual CPM Bidding"
+mode: wide
+hidden: true
+searchable: false
+noindex: true
+robots: "noindex, nofollow"
+---
+
+import BiddingMenu from '/snippets/bidding-menu-en.mdx'
+
+<BiddingMenu />
+
+CPM stands for cost per thousand impressions. Hvoy compares bids from eligible sites to decide which ads to show. Your CPM bid sets the most you are willing to pay per 1,000 billable impressions.
+
+First, add funds to your Partner wallet and create a CPM campaign. When someone visits the homepage or a leaderboard, Hvoy checks which ads are eligible and ranks them by CPM bid. You pay only for impressions that pass visibility and quality checks.
+
+Winning a placement or loading a page is only the first step. At least 50% of the ad must remain visible on the user's screen for one continuous second. Clicks carry no extra charge.
+
+**Hvoy offers two bidding options.**
+
+- Automatic bidding works well if you prefer to avoid daily adjustments as auction prices change. Hvoy chooses placements and sets bids based on the strategy you select.
+- Manual bidding gives you more control if you have time to manage your campaigns regularly. You can change where and when your ads run and set or adjust a separate bid for each placement at any time.
+
+<div className="cpm-beta-note cpm-supplement">
+
+A note on automatic bidding
+
+1. Automatic bidding is still rolling out. If you don't see it when creating a campaign, [submit a ticket](https://www.hvoyai.com/partner/tickets) in the Partner dashboard to request access for your site. We process requests in the order we receive them.
+2. This guide covers the quick start and detailed setup for manual bidding. For automatic bidding, see [Automatic CPM Bidding](/en/docs/hvoyai/cpm-auto).
+
+</div>
+
+<h2 noAnchor className="cpm-step">Quick start</h2>
+
+Follow these steps to run your first CPM campaign.
+
+1. Make sure your Partner account has a site with an active Partner Pro subscription. Only Partner Pro sites can run CPM campaigns.
+2. In the Partner dashboard, check the monitoring page to make sure model checks are enabled for your site. Confirm that your site meets the quality requirements and appears on Hvoy's recommended API relay leaderboard.
+3. Check that your site profile is ready to display and that the landing page works.
+4. Open Wallet in the Partner dashboard, add funds, and check your available balance.
+5. Switch to the site you want to promote, open Advertising, and select Create campaign. If prompted, choose Manual bidding.
+6. Choose the placements you want to bid on. Set a separate CPM bid for each one, at or above the floor price shown.
+   - To start getting impressions quickly, try the recommended bid. It will often be enough to win an auction.
+   - The recommendation changes as competition changes. Review your bids regularly and adjust them to compete for more impressions.
+7. Set a total budget, daily budget, campaign dates, daily schedule, and landing page tracking as needed.
+8. Once you create the campaign, use the preview link to check how the ad looks. Previews are free. Test campaigns appear only through a preview link and never enter live auctions.
+9. After launch, check Overview and Impression details for impression opportunities, viewable impressions, billable impressions, clicks, and spend.
+
+<h2 noAnchor>Step-by-step setup</h2>
+
+<h3 noAnchor>1. Check your account and wallet</h3>
+
+Before you start, check that you meet these requirements.
+
+- You're signed in to the Partner dashboard and have at least one site on your account.
+- The site you want to promote has an active Partner Pro subscription.
+- Your site profile is ready to display and the landing page works.
+- Your Partner wallet has funds available.
+- Your site has access to CPM advertising. If you don't have access yet, the page will prompt you to submit a ticket.
+
+Open Wallet (钱包) in the Partner dashboard to see your wallet balance, available balance, pending CPM charges, total spend, top-up orders, and transaction history.
+
+![Partner wallet showing your balance, available funds, pending CPM charges, and top-up options](/assets/images/cpm/wallet.png)
+
+Here's how to read the wallet.
+
+- Wallet balance is the total amount in your Partner wallet. Partner Pro and CPM advertising share this balance.
+- Available balance is the amount you can still use for payments or ads.
+- Pending CPM charges are funds held for impressions awaiting confirmation. Creating a campaign does not reserve the full budget.
+- Transaction history shows top-ups, Partner Pro payments, CPM charges, refunds, compensation credits, and adjustments by administrators.
+
+To add funds, enter an amount, accept the agreement, and select Top up via Stripe (前往 Stripe 充值). Return to the wallet after payment. If your balance hasn't updated, select I’ve completed payment (我已完成充值) to refresh the payment status.
+
+<h3 noAnchor>2. Create a CPM campaign</h3>
+
+Open [Advertising](https://www.hvoyai.com/partner/cpm) (广告投放) in the Partner dashboard. Select Create campaign (创建计划). If you see a choice of bidding methods, select Manual bidding (手动出价).
+
+![CPM campaign form with site, placement, bid, and budget settings](/assets/images/cpm/create-campaign.png)
+
+Complete the form in order.
+
+- Campaign name helps you identify the campaign in your dashboard. Leave it blank to use a name generated by Hvoy.
+- Site is the site you want to promote.
+- Coverage defines where the ad can appear. Select a page, model group, and placement. The main placement currently available is `Top of search results`. By default, it covers every sort order for the model group.
+- CPM bid is the maximum you will pay for 1,000 billable impressions for that coverage option. The form shows the current floor price and recommended bid. Each bid must meet or exceed its floor price.
+- Total budget caps spend over the life of the campaign. Leave it blank for no total cap. You won't pay the full amount upfront.
+- Daily budget caps spend per calendar day. Leave it blank for no daily cap.
+- Campaign dates let you run the campaign indefinitely or set start and end times.
+- Daily schedule is optional. If you enable it, your ads can run only during the hours you specify.
+- Landing page tracking lets you append simple tracking parameters such as `aff=1233`. The site domain and original landing page path must stay the same.
+- Test campaign limits the ad to preview links. Test campaigns never enter live auctions or incur charges.
+
+You can add multiple coverage options to a campaign. Each enabled option competes only for matching impression opportunities and uses its own CPM bid. Disabling or removing an option stops it from entering new auctions. Its past impressions, clicks, and spend stay in your reports.
+
+<h3 noAnchor>3. Review campaign performance</h3>
+
+Open Overview in Advertising to see campaign status, budgets, viewable impressions, clicks, and spend across all CPM campaigns in your account.
+
+![Advertising overview showing campaign status, budgets, impressions, clicks, and spend](/assets/images/cpm/partner-overview.png)
+
+The amount of budget used includes both confirmed spend and pending charges. Your total budget sets a spending limit. Hvoy does not deduct it when you create the campaign.
+
+<h3 noAnchor>4. Manage your campaigns</h3>
+
+In Advertising, find the campaign you want to manage. The controls are in the upper right of its card.
+
+![Campaign list with controls for managing campaigns and coverage](/assets/images/cpm/campaigns.png)
+
+Use the controls for each campaign to manage delivery.
+
+- Select Details (详情) to see the delivery funnel, trends, a breakdown by coverage, the clearing price distribution, and the activity log.
+- Use Preview (预览) to generate a free link and check how your ad looks.
+- Edit campaign lets you change the budget, start and end times, whether the campaign runs indefinitely, the daily schedule, and landing page tracking.
+- Add coverage lets you target an additional page, model group, or placement.
+- Enable, disable, or remove a coverage option to control whether it enters auctions.
+- Adjust CPM bid changes the bid for a single coverage option. The new bid must meet or exceed the current floor price.
+- Adjust budget lets you change the total and daily budgets.
+- Select Start (投放) to launch a draft campaign. Use Pause (暂停) to stop delivery temporarily, Resume to restart it, or Archive (归档) to end the campaign.
+- Duplicate creates a new draft from the campaign.
+
+Common statuses include Draft, Scheduled, Running, Paused by user, Paused by administrator, Insufficient wallet balance, Partner Pro expired, Budget exhausted, Ended, and Archived.
+
+<h3 noAnchor>5. View campaign details</h3>
+
+Open the campaign's details to see how your ad performed and what affected delivery.
+
+![Campaign details showing the delivery funnel, performance trends, and a breakdown by coverage](/assets/images/cpm/campaign-detail.png)
+
+Each section answers a different question about your campaign.
+
+- Delivery funnel shows impression opportunities, viewable impressions, billable impressions, clicks, and spend.
+- The Trends chart shows how viewable impressions, billable impressions, and clicks change each day.
+- Coverage breaks down impressions, clicks, spend, status, and bids by coverage option.
+- Clearing price distribution shows anonymous price ranges to help you decide how much to bid. It keeps other bidders' identities private.
+- Exposure analysis explains why impressions may be low. Possible reasons include a low budget or wallet balance, an uncompetitive bid, a delivery window that hasn't started, a frequency cap, or a missing check for the selected model on your site.
+- Activity log records when you created, enabled, or paused the campaign and when you changed bids, budgets, or coverage.
+- Open Impression details to see the settlement status and diagnostics for each impression.
+
+<h3 noAnchor>6. Optimize your campaign</h3>
+
+Once your campaign is running, use the delivery funnel, trends, coverage breakdown, clearing price distribution, exposure analysis, and impression details to decide what to adjust.
+
+- Few impression opportunities. Check campaign and coverage status, Partner Pro, wallet balance, budget, campaign dates, daily schedule, and CPM bids. Exposure analysis can flag insufficient funds, low bids, scheduling limits, frequency caps, or missing model checks.
+- Plenty of opportunities but few viewable impressions. Your ad is winning placements, but users rarely see enough of it for long enough. Track viewable impressions, billable impressions, and viewability in Trends.
+- Plenty of viewable impressions but few clicks. Review clicks and the viewable click-through rate (vCTR). Check the site profile and make sure the landing page works. Clicks carry no extra CPM charge.
+- Spending close to the limit. Adjust the total budget, daily budget, or schedule, or pause coverage options you no longer need.
+- Bids too low to compete. Compare your bid with the recommended bid, current floor price, and anonymous clearing price distribution. Adjust the bid for the relevant coverage option, keeping it at or above the floor price.
+
+Changes to bids, budgets, campaign dates, daily schedules, or coverage apply only to new impression opportunities. Earlier impressions settle at the clearing price in effect when they occurred.

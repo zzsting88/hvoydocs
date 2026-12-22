@@ -3,6 +3,17 @@
   display: none;
 }
 
+/* Use the Hvoy main navigation colors for the current page only. */
+#sidebar .guide-menu a[aria-current="page"] {
+  background-color: var(--hvoy-surface-muted, #f3f4f6);
+  color: var(--hvoy-foreground, #0e0f0c);
+}
+
+#mobile-nav .guide-menu a[aria-current="page"] {
+  background-color: var(--hvoy-foreground, #0e0f0c);
+  color: var(--hvoy-background, #fff);
+}
+
 #content:has(> .guide-menu-source) {
   & > h2 { margin-block: 2em calc(2em / 3); }
   & > h3 { margin-block: 2.4em 0.6em; }
@@ -91,4 +102,66 @@
 
 #content > .cpm-auto-steps ~ * :is(a, code) {
   font-weight: inherit;
+}
+
+/* Only the six standalone articles have paired language links. */
+html[data-cpm-locale="en"] #navbar a.select-none:has(img.nav-logo)::after {
+  content: "Help Center";
+}
+
+html[data-cpm-locale] #navbar:has(.cpm-language) #localization-select-trigger {
+  display: none !important;
+}
+
+#navbar > .cpm-language {
+  position: absolute;
+  inset: 16px 96px auto auto;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: var(--tong-radius-pill);
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
+  font-size: 14px;
+  z-index: 60;
+}
+
+#navbar > .cpm-language:hover {
+  background: rgba(255,255,255,0.14);
+}
+
+#mobile-nav .cpm-language {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  #navbar > .cpm-language { display: none; }
+  html[data-cpm-locale] #mobile-nav a.select-none:has(img.nav-logo) {
+    min-width: 0;
+  }
+  html[data-cpm-locale] #mobile-nav a.select-none:has(img.nav-logo)::after {
+    content: none;
+  }
+  html[data-cpm-locale="en"] #navbar a.select-none:has(img.nav-logo)::after {
+    font-size: 18px;
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  html[data-cpm-locale] #navbar a.select-none:has(img.nav-logo) {
+    min-width: 0;
+    gap: 8px;
+  }
+  html[data-cpm-locale] #navbar img.nav-logo {
+    width: 82px !important;
+  }
+  html[data-cpm-locale] #navbar a.select-none:has(img.nav-logo)::after {
+    padding-left: 8px;
+  }
 }

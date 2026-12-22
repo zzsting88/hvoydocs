@@ -3,14 +3,57 @@
   const pages = new Set([
     "/cn/docs/hvoyai/cpm-manual",
     "/cn/docs/hvoyai/cpm-auto",
-    "/cn/docs/hvoyai/cpm-billing"
+    "/cn/docs/hvoyai/cpm-billing",
+    "/en/docs/hvoyai/cpm-manual",
+    "/en/docs/hvoyai/cpm-auto",
+    "/en/docs/hvoyai/cpm-billing"
   ]);
   if (!pages.has(location.pathname.replace(/\/$/, ""))) return;
+
+  // Mintlify excludes these unlisted pages from its locale picker.
+  function syncGuideLanguage(path, active) {
+    const english = path.startsWith("/en/");
+    const root = document.documentElement;
+    if (!active) {
+      if (!root.dataset.cpmLocale) return;
+      delete root.dataset.cpmLocale;
+      document.querySelectorAll(".cpm-language").forEach(link => link.remove());
+      return;
+    }
+    const lang = english ? "en" : "zh-CN";
+    root.dataset.cpmLocale = lang;
+    root.lang = lang;
+    const other = (english ? "/cn" : "/en") + path.slice(3);
+    const hash = ["#display", "#billing", "#faq"].includes(location.hash) ? location.hash : "";
+    for (const parent of document.querySelectorAll("#navbar, #mobile-nav #navigation-items")) {
+      let link = parent.id === "navbar" ? parent.querySelector(":scope > .cpm-language") : parent.parentElement.querySelector(":scope > .cpm-language");
+      if (!link) {
+        link = document.createElement("a");
+        link.className = "cpm-language";
+        if (parent.id === "navbar") parent.append(link);
+        else parent.before(link);
+      }
+      link.href = other + hash;
+      link.hreflang = link.lang = english ? "zh-CN" : "en";
+      const label = english ? "简体中文" : "English";
+      if (link.textContent !== label) link.textContent = label;
+    }
+    if (english) {
+      document.querySelectorAll(".inline-local-search-input").forEach(input => {
+        input.placeholder = "Search help articles";
+      });
+      document.querySelectorAll(".local-search-empty").forEach(message => {
+        if (message.textContent === "没有找到匹配教程") message.textContent = "No results found";
+        if (message.textContent === "请输入标题或正文关键词") message.textContent = "Enter a search term";
+      });
+    }
+  }
 
   // Only the standalone articles supply a menu. Keep their links out of the public index.
   function syncGuideMenu() {
     const source = document.querySelector("#content .guide-menu-source");
     const path = location.pathname.replace(/\/$/, "");
+    syncGuideLanguage(path, Boolean(source) && pages.has(path));
     document.querySelectorAll("#sidebar #navigation-items, #mobile-nav #navigation-items").forEach(function (items) {
       const current = items.querySelector(":scope > .guide-menu");
       if (!source) {
@@ -54,6 +97,7 @@
 
   function boot() {
     syncGuideMenu();
+    window.addEventListener("hashchange", syncGuideMenu);
     const observer = new MutationObserver(syncGuideMenu);
     observer.observe(document.body, { childList: true, subtree: true });
   }

@@ -1,0 +1,213 @@
+---
+title: "Ad Delivery and Billing"
+sidebarTitle: "Ad Delivery and Billing"
+mode: wide
+hidden: true
+searchable: false
+noindex: true
+robots: "noindex, nofollow"
+---
+
+import BiddingMenu from '/snippets/bidding-menu-en.mdx'
+
+<BiddingMenu />
+
+<div className="cpm-billing-links" role="navigation" aria-label="Quick links">
+  <span>Quick links</span>
+  <a href="#display">Ad delivery</a>
+  <a href="#billing">Billing</a>
+  <a href="#faq">FAQ</a>
+</div>
+
+<h2 noAnchor className="cpm-step" id="display">1. How ad delivery works</h2>
+
+<h3 noAnchor>What is ad coverage?</h3>
+
+Coverage determines which impression opportunities your CPM campaign can compete for. Each coverage option typically combines a page, a model group, and an ad placement. One example is “Leaderboard / GPT-5.5 / Top of search results.”
+
+The main placement currently available to Partners is `Top of search results`. When you create a campaign, you can select multiple coverage options and set a separate CPM bid for each one. Each option competes in its own auction, and Hvoy tracks its impressions and spend separately.
+
+<h3 noAnchor>Which ads qualify for an auction?</h3>
+
+Whenever an ad slot becomes available, Hvoy checks each coverage option. It qualifies only if all of the following conditions are met.
+
+- The campaign can run and the coverage option is enabled.
+- Your site and Partner account are in good standing.
+- Your site has an active Partner Pro subscription.
+- Your Partner wallet has enough available funds to reserve the cost of the impression.
+- The campaign has not reached any daily or total budget limit you set.
+- The current date and time fall within the campaign dates and daily schedule.
+- Your CPM bid is greater than zero and meets or exceeds the floor price for that coverage option.
+- Your site profile and landing page are ready to use.
+- Your ad meets the platform’s quality requirements.
+
+To help diagnose delivery issues, Hvoy records why an ad did not qualify. Visitors cannot see advertisers’ wallet details, competing bids, or the platform’s internal quality checks.
+
+<h3 noAnchor>How ranking and clearing prices work</h3>
+
+Live traffic uses manual CPM bids only. Automatic bidding, oCPM, Nobid, CPC, and CPA are unsupported for live traffic.
+
+For each placement, Hvoy ranks eligible ads from highest to lowest CPM bid. It breaks ties by creation time, then by campaign ID if the creation times also match. This keeps the ranking consistent and reproducible.
+
+Hvoy uses a generalized second-price auction to calculate the clearing price, also called the actual CPM.
+
+```text
+Actual CPM = min(your bid, max(floor price, next highest valid bid from another site + ¥0.01))
+```
+
+- If you bid ¥100 CPM, the next site bids ¥80 CPM, and the floor price is ¥75 CPM, your actual CPM is ¥80.01.
+- If you bid ¥100 CPM and the next bid falls below the ¥75 CPM floor, your actual CPM is ¥75.
+- If yours is the only eligible ad, you pay the floor price.
+- Your actual CPM never exceeds your bid.
+
+A site can appear only once per page view. If several campaigns or coverage options qualify for the same site, only its highest valid bid counts toward the ranking. Your other bids cannot drive up your own clearing price. Hvoy also limits repeated appearances by the same advertiser on a single page.
+
+If no ads qualify, the page shows no sponsored placement and no one is charged.
+
+<h3 noAnchor>What counts as a viewable impression?</h3>
+
+An ad can pass through several stages between selection and billing.
+
+| Stage | What happens | Charge |
+|---|---|---|
+| Impression opportunity | Hvoy selects your ad for a spot on the page. | None |
+| Viewable impression | The ad meets the visibility requirements. | Pending checks |
+| Billable impression | The impression passes budget, quality, and settlement checks. | Yes |
+| Charged | The charge appears in your wallet history. | Already paid |
+| Invalid impression | Hvoy finds the impression invalid before or after settlement. | No charge or a refund |
+
+For a standard sponsored ad with text and images, the following rules apply.
+
+- At least 50% of the ad must be visible on the user’s screen.
+- That visibility must last for at least 1,000 milliseconds (1 second) without interruption.
+- The impression must come from a genuine, verifiable browsing session.
+- If Hvoy cannot reliably verify visibility, it records only an impression opportunity and you pay nothing.
+
+Ad previews, test campaigns, and impressions or clicks on organic recommendations never incur CPM charges.
+
+<h2 noAnchor className="cpm-step" id="billing">2. How billing works</h2>
+
+You pay only for confirmed billable impressions. Clicks carry no extra charge.
+
+```text
+Cost per impression = actual CPM / 1000
+```
+
+At an actual CPM of ¥75, the costs break down as follows.
+
+- 1,000 billable impressions cost ¥75.
+- One billable impression costs ¥0.075. Hvoy adds this amount to the settlement batch.
+- Hvoy combines fractions of ¥0.01 in the batch so that even these small amounts count toward the total.
+
+Here’s how each impression affects your budget and Partner wallet.
+
+1. When an impression opportunity arises, Hvoy checks the campaign status, budget, wallet balance, and ad quality.
+2. If the ad passes these checks, it can compete for the placement.
+3. Once the ad meets the visibility requirements, the charge enters pending status.
+4. When Hvoy confirms the impression is valid, it deducts the charge from your wallet and records the transaction in your wallet history.
+5. Invalid impressions incur no charge. If Hvoy finds an invalid impression after settlement, it credits your wallet with a refund or compensation.
+
+Each impression settles at the clearing price in effect when it occurred. Changes to bids or floor prices and pauses in delivery do not change the cost of earlier impressions. Valid impressions from before a pause can still settle after the pause.
+
+Daily budgets, reporting dates, and settlement dates all use the same calendar day boundaries.
+
+<h3 noAnchor>How Hvoy protects your budget and ad quality</h3>
+
+Hvoy checks quality during ad delivery, display, and settlement to help you spend your budget on genuine, viewable impressions.
+
+- Hvoy limits how often people see the same ad to avoid excessive repetition.
+- A campaign automatically stops competing for new impressions if the remaining budget or wallet balance is too low, the campaign is outside its schedule, or its status prevents delivery.
+- If Hvoy cannot reliably verify impression quality, it takes a cautious approach to billing to protect your budget.
+- Reports show impression opportunities, viewable impressions, and billable impressions separately so you can see which impressions you paid for.
+
+<h3 noAnchor>Protection against attacks and invalid traffic</h3>
+
+Hvoy checks traffic quality during delivery, display, settlement, and subsequent reviews to protect advertisers and the platform.
+
+- Only genuine, viewable impressions that meet the platform’s quality standards qualify for billing.
+- You never pay twice for the same impression.
+- Hvoy screens out impressions that fail quality checks before final settlement.
+- If an impression fails a later review, Hvoy credits your wallet with a refund or compensation.
+- Hvoy continues to improve these checks to reduce the risk of spending your budget on invalid traffic.
+
+These measures help you control costs, verify charges, and assess campaign performance. Hvoy keeps its specific safeguards private to preserve their effectiveness.
+
+<h3 noAnchor>How to read your campaign reports</h3>
+
+The campaign details page shows the following metrics.
+
+- **Impression opportunities** count how often your ad wins a placement. Winning alone incurs no charge.
+- **Viewable impressions** count how often your ad meets the visibility requirements.
+- **Billable impressions** count the impressions Hvoy has confirmed for billing.
+- **Clicks** count how often users click your ad to open the landing page.
+- **Viewable click-through rate (vCTR)** equals clicks divided by viewable impressions.
+- **Viewability rate** equals viewable impressions divided by impression opportunities.
+- **Average CPM** equals spend for the selected period divided by billable impressions for that period, multiplied by 1,000.
+- **Spend** is the total amount of confirmed charges.
+- **Refunds** are amounts previously charged and returned to your wallet.
+
+Your reports show your own campaign data, an anonymous distribution of clearing prices, and quality diagnostics. Partners cannot see competitors’ identities, exact bids, wallet balances, or the platform’s internal quality checks.
+
+<h3 noAnchor>Troubleshooting low impressions</h3>
+
+If your campaign gets few or no impressions, check these items in order.
+
+| Check | Possible cause | What to do |
+|---|---|---|
+| Campaign status | The campaign is a draft, scheduled, paused, out of budget, ended, or archived. | Check the status in campaign management and confirm the campaign can run. |
+| Coverage | The coverage option is disabled or deleted. | Enable it or add the correct page, model group, and placement. |
+| Partner Pro | Your site’s subscription has expired. | Renew Partner Pro to resume delivery. |
+| Wallet balance | Your available balance is too low. | Add funds and wait for your balance to update. |
+| Budget | The campaign reached its total or daily limit. | Adjust the budget or wait for the daily limit to reset on the next calendar day. |
+| Schedule | The current date or time is outside your schedule. | Check your campaign dates and daily time windows. |
+| CPM bid | The bid is below the current floor price or too low to compete. | Bid at least the floor price. Review the recommended bid and the distribution of clearing prices. |
+| Site settings | Your site profile or landing page is unavailable. | Check the site profile, landing page, and tracking parameters. |
+| Quality checks | The impression did not meet the platform’s quality requirements. | Review the diagnostics in Exposure analysis and Impression details. |
+
+Low impressions can occur even when the system is working normally. Campaign and coverage status, budget, wallet balance, schedule, bids, site settings, and quality checks all affect how many opportunities, viewable impressions, and billable impressions your campaign receives.
+
+<h2 noAnchor className="cpm-step" id="faq">3. Frequently asked questions</h2>
+
+<h3 noAnchor>Will I always pay my full CPM bid?</h3>
+
+No. Your bid is the most you’re willing to pay for 1,000 billable impressions. The floor price and the next highest valid bid from another site usually determine your actual CPM. It never exceeds your bid.
+
+<h3 noAnchor>Why do impression opportunities, viewable impressions, and billable impressions differ?</h3>
+
+An opportunity means your ad won a placement. A viewable impression means it met the visibility requirements. A billable impression also passed the budget and quality checks. You pay only for billable impressions.
+
+<h3 noAnchor>Do clicks cost extra?</h3>
+
+No. Hvoy uses clicks to measure performance. CPM charges apply only to billable impressions.
+
+<h3 noAnchor>Why does my campaign show an insufficient wallet balance?</h3>
+
+Your available balance cannot cover the amount Hvoy needs to reserve for new impressions. Once you add funds, eligible campaigns and coverage options can resume delivery.
+
+<h3 noAnchor>Why do I see pending charges?</h3>
+
+When your ad wins a placement and becomes viewable, Hvoy temporarily reserves the amount in your wallet. Hvoy charges you only after it confirms the impression is valid. It releases the hold if the impression is invalid.
+
+<h3 noAnchor>Do test campaigns cost money?</h3>
+
+No. Test campaigns are for previews only. They do not enter live auctions or incur charges.
+
+<h3 noAnchor>Why did I receive a refund or compensation?</h3>
+
+Hvoy continues to review impression quality after settlement. If a review finds that an impression did not qualify for billing, Hvoy returns the amount to your wallet. The credit usually appears as a refund or compensation in your wallet history.
+
+<h3 noAnchor>Can a budget or bid change affect earlier impressions?</h3>
+
+No. Each impression settles at the clearing price in effect when it occurred. Changes to bids, floor prices, or campaign status affect only future opportunities.
+
+<h3 noAnchor>Can I still see charges after pausing a campaign?</h3>
+
+Yes. A paused campaign stops competing for new impressions, but valid impressions from before the pause can still settle at their original prices.
+
+<h3 noAnchor>How do the total and daily budgets differ?</h3>
+
+The total budget caps spending across the entire campaign. The daily budget caps spending for one calendar day. Setting a budget does not trigger an upfront deduction. You pay as Hvoy confirms billable impressions.
+
+<h3 noAnchor>Why do my report and wallet history update at different times?</h3>
+
+Impressions first appear as pending charges. Hvoy confirms each impression before deducting the charge and recording the transaction. As a result, pending charges, confirmed spend, and wallet history may briefly show different amounts.
