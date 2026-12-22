@@ -10,33 +10,57 @@
   ]);
   if (!pages.has(location.pathname.replace(/\/$/, ""))) return;
 
-  // Mintlify excludes these unlisted pages from its locale picker.
-  function syncGuideLanguage(path, active) {
-    const english = path.startsWith("/en/");
-    const root = document.documentElement;
-    if (!active) {
-      if (!root.dataset.cpmLocale) return;
-      delete root.dataset.cpmLocale;
-      document.querySelectorAll(".cpm-language").forEach(link => link.remove());
+  // Mintlify cannot pair articles that are excluded from the public navigation.
+  // Keep its dropdown and map only these articles by their shared URL suffix.
+  function switchGuideLanguage(event) {
+    const path = location.pathname.replace(/\/$/, "");
+    if (!pages.has(path) || !document.querySelector("#content .guide-menu-source")) return;
+    const item = event.target.closest("#localization-select-content [role=menuitem]");
+    if (!item) return;
+    const lang = item.id === "localization-select-item-en" ? "en" :
+      item.id === "localization-select-item-cn" ? "cn" : null;
+    if (!lang) return;
+    if (event.type === "keydown" && !["Enter", " "].includes(event.key)) return;
+    const target = "/" + lang + path.slice(3);
+    if (!pages.has(target)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (target === path) {
+      document.querySelector('#localization-select-trigger[aria-expanded="true"]')?.click();
       return;
     }
-    const lang = english ? "en" : "zh-CN";
-    root.dataset.cpmLocale = lang;
-    root.lang = lang;
-    const other = (english ? "/cn" : "/en") + path.slice(3);
-    const hash = ["#display", "#billing", "#faq"].includes(location.hash) ? location.hash : "";
-    for (const parent of document.querySelectorAll("#navbar, #mobile-nav #navigation-items")) {
-      let link = parent.id === "navbar" ? parent.querySelector(":scope > .cpm-language") : parent.parentElement.querySelector(":scope > .cpm-language");
-      if (!link) {
-        link = document.createElement("a");
-        link.className = "cpm-language";
-        if (parent.id === "navbar") parent.append(link);
-        else parent.before(link);
+    location.assign(target + location.search + location.hash);
+  }
+
+  function syncGuideLanguage(path, active) {
+    const root = document.documentElement;
+    if (!active) {
+      delete root.dataset.cpmLocale;
+      return;
+    }
+    const english = path.startsWith("/en/");
+    root.dataset.cpmLocale = root.lang = english ? "en" : "zh-CN";
+    const label = english ? "English" : "简体中文";
+    document.querySelectorAll("#localization-select-trigger > span").forEach(span => {
+      if (span.textContent !== label) span.textContent = label;
+    });
+    const menu = document.getElementById("localization-select-content");
+    if (menu) {
+      const selected = menu.querySelector(english ? "#localization-select-item-en" : "#localization-select-item-cn");
+      const check = menu.querySelector('[role="menuitem"] > svg');
+      for (const option of menu.querySelectorAll("#localization-select-item-en, #localization-select-item-cn")) {
+        const current = option === selected;
+        option.removeAttribute("data-disabled");
+        option.setAttribute("aria-disabled", "false");
+        option.setAttribute("aria-selected", String(current));
+        option.dataset.selected = String(current);
+        const text = option.querySelector("p");
+        text?.classList.toggle("text-primary", current);
+        text?.classList.toggle("dark:text-primary-light", current);
+        text?.classList.toggle("text-gray-800", !current);
+        text?.classList.toggle("dark:text-gray-300", !current);
       }
-      link.href = other + hash;
-      link.hreflang = link.lang = english ? "zh-CN" : "en";
-      const label = english ? "简体中文" : "English";
-      if (link.textContent !== label) link.textContent = label;
+      if (selected && check && check.parentNode !== selected) selected.append(check);
     }
     if (english) {
       document.querySelectorAll(".inline-local-search-input").forEach(input => {
@@ -97,7 +121,8 @@
 
   function boot() {
     syncGuideMenu();
-    window.addEventListener("hashchange", syncGuideMenu);
+    document.addEventListener("click", switchGuideLanguage, true);
+    document.addEventListener("keydown", switchGuideLanguage, true);
     const observer = new MutationObserver(syncGuideMenu);
     observer.observe(document.body, { childList: true, subtree: true });
   }
