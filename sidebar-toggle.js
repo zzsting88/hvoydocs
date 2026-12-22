@@ -2,6 +2,27 @@
   const STORAGE_KEY = "hvoy-docs-sidebar-collapsed";
   const BUTTON_ID = "sidebar-collapse-toggle";
 
+  function positionToggle() {
+    const sidebar = document.getElementById("sidebar");
+    const button = document.getElementById(BUTTON_ID);
+    if (!sidebar || !button || !sidebar.offsetWidth) return;
+    // Layout offsets ignore the sidebar's slide animation, even on a quick reopen.
+    let right = sidebar.offsetWidth;
+    for (let node = sidebar; node; node = node.offsetParent) {
+      right += node.offsetLeft;
+    }
+    button.style.setProperty("--sidebar-toggle-left", right - button.offsetWidth / 2 + "px");
+  }
+
+  function labelToggle(button, collapsed) {
+    const label = location.pathname.startsWith("/en/")
+      ? (collapsed ? "Expand sidebar" : "Collapse sidebar")
+      : (collapsed ? "展开左侧导航" : "收起左侧导航");
+    if (button.title === label) return;
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
   function setCollapsed(collapsed) {
     document.documentElement.dataset.sidebarCollapsed = collapsed ? "true" : "false";
     try {
@@ -11,8 +32,8 @@
     const button = document.getElementById(BUTTON_ID);
     if (button) {
       button.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      button.setAttribute("aria-label", collapsed ? "展开左侧导航" : "收起左侧导航");
-      button.title = collapsed ? "展开左侧导航" : "收起左侧导航";
+      labelToggle(button, collapsed);
+      positionToggle();
     }
   }
 
@@ -26,7 +47,12 @@
 
   function ensureToggle() {
     const sidebar = document.getElementById("sidebar");
-    if (!sidebar || document.getElementById(BUTTON_ID)) return;
+    if (!sidebar) return;
+    const existing = document.getElementById(BUTTON_ID);
+    if (existing) {
+      labelToggle(existing, document.documentElement.dataset.sidebarCollapsed === "true");
+      return;
+    }
 
     const button = document.createElement("button");
     button.id = BUTTON_ID;
@@ -38,6 +64,7 @@
 
     document.body.appendChild(button);
     setCollapsed(getInitialCollapsed());
+    window.addEventListener("resize", positionToggle, { passive: true });
   }
 
   function copyText(text) {
@@ -75,11 +102,31 @@
     });
   }
 
+  function linkGuideHome() {
+    // Keep the Hvoy logo linked to the main site and the help title linked to the guide index.
+    const logo = document.querySelector("#navbar a.select-none:has(img.nav-logo)");
+    if (!logo) return;
+    const english = location.pathname.startsWith("/en/");
+    const home = english ? "/en/docs/get-started/guides" : "/cn/docs/get-started/guides";
+    let link = logo.nextElementSibling;
+    if (!link?.classList.contains("guide-home-link")) {
+      link = document.createElement("a");
+      link.className = "guide-home-link";
+      logo.after(link);
+    }
+    if (link.pathname !== home) link.href = home;
+    const label = english ? "Help Center" : "帮助中心";
+    if (link.textContent !== label) link.textContent = label;
+    link.title = english ? "Back to the Help Center" : "返回帮助中心首页";
+  }
+
   function boot() {
     ensureToggle();
+    linkGuideHome();
     bindCopyButtons();
     const observer = new MutationObserver(function () {
       ensureToggle();
+      linkGuideHome();
       bindCopyButtons();
     });
     observer.observe(document.body, { childList: true, subtree: true });

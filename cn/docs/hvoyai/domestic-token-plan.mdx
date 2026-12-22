@@ -1,0 +1,130 @@
+---
+title: "国产模型 Token Plan 对比"
+sidebarTitle: "国产模型Token Plan"
+description: "对比国产模型、官方 API、Token Plan、Coding Plan 和资源包，帮助用户选择适合自己的接入方案"
+mode: wide
+---
+
+更新时间：2026-07-13
+
+<div className="token-plan-hero">
+  <div>
+    <div className="token-plan-eyebrow">国产模型选型</div>
+    <h2 noAnchor>先判断用途，再比较价格和套餐。</h2>
+    <p>这个页面把国产模型平台、API Key 获取方式、Base URL、计费方案、适用场景和关键提醒放在一起。用户可以先确认自己要做普通 API 接入、编程工具使用、团队额度管理，还是企业级生产链路，再去选择模型和 Token Plan。</p>
+  </div>
+  <div className="token-plan-stat-grid">
+    <div>
+      <strong>9</strong>
+      <span>已整理平台</span>
+    </div>
+    <div>
+      <strong>4</strong>
+      <span>方案类型</span>
+    </div>
+    <div>
+      <strong>官方</strong>
+      <span>价格源优先</span>
+    </div>
+    <div>
+      <strong>hvoy</strong>
+      <span>探测数据补充</span>
+    </div>
+  </div>
+</div>
+
+<h2 noAnchor>适合谁看</h2>
+
+<div className="token-plan-flow">
+  <div>
+    <span>个人开发者</span>
+    <p>先用按量 API 或免费 Key 小流量试跑，确认模型、延迟和成本后再买资源包。</p>
+  </div>
+  <div>
+    <span>编程工具用户</span>
+    <p>优先看 Coding Plan 或 Token Plan，但不要把编程套餐当普通后端 API 长期转发。</p>
+  </div>
+  <div>
+    <span>团队和企业</span>
+    <p>把预算、并发、合规、日志策略和 SLA 一起看，不只比较单价。</p>
+  </div>
+</div>
+
+<h2 noAnchor>先选方案</h2>
+
+| 方案 | 适合用途 | 计费方式 | 优点 | 限制/风险 | 建议 |
+| --- | --- | --- | --- | --- | --- |
+| 按量付费 API | 自建网站、App、机器人、脚本自动化、批处理 | 输入 token + 输出 token 计费，部分平台区分缓存命中 | 最通用，可小额试跑 | 单价会变，高调用量可能比套餐贵 | 最推荐作为第一步 |
+| Token Plan / 资源包 | 多人内部使用、调用量稳定、希望提前锁定预算 | 预购额度或套餐，可能有专属 Key / Base URL | 预算可控，适合团队分摊 | 额度可能过期，适用模型和工具有限制 | 中等调用量后再买 |
+| Coding Plan | Claude Code、Cursor、Codex、Qwen Code 等编程工具 | 面向编程工具的订阅或额度，常有专属 Key | 更适合写代码场景 | 通常不能用于自建应用后端或普通 API 转发 | 只给编程场景用 |
+| 企业合同 / 专属部署 | 高并发、合规、私有数据、SLA、专属版本 | 合同价、专属实例、私有化或混合云 | 稳定性、数据隔离、审计和支持更强 | 成本和采购周期更高 | 适合生产核心链路 |
+
+<h2 noAnchor>平台总览</h2>
+
+| 平台 | 主要可用模型 / 入口 | 适合场景 | 订阅 / 计费方案 | Base URL / 接入入口 | 关键提醒 |
+| --- | --- | --- | --- | --- | --- |
+| 阿里云百炼 Model Studio | Qwen、DeepSeek、GLM 等统一入口 | 一个 Key 调多个国产 / 开源模型，企业上云或统一账单 | 按量付费、Token Plan、Coding Plan | `https://dashscope.aliyuncs.com/compatible-mode/v1` | 按量 API Key、Token Plan、Coding Plan 的 Key 和 Base URL 不一定互通。 |
+| 智谱 BigModel | GLM 系列、Embedding、图像 / 多模态等 | 使用 GLM 官方能力或智谱生态工具 | 通常按量计费，部分 Coding Plan / 套餐需单独购买 | `https://open.bigmodel.cn/api/paas/v4/` | Coding Plan 通常只覆盖指定编程工具，不等同于普通 API 额度。 |
+| DeepSeek 开放平台 | DeepSeek Chat / Reasoner / V 系列等 | 直接接 DeepSeek 官方模型 | 按量计费，区分输入 / 输出 token，部分价格区分缓存命中 | `https://api.deepseek.com` | 不同兼容客户端可能要把 Base URL 写成 `/v1` 结尾。 |
+| Moonshot / Kimi 开放平台 | Kimi / Moonshot 系列 | 长文本、中文内容处理、Kimi 生态接入 | 按量计费，以官方价格页和账户余额为准 | `https://api.moonshot.cn/v1` | Kimi API 通常按 OpenAI-compatible 方式接入。 |
+| 火山方舟 Ark | 豆包、DeepSeek、GLM、Qwen 等多模型入口 | 字节云生态、企业治理、统一管理多个模型 Endpoint | 按量计费，也可能有资源包、专属实例或限时免费额度 | `https://ark.cn-beijing.volces.com/api/v3` | 常用 endpoint_id 或模型接入点概念，接入时要记录清楚。 |
+| 百度智能云千帆 | ERNIE / 文心、DeepSeek、Qwen、GLM 等 | 百度云生态、政企合规、千帆应用 / 知识库能力 | 按量计费，资源包 / 套餐以千帆价格页为准 | `https://qianfan.baidubce.com/v2` | OpenAI-compatible 接口和百度云 AK/SK 鉴权接口并存。 |
+| 腾讯云混元 | Hunyuan 系列 | 腾讯云生态、微信 / 企微 / 腾讯云服务集成 | 按量计费，资源包 / 免费额度以腾讯云价格页为准 | `https://api.hunyuan.cloud.tencent.com/v1` | 签名鉴权和 OpenAI-compatible 鉴权并存，开发时不要混用。 |
+| 硅基流动 SiliconFlow | DeepSeek、Qwen、GLM、Kimi、开源模型聚合 | 低门槛试多个开源 / 国产模型，个人开发或快速原型 | 按量计费、充值余额，部分模型可能免费或有优惠 | `https://api.siliconflow.cn/v1` | 聚合平台适合快速试验，生产环境要确认 SLA、数据策略和版本稳定性。 |
+| MiniMax 开放平台 | MiniMax 文本、多模态、语音等 | 文本、语音、角色对话、多模态组合 | 按量计费，具体以平台价格页为准 | `https://api.minimax.chat/v1` | 部分接口会同时用到 Group ID 和 API Key。 |
+
+<h2 noAnchor>接入前要准备</h2>
+
+<div className="token-plan-checklist">
+  <div>
+    <span>账号与主体</span>
+    <p>手机号、邮箱、个人实名 / 企业认证、管理员、营业执照。</p>
+  </div>
+  <div>
+    <span>支付与预算</span>
+    <p>支付方式、充值余额、月预算、发票抬头、成本中心和预算告警。</p>
+  </div>
+  <div>
+    <span>业务场景</span>
+    <p>聊天助手、知识库问答、代码助手、批处理、客服、内容生成。</p>
+  </div>
+  <div>
+    <span>调用规模</span>
+    <p>每月请求数、平均输入 / 输出 token、高峰 QPS、并发和超时策略。</p>
+  </div>
+  <div>
+    <span>模型能力</span>
+    <p>长上下文、推理、联网、工具调用、多模态、Embedding、语音。</p>
+  </div>
+  <div>
+    <span>数据合规</span>
+    <p>是否含个人信息、客户资料、合同、源代码、财务数据等敏感内容。</p>
+  </div>
+</div>
+
+<h2 noAnchor>官方来源入口</h2>
+
+价格、免费额度和套餐范围可能调整。购买前，请在下方官方页面核对最新信息。
+
+| 平台 | 官方资料 |
+| --- | --- |
+| 阿里云百炼 Model Studio | [获取 API Key](https://help.aliyun.com/zh/model-studio/get-api-key)、[模型列表](https://help.aliyun.com/zh/model-studio/models)、[模型价格](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| 智谱 BigModel | [快速开始](https://docs.bigmodel.cn/cn/guide/start/quick-start)、[价格页](https://bigmodel.cn/pricing)、[Coding Plan FAQ](https://docs.bigmodel.cn/cn/coding-plan/faq) |
+| DeepSeek 开放平台 | [API 文档](https://api-docs.deepseek.com/zh-cn/api/deepseek-api/)、[价格说明](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) |
+| Moonshot / Kimi 开放平台 | [开始使用 Kimi API](https://platform.moonshot.cn/docs/guide/start-using-kimi-api)、[价格说明](https://platform.moonshot.cn/docs/pricing/chat) |
+| 火山方舟 Ark | [方舟文档](https://www.volcengine.com/docs/82379)、[价格说明](https://www.volcengine.com/docs/82379/1099522) |
+| 百度智能云千帆 | [千帆文档](https://cloud.baidu.com/doc/qianfan/index.html) |
+| 腾讯云混元 | [混元文档](https://cloud.tencent.com/document/product/1729) |
+| 硅基流动 SiliconFlow | [使用文档](https://docs.siliconflow.cn/cn/userguide/introduction) |
+| MiniMax 开放平台 | [接入指南](https://platform.minimaxi.com/document/guides/chat-model/pro) |
+
+<div className="token-plan-actions">
+  <a href="https://www.hvoyai.com/leaderboard">看 hvoy 模型榜单</a>
+  <a href="https://www.hvoyai.com/model-select">去模型择优</a>
+  <a href="https://www.hvoyai.com/free-tokens/api-keys">领取免费 API Key</a>
+</div>
+
+<div className="doc-support-footer">
+  <span>还有疑问？</span>
+  <a href="/cn/docs/get-started/help">获取支持</a>
+</div>

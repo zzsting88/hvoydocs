@@ -101,14 +101,16 @@ a.select-none:has(img.nav-logo) {
   min-width: 264px;
 }
 
-a.select-none:has(img.nav-logo)::after {
-  content: "帮助中心";
+#navbar a.select-none:has(img.nav-logo) { min-width: 0; }
+
+#navbar .guide-home-link {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   min-height: 32px;
   padding-left: 18px;
   border-left: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  color: #ffffff !important;
   font-size: 24px;
   line-height: 1;
   font-weight: 800;
@@ -155,7 +157,7 @@ div:has(> .nav-tabs) {
 #search-bar-entry-mobile,
 #assistant-entry,
 #assistant-entry-mobile,
-#localization-select-trigger {
+#navbar #localization-select-trigger {
   border-radius: var(--tong-radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   background: rgba(255, 255, 255, 0.08) !important;
@@ -180,11 +182,18 @@ body > div[style*="position: fixed"][data-testid*="assistant"] {
   display: none !important;
 }
 
-#localization-select-trigger {
+#navbar #localization-select-trigger {
   position: fixed !important;
   top: 16px;
   right: 48px;
   z-index: 60;
+}
+
+/* Keep the theme control clear of the fixed language menu on narrow desktops. */
+@media (min-width: 1024px) {
+  #navbar #theme-preference-menu-trigger {
+    margin-inline-end: clamp(0px, calc((var(--container-8xl, 92rem) - 100vw) / 2 + 114px), 114px);
+  }
 }
 
 #content-area {
@@ -193,6 +202,18 @@ body > div[style*="position: fixed"][data-testid*="assistant"] {
 
 #content {
   color: var(--tong-ink);
+}
+
+/* Keep the guide headings and lists aligned with the published article. */
+html:is(
+  [data-current-path$="/docs/hvoyai/recharge-user"],
+  [data-current-path$="/docs/hvoyai/recharge-merchant"]
+) #content {
+  & > h2 { margin-block: 2em calc(2em / 3); }
+  & > h3 { margin-block: 2.4em 0.6em; }
+  & > h2 + h3 { margin-top: 0; }
+  & > ol { padding-inline-start: 2.125em; }
+  & > ol > li { padding-inline-start: 0.375em; }
 }
 
 #header {
@@ -242,16 +263,35 @@ toc {
   color: var(--tong-ink);
 }
 
-#sidebar-content li[data-active],
+/* Match the public site's current navigation item without recoloring the TOC. */
+#sidebar #navigation-items a[aria-current="page"] {
+  background-color: var(--hvoy-surface-muted);
+  color: var(--hvoy-foreground);
+}
+
+#mobile-nav #navigation-items a[aria-current="page"] {
+  background-color: var(--hvoy-foreground);
+  color: var(--hvoy-background);
+}
+
 toc-item[data-active],
 toc-item[data-active-deepest] {
   color: var(--tong-blue);
 }
 
+/* Keep the landing page first for routing, without a duplicate menu row. */
+:is(#sidebar, #mobile-nav) .sidebar-group:has(> li:only-child[id$="/docs/get-started/guides"]) {
+  display: none;
+}
+
+:is(#sidebar, #mobile-nav) .sidebar-group:has(> li:only-child[id$="/docs/get-started/guides"]) + div {
+  margin-top: 0;
+}
+
 #sidebar,
 #content-area,
 #sidebar-collapse-toggle {
-  transition: transform 220ms ease, opacity 220ms ease, padding-left 220ms ease, margin-left 220ms ease, width 220ms ease;
+  transition: transform 220ms ease, opacity 220ms ease, padding-left 220ms ease, margin-left 220ms ease, margin-inline-end 220ms ease, width 220ms ease, visibility 220ms;
 }
 
 #sidebar-collapse-toggle {
@@ -261,7 +301,7 @@ toc-item[data-active-deepest] {
 @media (min-width: 1024px) {
   #sidebar-collapse-toggle {
     position: fixed;
-    left: 304px;
+    left: var(--sidebar-toggle-left, 304px);
     top: 132px;
     z-index: 45;
     display: inline-flex;
@@ -294,6 +334,20 @@ toc-item[data-active-deepest] {
     transform: translateX(-336px);
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
+  }
+
+  /* In Mintlify's sticky layout the sidebar takes up a flex column even when translated. */
+  html[data-sidebar-collapsed="true"] #sidebar.sticky {
+    margin-inline-end: calc(-1 * var(--sidebar-width, 18rem));
+  }
+
+  .is-wide ~ * > #sidebar.sticky ~ #content-container {
+    transition: max-width 220ms ease;
+  }
+
+  html[data-sidebar-collapsed="true"] .is-wide ~ * > #sidebar.sticky ~ #content-container {
+    max-width: var(--container-6xl, 72rem);
   }
 
   html[data-sidebar-collapsed="true"] #sidebar-collapse-toggle {
@@ -791,6 +845,143 @@ mdx-content .help-home-list a:hover span,
   background: transparent;
 }
 
+.token-plan-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  gap: 22px;
+  align-items: stretch;
+  margin: 26px 0 34px;
+  padding: 28px;
+  border: 1px solid var(--tong-hairline);
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.token-plan-eyebrow {
+  margin-bottom: 10px;
+  color: var(--tong-blue-dark);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.token-plan-hero h2 {
+  margin: 0 0 12px;
+  color: var(--tong-ink);
+  font-size: 34px;
+  line-height: 1.16;
+  font-weight: 700;
+}
+
+.token-plan-hero p {
+  margin: 0;
+  color: var(--tong-ink-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.token-plan-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.token-plan-stat-grid div {
+  min-height: 92px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #f7f8fa;
+}
+
+.token-plan-stat-grid strong,
+.token-plan-stat-grid span {
+  display: block;
+}
+
+.token-plan-stat-grid strong {
+  color: var(--tong-ink);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 750;
+}
+
+.token-plan-stat-grid span {
+  margin-top: 8px;
+  color: var(--tong-ink-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.token-plan-flow,
+.token-plan-checklist {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 30px;
+}
+
+.token-plan-flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.token-plan-checklist {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.token-plan-flow div,
+.token-plan-checklist div {
+  padding: 18px;
+  border: 1px solid var(--tong-hairline);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.token-plan-flow span,
+.token-plan-checklist span {
+  display: block;
+  color: var(--tong-ink);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.token-plan-flow p,
+.token-plan-checklist p {
+  margin: 8px 0 0;
+  color: var(--tong-ink-muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.token-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 12px;
+}
+
+mdx-content .token-plan-actions a,
+.token-plan-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 14px;
+  border-radius: 9999px;
+  background: var(--tong-blue);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+mdx-content .token-plan-actions a:hover,
+.token-plan-actions a:hover {
+  background: var(--tong-blue-dark);
+  color: #ffffff;
+}
+
 .doc-support-footer span {
   color: var(--tong-ink-muted);
   font-size: 15px;
@@ -836,6 +1027,22 @@ mdx-content .doc-support-footer a:hover,
   .doc-support-footer {
     align-items: stretch;
     flex-direction: row;
+  }
+}
+
+@media (max-width: 760px) {
+  .token-plan-hero,
+  .token-plan-flow,
+  .token-plan-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .token-plan-hero {
+    padding: 22px;
+  }
+
+  .token-plan-hero h2 {
+    font-size: 28px;
   }
 }
 
@@ -946,6 +1153,33 @@ pre {
   border-radius: 8px;
 }
 
+/* Keep in-page links below the sticky help center header. */
+#content .recharge-step { scroll-margin-top: 88px; }
+/* Only the buyer guide uses regular inline links and body-sized after-sales steps. */
+html[data-current-path$="/docs/hvoyai/recharge-user"] #content,
+#content #recharge-user {
+  & > [data-as="p"] a.link { font-weight: inherit; }
+  & > .recharge-step[id$="after-sales"] ~ h3 {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 600;
+    margin-block: 1.5em 0.5em;
+  }
+}
+
+#content .recharge-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+#content .recharge-products a { white-space: nowrap; }
+@media (max-width: 560px) {
+  #content .recharge-products {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
 .inline-local-search {
   position: relative;
   width: min(100%, 640px);
@@ -1005,6 +1239,15 @@ pre {
   display: block;
 }
 
+#navbar .local-search-result span {
+  color: var(--tong-ink) !important;
+}
+
+#navbar .local-search-result small,
+#navbar .local-search-empty {
+  color: var(--tong-ink-muted) !important;
+}
+
 .local-search-empty {
   padding: 28px 18px;
   color: var(--tong-ink-muted);
@@ -1041,6 +1284,16 @@ a.local-search-result:hover {
 }
 
 @media (max-width: 1023px) {
+  #content .recharge-step { scroll-margin-top: 136px; }
+
+  #mobile-nav a.select-none:has(img.nav-logo) {
+    min-width: 0;
+  }
+
+  #mobile-nav a.select-none:has(img.nav-logo)::after {
+    content: none;
+  }
+
   .inline-local-search {
     width: 40px;
     height: 36px;
@@ -1053,6 +1306,9 @@ a.local-search-result:hover {
     top: 12px;
     z-index: 90;
     width: auto;
+    border-radius: var(--tong-radius-pill);
+    background-color: #000;
+    box-shadow: 0 0 0 8px #000;
   }
 
   .inline-local-search-field {
@@ -1311,6 +1567,12 @@ a.items-center.space-x-3.group[href^="/en/docs/"].ml-auto::after {
   content: "Next";
 }
 
+@media (max-width: 379px) {
+  #navbar a.select-none:has(img.nav-logo) { min-width: 0; gap: 8px; }
+  #navbar img.nav-logo { width: 88px !important; }
+  #navbar .guide-home-link { padding-left: 10px; font-size: 20px; }
+}
+
 @media (max-width: 734px) {
   #page-title {
     font-size: 34px;
@@ -1347,4 +1609,10 @@ a.items-center.space-x-3.group[href^="/en/docs/"].ml-auto::after {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
+}
+
+@media (max-width: 440px) {
+  html:lang(en) #navbar .guide-home-link { font-size: 18px; padding-left: 8px; }
+  html:lang(en) #navbar img.nav-logo { width: 82px !important; }
+  html[data-current-path^="/en/"] #content .recharge-products { grid-template-columns: 1fr; }
 }

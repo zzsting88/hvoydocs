@@ -1,0 +1,130 @@
+---
+title: "Compare Token Plans for Chinese Models"
+sidebarTitle: "Token Plans for Chinese Models"
+description: "Compare Chinese models, official APIs, Token Plans, Coding Plans, and prepaid credits to find the right option for your project."
+mode: wide
+---
+
+Last updated July 13, 2026
+
+<div className="token-plan-hero">
+  <div>
+    <div className="token-plan-eyebrow">Choosing a Chinese model</div>
+    <h2 noAnchor>Start with your use case, then compare plans and prices.</h2>
+    <p>Do you need an API for an app, a coding assistant, shared credits for a team, or a production service for your business? This guide compares platforms, billing options, and usage limits. It also lists base URLs and shows you where to get an API key.</p>
+  </div>
+  <div className="token-plan-stat-grid">
+    <div>
+      <strong>9</strong>
+      <span>Platforms</span>
+    </div>
+    <div>
+      <strong>4</strong>
+      <span>Plan types</span>
+    </div>
+    <div>
+      <strong>Official</strong>
+      <span>Primary pricing sources</span>
+    </div>
+    <div>
+      <strong>Hvoy</strong>
+      <span>Additional model checks</span>
+    </div>
+  </div>
+</div>
+
+<h2 noAnchor>Who this guide is for</h2>
+
+<div className="token-plan-flow">
+  <div>
+    <span>Individual developers</span>
+    <p>Try a few requests with a pay-as-you-go API or a free key. Check model quality, latency, and cost before buying prepaid credits.</p>
+  </div>
+  <div>
+    <span>Coding tool users</span>
+    <p>Check Coding Plans and Token Plans first. Avoid using a coding subscription to relay general API requests for your backend.</p>
+  </div>
+  <div>
+    <span>Teams and businesses</span>
+    <p>Compare unit prices alongside budget limits, concurrency, compliance, logging policies, and service-level agreements (SLAs).</p>
+  </div>
+</div>
+
+<h2 noAnchor>Choose a plan type</h2>
+
+| Plan | Best for | Billing | Benefits | Limits and risks | Recommendation |
+| --- | --- | --- | --- | --- | --- |
+| Pay-as-you-go API | Websites, apps, bots, automation scripts, and batch jobs | Input and output tokens, sometimes with a discount for cache hits | Flexible and inexpensive to try | Prices can change. Heavy use may cost more than a subscription. | Start here for a new project. |
+| Token Plan or prepaid credits | Internal teams, steady usage, and fixed budgets | Prepaid credits or a subscription, sometimes with a dedicated key or base URL | Predictable spending and easier cost sharing | Credits may expire. Model and tool restrictions may apply. | Wait until you have regular, moderate usage. |
+| Coding Plan | Claude Code, Cursor, Codex, Qwen Code, and similar tools | Subscription or quota for coding tools, often with a dedicated key | Designed for software development | Usually excludes application backends and general API forwarding | Reserve it for coding tools. |
+| Enterprise contract or dedicated deployment | High concurrency, compliance, private data, SLA requirements, and custom versions | Contract pricing, dedicated instances, on-premises deployment, or hybrid cloud | Stronger reliability, data isolation, auditing, and support | Higher costs and longer procurement cycles | Consider this for critical production services. |
+
+<h2 noAnchor>Compare platforms</h2>
+
+| Platform | Models and services | Best for | Plans and billing | Base URL | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Alibaba Cloud Model Studio | Qwen, DeepSeek, GLM, and others | One key for multiple Chinese or open-source models, enterprise cloud deployments, and consolidated billing | Pay as you go, Token Plan, Coding Plan | `https://dashscope.aliyuncs.com/compatible-mode/v1` | Each plan may require a different key and base URL. |
+| Zhipu BigModel | GLM, embeddings, image generation, and multimodal models | Direct access to GLM and Zhipu tools | Usually pay as you go. Some Coding Plans and packages require a separate purchase. | `https://open.bigmodel.cn/api/paas/v4/` | Coding Plan credits usually work only with approved coding tools. |
+| DeepSeek | DeepSeek Chat, Reasoner, V series, and others | Direct access to DeepSeek models | Pay per input and output token. Some rates depend on cache hits. | `https://api.deepseek.com` | Some clients require a base URL ending in `/v1`. |
+| Moonshot / Kimi | Kimi and Moonshot models | Long documents, Chinese-language content, and Kimi integrations | Pay as you go. Check the official pricing page and your account balance. | `https://api.moonshot.cn/v1` | The Kimi API generally works with OpenAI-compatible clients. |
+| Volcengine Ark | Doubao, DeepSeek, GLM, Qwen, and others | ByteDance cloud services, enterprise controls, and management of multiple model endpoints | Pay as you go. Prepaid credits, dedicated instances, and temporary free quotas may be available. | `https://ark.cn-beijing.volces.com/api/v3` | Record the model endpoint or `endpoint_id` during setup. |
+| Baidu AI Cloud Qianfan | ERNIE, DeepSeek, Qwen, GLM, and others | Baidu Cloud services, government and enterprise compliance, Qianfan apps, and knowledge bases | Pay as you go. Check the Qianfan pricing page for packages and plans. | `https://qianfan.baidubce.com/v2` | Qianfan offers both OpenAI-compatible APIs and APIs that require Baidu Cloud AK/SK credentials. |
+| Tencent Cloud Hunyuan | Hunyuan models | Tencent Cloud, WeChat, and WeCom integrations | Pay as you go. Check Tencent Cloud pricing for prepaid credits and free quotas. | `https://api.hunyuan.cloud.tencent.com/v1` | Signature authentication and OpenAI-compatible authentication are separate methods. Use the one your endpoint requires. |
+| SiliconFlow | DeepSeek, Qwen, GLM, Kimi, and other open-source models | Trying multiple Chinese or open-source models, individual projects, and quick prototypes | Pay as you go from a prepaid balance. Some models may be free or discounted. | `https://api.siliconflow.cn/v1` | Before using an aggregator in production, check its SLA, data policies, and model version stability. |
+| MiniMax | Text, multimodal, speech, and other models | Text, speech, character conversations, and multimodal applications | Pay as you go. Check the platform’s pricing page for current rates. | `https://api.minimax.chat/v1` | Some endpoints require both a Group ID and an API key. |
+
+<h2 noAnchor>Prepare for integration</h2>
+
+<div className="token-plan-checklist">
+  <div>
+    <span>Account and identity</span>
+    <p>Prepare your phone number, email, personal or company verification details, administrator information, and business license as needed.</p>
+  </div>
+  <div>
+    <span>Payments and budget</span>
+    <p>Check payment methods, prepaid balance, monthly budget, invoice details, cost center, and spending alerts.</p>
+  </div>
+  <div>
+    <span>Use case</span>
+    <p>Identify what you need the model for, such as chat, knowledge base searches, coding, batch processing, customer support, or content generation.</p>
+  </div>
+  <div>
+    <span>Request volume</span>
+    <p>Estimate monthly requests, average input and output tokens, peak queries per second, and concurrency. Decide how to handle timeouts.</p>
+  </div>
+  <div>
+    <span>Model capabilities</span>
+    <p>Check for long context, reasoning, web access, tool use, multimodal support, embeddings, and speech.</p>
+  </div>
+  <div>
+    <span>Data compliance</span>
+    <p>Check whether requests contain sensitive material such as personal information, customer records, contracts, source code, or financial data.</p>
+  </div>
+</div>
+
+<h2 noAnchor>Official resources</h2>
+
+Prices, free quotas, and plan limits can change. Check the provider’s official page below before you buy.
+
+| Platform | Official resources |
+| --- | --- |
+| Alibaba Cloud Model Studio | [Get an API key](https://help.aliyun.com/zh/model-studio/get-api-key), [Models](https://help.aliyun.com/zh/model-studio/models), [Pricing](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| Zhipu BigModel | [Quick start](https://docs.bigmodel.cn/cn/guide/start/quick-start), [Pricing](https://bigmodel.cn/pricing), [Coding Plan FAQ](https://docs.bigmodel.cn/cn/coding-plan/faq) |
+| DeepSeek | [API documentation](https://api-docs.deepseek.com/zh-cn/api/deepseek-api/), [Pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) |
+| Moonshot / Kimi | [Get started with the Kimi API](https://platform.moonshot.cn/docs/guide/start-using-kimi-api), [Pricing](https://platform.moonshot.cn/docs/pricing/chat) |
+| Volcengine Ark | [Ark documentation](https://www.volcengine.com/docs/82379), [Pricing](https://www.volcengine.com/docs/82379/1099522) |
+| Baidu AI Cloud Qianfan | [Qianfan documentation](https://cloud.baidu.com/doc/qianfan/index.html) |
+| Tencent Cloud Hunyuan | [Hunyuan documentation](https://cloud.tencent.com/document/product/1729) |
+| SiliconFlow | [User guide](https://docs.siliconflow.cn/cn/userguide/introduction) |
+| MiniMax | [Integration guide](https://platform.minimaxi.com/document/guides/chat-model/pro) |
+
+<div className="token-plan-actions">
+  <a href="https://www.hvoyai.com/leaderboard">View the Hvoy leaderboard</a>
+  <a href="https://www.hvoyai.com/model-select">Compare models</a>
+  <a href="https://www.hvoyai.com/free-tokens/api-keys">Claim a free API key</a>
+</div>
+
+<div className="doc-support-footer">
+  <span>Still have questions?</span>
+  <a href="/en/docs/get-started/help">Get Support</a>
+</div>

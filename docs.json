@@ -37,7 +37,7 @@
     "primary": {
       "type": "button",
       "label": "文档首页",
-      "href": "https://docs.hvoy.ai"
+      "href": "/cn/docs/get-started/guides"
     }
   },
   "footer": {
@@ -147,39 +147,40 @@
         "tabs": [
           {
             "tab": "文档",
-            "groups": [
-              {
-                "group": "平台概览",
-                "pages": [
-                  "cn/docs/get-started/about",
-                  "cn/docs/get-started/help"
-                ]
-              },
+            "pages": [
+              "cn/docs/get-started/guides",
               {
                 "group": "常见问题",
                 "pages": [
-                  "cn/docs/faq/user",
+                  "cn/docs/get-started/help",
+                  "cn/docs/faq/user"
+                ]
+              },
+              {
+                "group": "API中转站",
+                "pages": [
+                  "cn/docs/hvoyai/verify",
+                  "cn/docs/hvoyai/price-api",
+                  "cn/docs/hvoyai/rank",
+                  "cn/docs/hvoyai/index-rank",
                   "cn/docs/faq/partner"
                 ]
               },
               {
-                "group": "用户指南",
+                "group": "第三方代充",
                 "pages": [
-                  "cn/docs/hvoyai/user-benefits",
-                  "cn/docs/hvoyai/tokenUsage",
-                  "cn/docs/hvoyai/verify"
+                  "cn/docs/hvoyai/recharge-user",
+                  "cn/docs/hvoyai/recharge-merchant"
                 ]
               },
               {
-                "group": "站长指南",
+                "group": "其他教程",
                 "pages": [
-                  "cn/docs/hvoyai/price-api",
-                  "cn/docs/hvoyai/rank",
-                  "cn/docs/hvoyai/index-rank",
-                  "cn/docs/hvoyai/cpm"
+                  "cn/docs/hvoyai/domestic-token-plan",
+                  "cn/docs/hvoyai/user-benefits",
+                  "cn/docs/hvoyai/tokenUsage"
                 ]
               }
-              
             ]
           }
         ]
@@ -189,36 +190,38 @@
         "tabs": [
           {
             "tab": "Docs",
-            "groups": [
-              {
-                "group": "Platform Overview",
-                "pages": [
-                  "en/docs/get-started/about",
-                  "en/docs/get-started/help"
-                ]
-              },
+            "pages": [
+              "en/docs/get-started/guides",
               {
                 "group": "FAQ",
                 "pages": [
-                  "en/docs/faq/user",
+                  "en/docs/get-started/help",
+                  "en/docs/faq/user"
+                ]
+              },
+              {
+                "group": "API Relays",
+                "pages": [
+                  "en/docs/hvoyai/verify",
+                  "en/docs/hvoyai/price-api",
+                  "en/docs/hvoyai/rank",
+                  "en/docs/hvoyai/index-rank",
                   "en/docs/faq/partner"
                 ]
               },
               {
-                "group": "User Guide",
+                "group": "Third-Party Top-Ups",
                 "pages": [
-                  "en/docs/hvoyai/user-benefits",
-                  "en/docs/hvoyai/tokenUsage",
-                  "en/docs/hvoyai/verify"
+                  "en/docs/hvoyai/recharge-user",
+                  "en/docs/hvoyai/recharge-merchant"
                 ]
               },
               {
-                "group": "Partner Guide",
+                "group": "Other Guides",
                 "pages": [
-                  "en/docs/hvoyai/price-api",
-                  "en/docs/hvoyai/rank",
-                  "en/docs/hvoyai/index-rank",
-                  "en/docs/hvoyai/cpm"
+                  "en/docs/hvoyai/domestic-token-plan",
+                  "en/docs/hvoyai/user-benefits",
+                  "en/docs/hvoyai/tokenUsage"
                 ]
               }
             ]
@@ -226,5 +229,15 @@
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/cn/docs/get-started/about",
+      "destination": "/cn/docs/get-started/guides"
+    },
+    {
+      "source": "/en/docs/get-started/about",
+      "destination": "/en/docs/get-started/guides"
+    }
+  ]
 }

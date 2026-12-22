@@ -1,0 +1,29 @@
+/* Hvoy production baseline, sampled 2026-12-09.
+ * Sources: https://www.hvoyai.com/ and /sites/.
+ * Keep this file canonical; portable previews copy it without redefining values.
+ */
+:root {
+  --hvoy-primary: #04d16a;
+  --hvoy-primary-hover: #26dc82;
+  --hvoy-on-primary: #163300;
+  --hvoy-primary-soft: #ecfff5;
+  --hvoy-primary-soft-hover: #d8ffea;
+  --hvoy-primary-text: #047a3b;
+  --hvoy-background: #ffffff;
+  --hvoy-surface: #ffffff;
+  --hvoy-surface-muted: #f3f4f6;
+  --hvoy-foreground: #0e0f0c;
+  --hvoy-body: #0d0e0b;
+  --hvoy-muted: #5c6670;
+  --hvoy-subtle: #868685;
+  --hvoy-border: rgba(1, 18, 35, 0.08);
+  --hvoy-header-border: rgba(14, 15, 12, 0.06);
+  --hvoy-filter-border: #d9edcf;
+  --hvoy-warning: #b45309;
+  --hvoy-radius-control: 16px;
+  --hvoy-radius-card: 16px;
+  --hvoy-radius-panel: 30px;
+  --hvoy-radius-pill: 9999px;
+  --hvoy-shadow: 0 1px 0 rgba(14, 15, 12, 0.03);
+  --hvoy-font: -apple-system, system-ui, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+}
