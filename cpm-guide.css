@@ -1,0 +1,90 @@
+/* Only articles with the standalone CPM menu use these layout rules. */
+:is(#sidebar, #mobile-nav) #navigation-items:has(> .guide-menu) > :not(.guide-menu) {
+  display: none;
+}
+
+#content:has(> .guide-menu-source) {
+  & > h2 { margin-block: 2em calc(2em / 3); }
+  & > h3 { margin-block: 2.4em 0.6em; }
+  & > h2 + h3 { margin-top: 0; }
+  & > ol { padding-inline-start: 2.125em; }
+  & > ol > li { padding-inline-start: 0.375em; }
+}
+
+@media (min-width: 1024px) {
+  html[data-sidebar-collapsed="true"]:has(#content > .guide-menu-source) {
+    & #sidebar { visibility: hidden; }
+    & #sidebar.sticky { margin-inline-end: calc(-1 * var(--sidebar-width, 18rem)); }
+    & .is-wide ~ * > #sidebar.sticky ~ #content-container {
+      max-width: var(--container-6xl, 72rem);
+    }
+  }
+}
+
+/* Use a light tint of the help center's existing accent for the beta notice. */
+#content .cpm-beta-note {
+  background-color: color-mix(in srgb, var(--tong-blue) 7%, transparent);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg, 0.5rem);
+}
+
+#content .cpm-beta-note > :is(p, [data-as="p"]) {
+  margin-block: 0;
+}
+
+#content .cpm-supplement {
+  background-color: color-mix(in srgb, var(--tong-ink) 4%, transparent);
+  font-weight: 400;
+}
+
+#content > .guide-menu-source ~ ul:first-of-type a,
+#content .cpm-supplement :is(a, ol, li, p, [data-as="p"]) {
+  font-weight: inherit;
+}
+
+#content .cpm-supplement > ol {
+  margin-block: 0.5rem 0;
+}
+
+#content .cpm-supplement li:last-child {
+  margin-bottom: 0;
+}
+
+/* Keep the CPM guide's existing section links clear of the sticky help header. */
+#content .cpm-step { scroll-margin-top: 104px; }
+@media (max-width: 1023px) {
+  #content .cpm-step { scroll-margin-top: 144px; }
+}
+
+/* Keep long inline Partner paths inside the text column on narrow phones. */
+@media (max-width: 360px) {
+  #content:has(> .cpm-step) > :is(p, [data-as="p"]):has(> code) {
+    text-wrap: balance;
+  }
+}
+
+/* Keep the billing shortcuts together without creating another section heading. */
+#content .cpm-billing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  white-space: nowrap;
+}
+
+#content .cpm-billing-links > span {
+  font-weight: 600;
+}
+
+#content .cpm-billing-links + .cpm-step {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 460px) {
+  #content .cpm-billing-links > span { flex-basis: 100%; }
+  #content .cpm-billing-links { column-gap: 0.75rem; }
+}
+
+@media (max-width: 359px) {
+  #content .cpm-billing-links { font-size: 0.875rem; }
+}
