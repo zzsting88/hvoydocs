@@ -88,3 +88,7 @@
 @media (max-width: 359px) {
   #content .cpm-billing-links { font-size: 0.875rem; }
 }
+
+#content > .cpm-auto-steps ~ * :is(a, code) {
+  font-weight: inherit;
+}
