@@ -12,32 +12,21 @@ import BiddingMenu from '/snippets/bidding-menu-en.mdx'
 
 <BiddingMenu />
 
-CPM stands for cost per thousand impressions. Hvoy compares bids from eligible sites to decide which ads to show. Your CPM bid sets the most you are willing to pay per 1,000 billable impressions.
+With automatic bidding, Hvoy chooses ad placements and sets bids to get as many clicks as possible within your daily budget. You pay for impressions. Your cost per click varies with competition.
 
-First, add funds to your Partner wallet and create a CPM campaign. When someone visits the homepage or a leaderboard, Hvoy checks which ads are eligible and ranks them by CPM bid. You pay only for impressions that pass visibility and quality checks.
+CPM means cost per thousand impressions. An impression is billable only if at least 50% of the ad is visible on the user's screen for one continuous second and the impression passes Hvoy's quality checks. Clicks carry no extra charge.
 
-Winning a placement or loading a page is only the first step. At least 50% of the ad must remain visible on the user's screen for one continuous second. Clicks carry no extra charge.
-
-**Hvoy offers two bidding options.**
-
-- Automatic bidding works well if you prefer to avoid daily adjustments as auction prices change. Hvoy chooses placements and sets bids based on the strategy you select.
-- Manual bidding gives you more control if you have time to manage your campaigns regularly. You can change where and when your ads run and set or adjust a separate bid for each placement at any time. See [Manual CPM Bidding](/en/docs/hvoyai/cpm-manual).
+To choose when and where your ads run and set a bid for each placement, see [Manual CPM Bidding](/en/docs/hvoyai/cpm-manual).
 
 <h2 noAnchor className="cpm-step">Quick start</h2>
 
-Follow these steps to run your first CPM campaign.
+1. Check that your site has an active Partner Pro subscription and model checks are enabled. Make sure the site profile is complete and the landing page works.
+2. Check your available Partner wallet balance and add funds if needed.
+3. Open [Advertising](https://www.hvoyai.com/partner/cpm), check the selected site, select Create campaign, and choose Automatic bidding. If the option is missing, [submit a ticket](https://www.hvoyai.com/partner/tickets) to request access.
+4. Enter a daily budget. You can also set a total budget, name the campaign, and add landing page parameters. Select Next, review the budgets, and select Confirm creation.
+5. Select Details on the campaign card to check impressions, clicks, and spend.
 
-1. Make sure your Partner account has a site with an active Partner Pro subscription. Only Partner Pro sites can run CPM campaigns.
-2. In the Partner dashboard, check the monitoring page to make sure model checks are enabled for your site. Confirm that your site meets the quality requirements and appears on Hvoy's recommended API relay leaderboard.
-3. Check that your site profile is ready to display and that the landing page works.
-4. Open Wallet in the Partner dashboard, add funds, and check your available balance.
-5. Switch to the site you want to promote. In Advertising, select Create campaign and choose Automatic bidding. If this option is missing, [submit a ticket](https://www.hvoyai.com/partner/tickets) to request access for your site.
-6. Choose a bidding strategy. Optimal Cost requires a target cost per click (CPC). Maximize Clicks requires a daily budget.
-7. Set an optional total budget and add tracking parameters to your landing page if needed.
-8. Check for manual campaigns that target the same site and placement. Manual bids take priority. If you want Hvoy to manage all bids automatically, archive the overlapping manual campaigns when you’re ready to end them.
-9. After launch, check Overview and Impression details for impression opportunities, viewable impressions, billable impressions, clicks, and spend.
-
-After launch, open Details and scroll to Exposure analysis to check for delivery issues. If you see a warning about your wallet balance, Partner Pro subscription, or site eligibility, resolve it before you continue.
+Automatic and manual campaigns share your wallet balance. When both cover the same placement for the same site, manual bids take priority.
 
 <h2 noAnchor className="cpm-auto-steps">Step-by-step setup</h2>
 
@@ -64,69 +53,61 @@ Here's how to read the wallet.
 
 To add funds, enter an amount, accept the agreement, and select Top up via Stripe (前往 Stripe 充值). Return to the wallet after payment. If your balance hasn't updated, select I’ve completed payment (我已完成充值) to refresh the payment status.
 
-<h3 noAnchor>2. Select a site and create a campaign</h3>
+<h3 noAnchor>2. Check the site and start a campaign</h3>
 
-Open [Advertising](https://www.hvoyai.com/partner/cpm) (广告投放) in the Partner dashboard. Switch to the site you want to promote, then select Create campaign (创建计划) in the upper right. To change sites after opening the form, return to the campaign list and select a different site.
+Open [Advertising](https://www.hvoyai.com/partner/cpm) (广告投放) in the Partner dashboard. Check the selected site. If you manage multiple sites, select the site name and choose the site you want to promote. Then select Create campaign (创建计划) in the upper right.
 
-![Advertising in the left menu and Create campaign in the upper right, both outlined in red](/assets/images/cpm/auto-create.png)
+![Advertising in the left menu and Create campaign in the upper right](/assets/images/cpm/auto-create-plan.png)
 
 <h3 noAnchor>3. Choose automatic bidding</h3>
 
-Under Bidding method, select Automatic bidding (自动出价) on the left. Hvoy will choose placements and set bids based on your strategy.
+Under Bidding method, select Automatic bidding (自动出价). If it’s already selected, go straight to the budget fields. Hvoy chooses placements and sets bids for you.
 
-![The Automatic bidding option on the left is selected](/assets/images/cpm/auto-choice.png)
+![Automatic bidding selected under Bidding method](/assets/images/cpm/auto-bid-method.png)
 
 <div className="cpm-beta-note cpm-supplement">
 
 Can’t see Automatic bidding? Access is still rolling out. [Submit a ticket](https://www.hvoyai.com/partner/tickets) in the Partner dashboard and wait for Hvoy to enable it for your site before creating a campaign.
 
-If the site already has an automatic campaign, select View campaign. See step 7 to change its budget or strategy.
+If the site already has an automatic campaign, select View campaign (查看计划). See step 7 to change its budget.
 
 </div>
 
-<h3 noAnchor>4. Choose a strategy and set your budget</h3>
+<h3 noAnchor>4. Enter a daily budget and an optional total budget</h3>
 
-**Choose Optimal Cost to control what you pay per click on average.**
+- Daily budget (每日预算) is required. Enter the most you want to spend each day.
+- Total budget (总预算) is optional. It caps spending over the life of the campaign. Leave it blank to use only the daily limit.
 
-Select Optimal Cost (最优成本) on the left. Enter the average amount you want to spend per click in Target CPC (目标点击价). For example, enter 10 for a target of ¥10 per click. The daily and total budgets are optional. Leave either field blank to set no limit for that period.
+![A daily budget of ¥500 with the optional total budget left blank](/assets/images/cpm/auto-budget-fields.png)
 
-![Optimal Cost selected with a target cost per click of ¥10](/assets/images/cpm/auto-optimal.png)
+In the example above, the daily budget is ¥500 and the total budget is blank. Once the campaign spends ¥500 in a day, delivery pauses and resumes automatically the next day.
 
-Hvoy uses your target CPC and the estimated click-through rate to set bids. Your actual average CPC may be higher or lower than your target. If your target or budget is too low, your campaign may receive no impressions. You pay nothing if your ad never runs.
-
-If your monthly average CPC exceeds your target, Hvoy reviews the difference and credits the approved excess to your advertising wallet by the 10th of the following month.
-
-**Choose Maximize Clicks to get more clicks within your daily budget.**
-
-Select Maximize Clicks (最多点击) on the right. In Daily budget (每日预算), enter the most you want to spend each day. For example, enter 200 for a daily limit of ¥200. The total budget is optional. Your cost per click varies with competition. This strategy offers no guaranteed rate and does not qualify for monthly credits.
-
-![Maximize Clicks selected with a daily budget of ¥200](/assets/images/cpm/auto-clicks.png)
-
-How do the two limits work together? Suppose you set a daily budget of ¥200 and a total budget of ¥5,000. Once you spend ¥200 in a day, delivery pauses and resumes automatically the next day. Once the campaign has spent ¥5,000 in total, delivery stops. Hvoy does not deduct the ¥5,000 upfront.
+To cap spending over the life of the campaign, you can also set a total budget of ¥5,000. Delivery stops once the campaign has spent ¥5,000 in total. Hvoy does not deduct that amount upfront.
 
 <h3 noAnchor>5. Customize your campaign if needed</h3>
 
-Expand More settings (更多设置) to name your campaign or track where clicks come from. Otherwise, select Next (下一步) in the lower right.
+Expand More settings (更多设置) to name your campaign or track where clicks come from. Otherwise, skip this step.
 
-- Campaign name helps you find this campaign in the list. Keep the default name or enter your own.
-- Landing page parameters help you track clicks. For example, enter `aff=1233` and check the resulting URL in the link preview.
+- Campaign name helps you find this campaign in the list. Keep the default name shown in the example or enter your own.
+- Landing page parameters help you track where clicks come from. Check the end of the URL in the link preview to make sure the parameters match your tracking setup.
 
-![More settings expanded to show the campaign name, tracking parameters, link preview, and Next button](/assets/images/cpm/auto-options.png)
+![More settings showing the campaign name, landing page parameters, and link preview](/assets/images/cpm/auto-more-fields.png)
 
-<h3 noAnchor>6. Review and confirm</h3>
+<h3 noAnchor>6. Review the budgets and confirm</h3>
 
-Select Next. In the confirmation window, check your strategy, daily budget, and total budget. If you chose Optimal Cost, also check your target CPC. When everything looks right, select Confirm creation (确认创建).
+Select Next (下一步). In the confirmation window, review the daily and total budgets. Select Go back (返回修改) to make changes, or Confirm creation (确认创建) to create the campaign.
 
-![The campaign summary with the green confirmation button outlined in red](/assets/images/cpm/auto-confirm.png)
+![The confirmation window shows a daily budget of ¥500 and no total spending limit](/assets/images/cpm/auto-confirm-actions.png)
 
 <h3 noAnchor>7. Manage your campaign</h3>
 
-Return to Advertising and find your campaign. The upper right of its card contains Details (详情), Pause (暂停), and More (更多). Open More to see the last three actions below.
+Return to Advertising and find your campaign. The upper right of an active campaign card shows Details (详情), Pause (暂停), and More (更多). A campaign that has ended may show only Details.
 
-![Campaign card with Details, Pause, and the expanded More menu in the upper right](/assets/images/cpm/auto-manage.png)
+![The More menu on an active automatic campaign shows Adjust budget, Edit, and Archive](/assets/images/cpm/auto-manage-actions.png)
 
-- Open Details to review performance. If the ad has no impressions, check Exposure analysis at the bottom of the page.
-- Select Pause to stop delivery temporarily. Select Resume when you want to run the ad again.
-- Adjust budget and strategy lets you change the budget or switch strategies. Optimal Cost requires a target CPC. Maximize Clicks requires a daily budget.
-- Select Edit to update the campaign name or landing page parameters.
-- Select Archive to end the campaign. You can’t resume an archived campaign directly. For a temporary stop, choose Pause.
+- Select Details to check impressions, clicks, and spend.
+- Select Pause to stop delivery temporarily. Select Resume (恢复投放) when you want the ad to run again.
+- Open More to adjust the budget or edit the campaign name or landing page parameters.
+- To end the campaign, select Archive (归档) under More. You can’t resume an archived campaign directly. For a temporary stop, choose Pause.
+
+If your ad has no impressions, check Exposure analysis at the bottom of the campaign details page. Verify your wallet balance and Partner Pro subscription. If the page says none of your site’s models qualify for the leaderboard, review the model check results. Hvoy will start bidding automatically once a model qualifies.
