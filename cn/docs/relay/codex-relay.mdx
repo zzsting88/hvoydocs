@@ -1,7 +1,7 @@
 ---
 title: "Codex CLI 接入中转 API 与网络排查"
 sidebarTitle: "Codex 接入与排错"
-description: "在 config.toml 里给 Codex CLI 配中转 Responses 接口、环境变量传 Key、只读验收，以及排查连接超时和输出断流。"
+description: "在 config.toml 中配置 Responses API，通过环境变量传入密钥。用只读任务验证 Codex CLI 能否调用工具，再排查连接超时和断流。"
 ---
 
 同一把 API Key 在聊天软件里好好的，填进 Codex CLI 却报错，多半是协议没对上。下面的配置走 **Responses API**；如果中转站只提供 Chat Completions，要先确认站点是否支持 Responses 和工具调用（也可以看[免费 Token 使用教程](/cn/docs/hvoyai/tokenUsage)里的 CCSwitch 本地路由映射方案）。

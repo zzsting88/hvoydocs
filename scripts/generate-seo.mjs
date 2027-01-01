@@ -48,11 +48,26 @@ for (const page of pages(config.navigation)) {
   }
 }
 
+function sitemapEntry(url) {
+  const path = new URL(url).pathname.replace(/^\/(cn|en)\//, "");
+  const cn = `${origin}/cn/${path}`;
+  const en = `${origin}/en/${path}`;
+  if (!urls.has(cn) || !urls.has(en)) return `  <url><loc>${url}</loc></url>`;
+  return [
+    "  <url>",
+    `    <loc>${url}</loc>`,
+    `    <xhtml:link rel="alternate" hreflang="zh" href="${cn}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${cn}"/>`,
+    "  </url>",
+  ].join("\n");
+}
+
 if (!urls.size) throw new Error("Refusing to publish an empty sitemap");
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...[...urls].sort().map(url => `  <url><loc>${url}</loc></url>`),
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...[...urls].sort().map(sitemapEntry),
   "</urlset>",
   "",
 ].join("\n");

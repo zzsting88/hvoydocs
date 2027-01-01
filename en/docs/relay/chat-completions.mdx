@@ -1,7 +1,7 @@
 ---
-title: "Chat Completions API: send messages and read streamed or complete replies"
+title: "Chat Completions API: send requests and stream replies"
 sidebarTitle: "Chat Completions"
-description: "Send a Node.js chat request, check choices and finish_reason, and assemble delta.content from SSE events without accepting a disconnected stream as a complete answer."
+description: "Send a Node.js request, assemble text from server-sent events, and check finish_reason and the final event to detect incomplete replies."
 ---
 
 A pickup notice contains the code `R-208`. A regular request can return the whole answer at once, but a stream might split it into `R-` and `208`. Display the incoming text as it arrives, but wait for completion before enabling the copy button.

@@ -1,7 +1,7 @@
 ---
 title: "Chatbox 和 Cherry Studio 接入中转站"
 sidebarTitle: "Chatbox 与 Cherry Studio"
-description: "对照 Chatbox 和 Cherry Studio 添加自定义服务商的填法，搞清地址要不要加 /v1，排查拉不到模型和旧对话报错。"
+description: "对照两款客户端自动补全的请求路径，判断 API 地址是否要带 /v1。查不到模型、遇到 404 或只有旧对话报错时，逐项核对配置。"
 ---
 
 把在 Chatbox 里好用的 API 地址原封不动复制到 Cherry Studio，经常会多拼出一段 `/v1` 导致 `404`。两款软件都支持添加自定义服务商，差别在于所选协议会自动往末尾补哪一段路径。

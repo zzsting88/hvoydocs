@@ -1,14 +1,14 @@
 ---
 title: "How much can prompt caching save on Claude API calls?"
 sidebarTitle: "Claude cache costs"
-description: "Compare regular input, cache writes and reads for a reusable editing handbook. Work out how many cache hits it takes for a Claude API quote to pay off."
+description: "Compare the cost of regular input, cache writes, and cache reads. Calculate how many times Claude needs to reuse a prompt before caching saves money."
 ---
 
 Suppose you send Claude a long editing handbook and change only the passage to proofread each time. One relay group offers cheaper cache reads, another cheaper regular input. The better deal depends on how often Claude can reuse the handbook.
 
 ## Test caching with your actual client
 
-Shortlist the same Claude model on the Hvoy leaderboard and note each site and group. Check the full model ID, supported endpoints and caching rules with each relay. If your client uses the Messages API, test that endpoint. A successful chat on another compatible endpoint doesn't establish that it preserves your cache settings.
+Shortlist the same Claude model on the [Hvoy leaderboard](https://www.hvoyai.com/en/leaderboard/) and note each site and group. Check the full model ID, supported endpoints and caching rules with each relay. If your client uses the Messages API, test that endpoint. A successful chat on another compatible endpoint doesn't establish that it preserves your cache settings.
 
 Use a fictional handbook. Put the fixed instructions and handbook first, followed by the passage to edit. Configure caching as the relay documents it and keep the opening unchanged. Send several different passages and look for cache writes and reads in each usage record.
 

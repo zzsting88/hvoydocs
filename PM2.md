@@ -53,6 +53,10 @@ sudo install -m 644 deploy/hvoydocs-seo.conf /etc/nginx/snippets/hvoydocs-seo.co
 include /etc/nginx/snippets/hvoydocs-seo.conf;
 ```
 
-执行 `sudo nginx -t && sudo systemctl reload nginx`。访问 `https://docs.hvoyai.com/sitemap.xml` 和 `https://docs.hvoyai.com/robots.txt`，确认返回的是 XML 和纯文本。Nginx 只对这两个路径直接提供文件，其他请求仍转发到 Mint。
+在这两份配置中代理到 Mint 的 `location /` 块里加上 `proxy_set_header Accept-Encoding "";`。这样 Nginx 能从未压缩的 HTML 里去掉旧版 Mint 给规范网址加上的 `/src/_props/` 前缀，随后仍可压缩响应。保留原有的代理请求头。
+
+执行 `sudo nginx -t && sudo systemctl reload nginx`。访问 `https://docs.hvoyai.com/sitemap.xml` 和 `https://docs.hvoyai.com/robots.txt`，确认返回的是 XML 和纯文本。两个旧域名 `docs.hvoy.ai`、`docs.hovy.ai` 应以 301 跳转到 `docs.hvoyai.com`，保留原路径和查询参数。若 CDN 在请求到达源站前就拦截了旧域名，还要在 CDN 上配置相同的跳转。
+
+`docs.json` 中的 `seo.metatags.canonical` 指定文档域名。检查网页源代码，确认每页只有一个指向自身的 canonical。站点地图只为中英文导航里路径对应的公开页添加双向 `hreflang`，`cn` 对应语言代码 `zh`。在浏览器开发者工具的“元素”面板里查看 `page-seo.js` 补充的 JSON-LD：教程标记为 `Article`，教程导航和中转站目录标记为 `CollectionPage`，两者都包含 `BreadcrumbList`。
 
 以后用 `git pull --ff-only` 拉到新提交时，`post-merge` 会重新生成文件，不用重启 Mint。若改用 `rsync`、`git reset` 等不触发该钩子的发布方式，在发布末尾执行 `npm run build:seo -- /var/www/hvoydocs-seo`。导航指向不存在的文件、页面元数据解析失败或收录数为零时，脚本会报错并保留上次的站点地图。Git 不会因钩子失败而回滚，修复后需重跑生成命令。

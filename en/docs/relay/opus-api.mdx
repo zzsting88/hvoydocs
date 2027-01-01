@@ -1,7 +1,7 @@
 ---
 title: "Claude Opus API: review a database migration and rollback plan"
 sidebarTitle: "Opus migration review"
-description: "Cross-check read and write rules, cutover steps, and rollback requirements with the Opus API. Trace a post-migration address change to test the rollback promise."
+description: "Trace an address update through a proposed database migration. Ask Opus to identify which writes a rollback could lose and check its reasoning."
 ---
 
 A migration plan says, “We can roll back at any time because we keep the old table.” That tells you where yesterday’s data is, but not where today’s address changes will go. Ask Claude Opus to identify the first update the rollback could lose.

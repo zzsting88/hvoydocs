@@ -2,6 +2,11 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Hvoy Docs",
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.hvoyai.com"
+    }
+  },
   "colors": {
     "primary": "#00C759",
     "light": "#34D976",
@@ -47,7 +52,7 @@
         "items": [
           {
             "label": "模型榜单",
-            "href": "https://www.hvoyai.com/leaderboard"
+            "href": "https://www.hvoyai.com/leaderboard/"
           },
           {
             "label": "站点信息",
@@ -66,8 +71,8 @@
             "href": "https://www.hvoyai.com/free-tokens/invite-codes"
           },
           {
-            "label": "模型择优",
-            "href": "https://www.hvoyai.com/model-select"
+            "label": "检测指南",
+            "href": "https://www.hvoyai.com/detection-guide/"
           },
           {
             "label": "连通性测试",
@@ -137,7 +142,8 @@
   },
   "scripts": [
     "/sidebar-toggle.js",
-    "/local-search.js"
+    "/local-search.js",
+    "/page-seo.js"
   ],
   "navigation": {
     "languages": [

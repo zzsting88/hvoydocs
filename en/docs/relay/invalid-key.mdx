@@ -1,7 +1,7 @@
 ---
 title: "Why is my API key invalid even though I copied it correctly?"
 sidebarTitle: "Invalid API key or permissions"
-description: "For invalid_api_key, Incorrect API key provided, or 401, check which key reached which host."
+description: "For a 401 or invalid_api_key error, check the API host, active profile, and authentication header without exposing your key."
 ---
 
 When you change relays, it’s easy to update the key and leave the old address in place. The previous site may return `401` even if you copied every character correctly. If the key went to an untrusted host, revoke it at the issuing site before continuing.

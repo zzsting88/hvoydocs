@@ -1,7 +1,7 @@
 ---
-title: "用 CC Switch 管理切换 Claude Code 和 Codex 配置"
+title: "用 CC Switch 切换 Claude Code 和 Codex 的中转配置"
 sidebarTitle: "CC Switch 与多工具切换"
-description: "用 CC Switch 分别管理 Claude Code 和 Codex 的中转配置，区分直连与本地路由，核对生效结果并安全回退。"
+description: "分别设置 Messages 和 Responses 接口，核对直连或本地路由实际使用的上游。切换失败时，恢复原配置并检查环境变量。"
 ---
 
 平时既要连个人测试中转，又要切回团队网关，来回改环境变量和配置文件既麻烦又容易串号。**CC Switch** 是一款管理本机配置的第三方桌面工具，能把 Claude Code、Codex 等 CLI 的供应商配置分开存、一键切。切换前先确认当前仓库允许把代码发给目标服务，别把工作代码误发到个人测试环境。

@@ -1,10 +1,12 @@
 ---
-title: "API errors: change the request or wait and retry?"
+title: "API error codes: when to fix the request and when to retry"
 sidebarTitle: "Error codes and broken streams"
-description: "Diagnose 400, 401, 402, 403, 404, 429, 502, 503, 504, and response.failed after HTTP 200."
+description: "Troubleshoot common 4xx and 5xx errors, check rate limits before retrying, and spot a failed stream even when the server returns HTTP 200."
 ---
 
 Keep the timestamp, request ID, and error `code` or `type`. Relays can translate upstream errors. The same status can have several causes, so use these as starting points.
+
+To rule out a client configuration issue, try the same endpoint and model in [Hvoy’s API key tester](https://www.hvoyai.com/en/api-key-tester/). Use a separate, low-budget test key. The relay may charge for the request.
 
 ## Immediate rejections
 

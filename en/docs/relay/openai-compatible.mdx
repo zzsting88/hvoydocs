@@ -1,7 +1,7 @@
 ---
 title: "OpenAI-compatible APIs: switch relays in an existing app"
 sidebarTitle: "OpenAI compatibility"
-description: "Configure a separate relay URL, key, and model ID in the OpenAI SDK. Catch duplicate v1 paths and verify streaming, structured replies, and tool calls one at a time."
+description: "Set a relay base URL, key, and model ID in the OpenAI SDK. Check for duplicate /v1 paths and test streaming, structured output, and tool calls."
 ---
 
 Before moving an OpenAI SDK app to a new relay, find the method your app calls. `chat.completions.create` and `responses.create` target different paths. A relay labeled “OpenAI-compatible” may not support both.

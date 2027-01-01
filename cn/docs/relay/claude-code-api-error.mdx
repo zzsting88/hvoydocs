@@ -1,7 +1,7 @@
 ---
-title: "Claude Code 报错排查：401/403、429、断流与升级异常"
+title: "Claude Code API Error 排查：401、403、429 和断流"
 sidebarTitle: "报错与网络排查"
-description: "按 HTTP 状态码快速定位 Claude Code 的 API Error、401/403 鉴权冲突、429 限流、网络断流和升级后异常。"
+description: "按状态码和报错信息检查认证变量、模型权限和限流原因。遇到连接超时、流式输出中断或升级后无法连接时，在运行 Claude Code 的终端复测。"
 ---
 
 Claude Code 弹出 `API Error` 时，最有用的信息是紧跟在后面的 **HTTP 状态码**、**第一句报错说明**和**请求 ID**。先截下来或记下来，再按下面的分类逐项查。

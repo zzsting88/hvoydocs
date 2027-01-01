@@ -1,7 +1,7 @@
 ---
-title: "Claude Code 模型切换、Opus 试用与上下文管理"
+title: "Claude Code 模型切换与上下文管理"
 sidebarTitle: "模型切换与上下文"
-description: "理清 --model、/model 和环境变量的优先级，按需单独试用 Opus，并用 /context 和 /compact 防止上下文超限。"
+description: "用 --model 临时指定 Opus，排查重启后模型设置失效的原因。遇到输入过长提示时，用 /context 查看占用，用 /compact 压缩对话。"
 ---
 
 用 Claude Code 时，最常遇到两个问题：明明昨天在会话里换了模型，今天重开又变回原来的；或者只回了一句“继续”，就报错 `prompt is too long`。下面把模型选择机制和上下文管理一次讲清。

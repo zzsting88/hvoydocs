@@ -1,10 +1,10 @@
 ---
-title: "Your first Hvoy relay check: do you need an account, and can it cost money?"
+title: "How to test an API relay on Hvoy"
 sidebarTitle: "Your first Hvoy check"
-description: "Test without signing in, prepare a limited key, and distinguish connectivity, a full check, and an incomplete request."
+description: "You can run a check without signing in, but the relay may charge for API calls. Use a limited test key and check what each result means."
 ---
 
-You don’t need to register or sign in to test on the [Hvoy homepage](https://www.hvoyai.com/). **The check makes real requests to the target API, so the provider may charge your account.** Cost depends on the model, tests, and provider rules. If you don’t have a key or prefer not to spend credits, start with the [leaderboard](https://www.hvoyai.com/leaderboard/).
+You don’t need to register or sign in to test on the [Hvoy homepage](https://www.hvoyai.com/en/). **The check makes real requests to the target API, so the provider may charge your account.** Cost depends on the model, tests, and provider rules. If you don’t have a key or prefer not to spend credits, start with the [leaderboard](https://www.hvoyai.com/en/leaderboard/).
 
 ## Run a check
 
@@ -15,6 +15,8 @@ You don’t need to register or sign in to test on the [Hvoy homepage](https://w
 Use a connectivity test to see whether the endpoint accepts a call. A full check also examines several aspects of the response. Neither replaces a file upload, tool call, or complete task in your own client.
 
 ## Interpret the outcome
+
+Compare your results with the sample report in the [Hvoy detection guide](https://www.hvoyai.com/en/detection-guide/).
 
 - **Incomplete:** Check the address, model access, funds, rate limits, and network messages. A missing result is neither a pass nor evidence of substitution. Avoid repeated attempts until you know what failed.
 - **Warning:** Note the specific discrepancy. Keep the group, model, and parameters fixed for a limited retest at another time, then try a sanitized task of your own. A version change or temporary outage can also affect results.

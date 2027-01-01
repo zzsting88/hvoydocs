@@ -1,7 +1,7 @@
 ---
 title: "How to reconcile a single API charge"
 sidebarTitle: "Billing details"
-description: "Match a request ID to a debit, avoid counting cached input twice and check whether context tiers, retries or rounding explain a discrepancy."
+description: "Match a request ID to a charge, check whether cached input was counted twice, and look for differences caused by context tiers, retries, or rounding."
 ---
 
 A usage record shows 8,200 input tokens and a separate line for 5,200 cache reads. Should you add them? It depends on whether the reads are a breakdown of the input total or an additional count.

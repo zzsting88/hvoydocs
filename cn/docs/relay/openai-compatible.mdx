@@ -1,7 +1,7 @@
 ---
-title: "OpenAI 兼容接口接入与流式回复处理"
+title: "OpenAI 兼容接口：Chat Completions 与流式回复"
 sidebarTitle: "OpenAI 兼容与流式"
-description: "给现有应用切换 OpenAI 兼容中转站，核对 Base URL 拼接，用 SDK 或 fetch 正确读取普通回复与 SSE 流式回复。"
+description: "用 OpenAI Node.js SDK 配置中转站 Base URL，测试普通对话。流式输出时按 SSE 事件拼接文本，检查结束原因，识别截断和工具调用。"
 ---
 
 现有项目本来就在用 OpenAI SDK，想换一家中转站测试，动手前先查清楚应用到底调了哪个方法：`chat.completions.create` 和 `responses.create` 走的是两条不同路径，站点写着“OpenAI 兼容”，不一定两个都支持。

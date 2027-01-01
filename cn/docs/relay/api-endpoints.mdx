@@ -1,10 +1,10 @@
 ---
 title: "中转站 API 端点速查：从查模型到第一次调用"
 sidebarTitle: "API 端点速查"
-description: "一张表分清 Models、Chat Completions、Responses、Messages 和 Images 接口的用途与路径，附拉取模型列表代码和首次排错。"
+description: "用 Node.js 查询可用模型 ID，对照 Chat Completions、Responses、Messages 和 Images 的接口路径与输入字段，排查首次调用报错。"
 ---
 
-在 Hvoy 榜单挑好中转站后，直接打开对应站点的接口文档准备接入（Hvoy 提供检测和榜单，不代发模型请求）。下面示例中的 `https://relay.example` 请替换为你实际使用的中转站地址，不是每家站都同时开放所有接口。
+在 [Hvoy 榜单](https://www.hvoyai.com/leaderboard/)挑好中转站后，直接打开对应站点的接口文档准备接入（Hvoy 提供检测和榜单，不代发模型请求）。下面示例中的 `https://relay.example` 请替换为你实际使用的中转站地址，不是每家站都同时开放所有接口。
 
 ## 一、拿到 Key 后，先拉一遍模型目录
 

@@ -1,7 +1,7 @@
 ---
 title: "Claude web search and code execution: verify that a tool ran"
 sidebarTitle: "Claude server tools"
-description: "Test web_search and code_execution separately on a Claude relay. Match call IDs to search results, execution output, and errors instead of relying on the text alone."
+description: "Test web search and code execution separately on a Claude API relay. Match each tool call ID to its results or errors."
 ---
 
 An answer that says “I searched” or includes Python code doesn’t establish that a search or execution took place. When testing a relay, check whether it passes through the tool calls and results as well as the answer.

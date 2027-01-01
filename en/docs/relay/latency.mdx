@@ -1,7 +1,7 @@
 ---
-title: "Is the connection slow, or is the model slow to respond?"
+title: "API latency: is the delay in the network or the model?"
 sidebarTitle: "Network vs. first-token latency"
-description: "Use curl to separate DNS, TCP, TLS, and first byte, then time the first text in a stream."
+description: "Use curl to measure DNS, TCP, TLS, and time to first byte. Compare those timings with the wait for the first visible text in a stream."
 ---
 
 If the service feels fast at work and slow at home, try the same computer on both networks. Measure the API host. The homepage may come from a cache on a different path.
