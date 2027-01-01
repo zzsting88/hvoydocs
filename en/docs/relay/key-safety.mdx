@@ -1,0 +1,29 @@
+---
+title: "Who can read an API key you enter in a tool?"
+sidebarTitle: "Key storage and exposure"
+description: "Check where local apps, websites, and hosted tools send credentials and respond to a key exposed in code, logs, or chat."
+---
+
+“Bring your own key” tells you whose account may be charged. It doesn’t tell you where the request originates. A web app might contact your relay directly or send the key through its own servers. Check the connection details and privacy terms before deciding.
+
+## Separate credentials by use
+
+- **Local apps:** Prefer the system keychain or the app’s credential store. Reference variable names in project settings. Keep values out of shared configuration, screenshots, and shell history.
+- **Your own web app:** Visitors can read values shipped in a frontend bundle or public environment variable. Keep the service key on the backend, authenticate users, and restrict models and usage.
+- **Third-party trials:** Issue a separate low-budget key, limited to the model you need if possible. Use a verified HTTPS address and disable the key when done.
+
+Coding assistants can also pick up secrets in logs, stack traces, and configuration files. Replace them with dummy values before sharing. Check previous messages and tool output too.
+
+## If a key escaped, revoke it first
+
+1. Disable or revoke it at the issuer. Deleting a message, retracting a screenshot, or making a repository private won’t invalidate existing copies.
+2. Review usage between the earliest possible exposure and revocation. Keep timestamps, models, amounts, and IDs for suspicious requests. Replace other exposed credentials too.
+3. Issue new keys only where needed. Update secret storage and restart affected processes. Verify new requests work and old credentials are no longer in use, then clean up history and shared copies.
+
+For a shared account, [assign separate key budgets](/en/docs/relay/key-budgets) rather than posting one credential in a group chat.
+
+## Related reading
+
+- [How to budget an API key for a background job](/en/docs/relay/key-budgets)
+- [What remains after you delete a chat?](/en/docs/relay/data-retention)
+- [Your first Hvoy relay check: do you need an account, and can it cost money?](/en/docs/relay/first-test)

@@ -1,0 +1,69 @@
+---
+title: "Claude Code 接入中转 API：地址、认证与验收"
+sidebarTitle: "中转接入"
+description: "从 Messages 路径反推 ANTHROPIC_BASE_URL，选对认证环境变量，并用只读文件任务验收工具调用和扣费。"
+---
+
+中转站会接收到 Claude Code 发出的提示词、代码片段和工具执行结果。接入工作仓库前，先确认团队允许把代码经由该服务转发，并了解中转站和上游的数据留存规则。
+
+在 [Hvoy 榜单](https://www.hvoyai.com/leaderboard)挑好分组后，去对应站点后台拿 API 地址和 Key；如果用的是 Hvoy 领到的免费 Key，可直接对照[免费 Token 使用教程](/cn/docs/hvoyai/tokenUsage)。
+
+## 一、先确认支持 Messages，再反推 `ANTHROPIC_BASE_URL`
+
+打开中转站接口文档，找到 **Anthropic Messages** 的请求示例。光在模型列表里看到 Claude，或者站点只提供 OpenAI 聊天补全接口，都不代表能直接跑 Claude Code。
+
+假设文档里的完整请求是：
+
+```text
+POST https://relay.example/team/v1/messages
+```
+
+Claude Code 会自动在后面拼接 `/v1/messages`，所以 `ANTHROPIC_BASE_URL` 应该填 `https://relay.example/team`——**保留站点自带的路由前缀（如 `/team`），不要多填 `/v1` 或 `/v1/messages`**。以后遇到 `404`，重点查网关收到的路径是不是变成了 `/v1/v1/messages`。
+
+## 二、选对认证变量，别两个一起设
+
+看服务商文档示例用的哪种请求头，**二选一**：
+
+- 要求 `Authorization: Bearer ...`：设置 `ANTHROPIC_AUTH_TOKEN`（值里**不要**自己加 `Bearer` 前缀）。
+- 要求 `x-api-key: ...`：设置 `ANTHROPIC_API_KEY`。
+
+在 Bash 或 PowerShell 里临时注入测试（以 Bearer 令牌、带 `/team` 前缀为例）：
+
+```bash
+# macOS / Linux (Bash)
+(
+  unset ANTHROPIC_API_KEY
+  export ANTHROPIC_BASE_URL='https://relay.example/team'
+  test -n "$ANTHROPIC_AUTH_TOKEN" && claude
+)
+```
+
+```powershell
+# Windows (PowerShell)
+$env:ANTHROPIC_BASE_URL = 'https://relay.example/team'
+claude
+```
+
+如果平时同时用 Claude Code 和 Codex，不想每次手敲变量，也可以用 [CC Switch](/cn/docs/relay/cc-switch) 统一管理；但记住不要一边用 CC Switch、一边又在终端启动脚本里写死同名变量。
+
+## 三、用一次只读任务验收工具调用
+
+普通聊天通了，不代表 Claude Code 能正常读文件、跑工具。新建一个空测试目录，在里面建一个 `sample.txt` 随便写几个字，启动 `claude` 发一条只读指令：
+
+```text
+只读取 sample.txt，复述里面的内容。不要修改文件，也不要运行其他命令。
+```
+
+重点看两件事：界面上有没有真正发起文件读取、回复内容对不对。如果纯聊天正常、一读文件就报错，说明中转站转发工具调用或工具结果时有兼容问题；如果输出到一半卡断，去查流式连接和代理超时。
+
+## 四、去后台核对模型和扣费
+
+按刚才的测试时间去中转站后台看调用明细。记住：**一次编程任务往往对应多条 API 请求**（先决定读文件，把文件内容发回去后再生成回复）。逐条核对实际模型 ID、输入输出 token、缓存计费项和总扣费，看和报价对不对得上。
+
+如果后台只记录了你传的别名，问清服务商这个别名实际映射到哪一版模型、失败时会不会悄悄降级成别的模型。模型自己在聊天里报出的名字不能当真。
+
+## 相关阅读
+
+- [Claude Code 安装与首次测试](/cn/docs/relay/claude-code-install)
+- [Claude Code 模型切换、Opus 试用与上下文管理](/cn/docs/relay/claude-code-models)
+- [Claude Code 报错排查：401/403、429、断流与升级异常](/cn/docs/relay/claude-code-api-error)

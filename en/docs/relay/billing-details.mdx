@@ -1,0 +1,43 @@
+---
+title: "How to reconcile a single API charge"
+sidebarTitle: "Billing details"
+description: "Match a request ID to a debit, avoid counting cached input twice and check whether context tiers, retries or rounding explain a discrepancy."
+---
+
+A usage record shows 8,200 input tokens and a separate line for 5,200 cache reads. Should you add them? It depends on whether the reads are a breakdown of the input total or an additional count.
+
+## Match one request to one record
+
+Find the request ID, timestamp and time zone in your application logs. Locate the corresponding usage entry and debit at the relay. Check the model version, group and price sheet in effect at that time. Today's rates may not apply to last month's request.
+
+If the request used a subscription allowance, check the change in units first. A pay-as-you-go estimate on the usage record may never have come out of your balance.
+
+## Remove the overlap
+
+In this hypothetical example, the input total **includes cache reads**. There are no cache writes and the response uses 900 output tokens. Assume rates of CNY 14 for regular input, CNY 3 for cache reads and CNY 44 for output, all per million tokens, with no other fees.
+
+```text
+Regular input: 8,200 − 5,200 = 3,000
+
+Costs in CNY:
+Input: 3,000 × 14 ÷ 1,000,000 = 0.042
+Reads: 5,200 × 3 ÷ 1,000,000 = 0.0156
+Output: 900 × 44 ÷ 1,000,000 = 0.0396
+Total: 0.0972
+```
+
+Charging all 8,200 tokens at the regular rate and adding cache reads would overstate the bill by CNY 0.0728. Conversely, if the relay explicitly reports regular input excluding cached tokens, use that figure without subtracting anything.
+
+## If the numbers still differ
+
+- **Only long documents cost more than expected.** Check which tokens count toward the threshold and which tier applies at the boundary. Does the higher rate cover the whole request or just the excess? Does the output rate change too?
+- **One action produced several debits.** Look for retries and tool calls around that time. Match each attempt to its request ID, status and charge. A client timeout doesn't tell you whether the server finished the job.
+- **Small differences add up.** Keep full precision across a batch. Compare rounding each charge with rounding the total, and check for a minimum fee.
+
+When asking the relay to review a charge, attach a redacted record, the applicable rates and your calculation. Point to the first line where the numbers differ. Leave out full keys and conversation text.
+
+## Related reading
+
+- [Where to look when model API costs suddenly rise](/en/docs/relay/reduce-costs)
+- [How to convert API relay multipliers into actual prices](/en/docs/relay/billing-multiplier)
+- [What evidence to submit for an API relay refund or billing dispute](/en/docs/relay/refunds)

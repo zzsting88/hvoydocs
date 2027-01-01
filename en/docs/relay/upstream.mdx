@@ -1,0 +1,30 @@
+---
+title: "Does an “official upstream” mean API access or a subscription?"
+sidebarTitle: "API vs. subscription upstreams"
+description: "Separate the plan a relay sells you from its own access rights, quotas, resale terms, and backup routes."
+---
+
+You pay a relay per request. Does the operator necessarily pay per request too? **Your billing arrangement and the relay’s source of access are separate questions.**
+
+## Identify the kind of access
+
+- **Provider API:** Access follows an API agreement. Usage, rate limits, and charges are usually available to the upstream project owner. A relay customer may not see that project.
+- **Product subscription:** The subscriber can use a product for a period under its terms. These may restrict models, usage windows, clients, or use cases. A subscription fee doesn’t translate directly into an API balance available on demand.
+
+A relay can also bundle metered API calls into a monthly plan. A monthly fee doesn’t reveal the upstream arrangement. A claim of official access doesn’t establish permission to resell it either.
+
+## Ask about a real workload
+
+Say your team wants to translate documents in a nightly batch. Instead of asking only whether the source is official, ask:
+
+1. Does this group permit automated calls by a team? Which terms cover this use and the operator’s right to provide the service to others?
+2. When jobs overlap, is the quota per key, per project, or shared across an account? Does exhaustion cause a wait, a surcharge, or a route change?
+3. If the route changes, do the processor, retention rules, or model version change too?
+
+Record the group and date with the answers. Don’t test with client documents if authorization or data handling is unclear. A model check can examine the response at that time, not the upstream contract.
+
+## Related reading
+
+- [What do New API, Sub2API, and CLI Proxy API do?](/en/docs/relay/relay-software)
+- [API subscription or pay as you go? Compare your usage patterns](/en/docs/relay/subscriptions)
+- [What remains after you delete a chat?](/en/docs/relay/data-retention)

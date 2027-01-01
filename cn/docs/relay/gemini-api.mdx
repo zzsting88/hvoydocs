@@ -1,0 +1,61 @@
+---
+title: "多模态识图 API 接入（以 Gemini 兼容接口为例）"
+sidebarTitle: "多模态识图接入"
+description: "通过 OpenAI 兼容接口给 Gemini 等多模态模型传本地 Base64 图片，用两张对照图验证识图链路并排查 413 报错。"
+---
+
+给多模态模型接图片识别时，只问一次“图里有什么”很难判断模型是真的看到了图片，还是根据提示词蒙的。最稳妥的验收方法，是用两张只差一个字符的测试图走一遍完整接口。
+
+## 一、先确认部署环境和接口格式
+
+先在**实际部署服务的机器**上发一条纯文本请求，确认网络、Key 和模型 ID 都通（如果在国内服务器部署，提前确认该中转站的网络可达性和数据条款，别用本机连得通代替生产环境测试）。
+
+下面的代码适用于支持 `image_url` 和 `data:` Base64 图片的 **OpenAI 兼容接口**。如果站点提供的是 Gemini 原生 `generateContent` 接口，要按 `contents` / `parts` 格式组装请求，别混用。
+
+## 二、把本地 PNG 转成 Base64 发送
+
+准备一张干净的白底黑字测试图 `sample.png`（例如图里只写 `K-042`，文件名和提示词里别透答案）。服务端安装 `openai`，配置 `RELAY_API_KEY` 和 `GEMINI_MODEL_ID`：
+
+```js
+import OpenAI from "openai";
+import { readFile } from "node:fs/promises";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.GEMINI_MODEL_ID;
+if (!apiKey || !model) throw Error("Missing config");
+
+const client = new OpenAI({
+  apiKey,
+  baseURL: "https://relay.example/v1",
+});
+
+const bytes = await readFile("sample.png");
+const url = "data:image/png;base64," + bytes.toString("base64");
+
+const result = await client.chat.completions.create({
+  model,
+  messages: [{
+    role: "user",
+    content: [
+      { type: "text", text: "只抄出图中的编号，看不清回复未知。" },
+      { type: "image_url", image_url: { url } },
+    ],
+  }],
+});
+
+console.log(result.choices[0]?.message.content);
+```
+
+## 三、换图复测与常见报错排查
+
+保持提示词不变，把图片换成另一张写着 `K-047` 的图再跑一次，确认输出跟着变且保留了前导零；也可以把其中一位遮掉，测模型会不会瞎猜。
+
+- **换了图却还返回旧编号**：检查代码读到的是不是新文件，以及你自己的应用缓存是不是只按文本提示词做了命中。
+- **纯文本正常、带图就报错**：核对这个模型分组是否支持图片输入、文件实际格式和 MIME 类型对不对，以及该线路是否接受 Base64 Data URL（部分站点要求公网图片 URL）。
+- **返回 `413 Payload Too Large`**：Base64 编码会让体积膨胀约三分之一，先压缩或裁剪出关键区域再传。调试日志里不要直接打印整串 Base64 图片数据。
+
+## 相关阅读
+
+- [图像生成 API 接入：文生图、改图与结果保存](/cn/docs/relay/image-api)
+- [OpenAI 兼容接口接入与流式回复处理](/cn/docs/relay/openai-compatible)
+- [中转站 API 端点速查：从查模型到第一次调用](/cn/docs/relay/api-endpoints)

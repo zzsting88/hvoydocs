@@ -1,0 +1,57 @@
+---
+title: "图像生成 API 接入：文生图、改图与结果保存"
+sidebarTitle: "生图与取图"
+description: "区分文生图和参考图编辑接口，用 OpenAI SDK 调用 Images API，并正确处理 url、b64_json 和异步任务返回值。"
+---
+
+用 API 做封面、配图或商品背景时，如果需要叠加经常变动的标题和日期，最好只让模型生成干净的底图、把文字留给前端排版，这样改字时不用重新花钱生图。
+
+## 一、先选文生图还是图片编辑
+
+- **文生图（从零画图）**：查站点是否提供 `POST /v1/images/generations`，确认选中的模型 ID 支持生图（很多标着“多模态”的模型只能看图，不能画图）。
+- **参考图编辑（改图）**：手里已有获授权的原图、只想局部修改或调整构图，查 `POST /v1/images/edits` 或站点文档指定的编辑接口，核对上传字段、图片格式和要不要传蒙版（mask），别把本地文件路径直接写进 `prompt`。
+
+## 二、调用同步 Images 接口示例
+
+下面假设站点提供同步的 OpenAI 兼容 Images 接口。服务端安装 `openai`，设好 `RELAY_API_KEY` 和 `IMAGE_MODEL_ID`；调用前顺手看一眼站点是按张、按分辨率还是按 token 计费：
+
+```js
+import OpenAI from "openai";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.IMAGE_MODEL_ID;
+if (!apiKey || !model) throw Error("Missing config");
+
+const client = new OpenAI({
+  baseURL: "https://relay.example/v1",
+  apiKey,
+  maxRetries: 0,
+});
+
+const result = await client.images.generate({
+  model,
+  prompt: "竖版纸雕插画，夜晚窗台上一本打开的书，画面上半部留出深蓝色空白，不要文字和边框。",
+});
+
+for (const image of result.data ?? []) {
+  if (image.b64_json) console.log("base64");
+  else if (image.url) console.log("url");
+  else console.log("unknown");
+}
+```
+
+提醒：提示词里的“竖版”只影响构图倾向，如果业务需要精确像素尺寸，要传模型支持的 `size` 参数，拿到图片后再校验实际宽高。
+
+## 三、按返回格式保存图片
+
+示例只打印返回类型，避免把临时图片链接或大片 Base64 塞进日志。根据接口实际返回分三种方式处理：
+
+- **返回 `url`**：核对域名来自可信存储，在链接过期前赶紧下载转存到自己的对象存储里。下载图片时**不要把中转站 API Key 放进请求头转发给图片域名**。
+- **返回 `b64_json`**：把每一项做 Base64 解码，校验文件头类型和大小后再存盘，不能把编码字符串直接保存成 `.png`。
+- **只返回任务 ID（异步生图）**：不少绘图模型走异步任务接口，按站点文档拿任务 ID 轮询状态。遇到请求超时也先查原任务状态，别盲目重提导致重复扣费。
+
+## 相关阅读
+
+- [多模态识图 API 接入（以 Gemini 兼容接口为例）](/cn/docs/relay/gemini-api)
+- [中转站 API 端点速查：从查模型到第一次调用](/cn/docs/relay/api-endpoints)
+- [API 账单对不上，怎么逐条复算？](/cn/docs/relay/billing-details)

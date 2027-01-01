@@ -1,0 +1,44 @@
+---
+title: "What to check when Claude Code reports an API Error"
+sidebarTitle: "API Error reference"
+description: "Use the HTTP status and failure stage to check Claude Code request paths, model parameters, and billing, then collect the details a provider can trace."
+---
+
+The most useful clues after `API Error` are the status code and the first specific explanation. Note any field names and request IDs. If all you see is a timeout, connection reset, or missing response, start with [network and streaming checks](/en/docs/relay/claude-code-network).
+
+## Request or address errors
+
+**400** usually calls for a change to the request. If the message names a model, check which IDs the endpoint accepts. If it names a field such as `tool_reference`, check that the gateway supports the feature and forwards the required headers. For excessive input, [reduce the context](/en/docs/relay/claude-code-context).
+
+**404** can mean a missing route or an unknown model. Look at which one the response names. If the gateway received `/v1/v1/messages`, check for an extra `/v1` in the base URL. If the path is correct and the error says `model not found`, check the model mapping instead of changing the URL again.
+
+## Credentials, access, or limits
+
+- **401 or 403:** Identify the destination, then check credentials and model access. See [authentication and permissions](/en/docs/relay/claude-code-403).
+- **402:** Some gateways use this status for billing limits. For budget errors, check project and key caps. For balance errors, check how the model is billed and whether any usage is awaiting settlement. The account total alone may not explain the error.
+- **429:** Follow the [rate limit guidance](/en/docs/relay/claude-code-429). Changing keys may leave the same shared project limit in place.
+
+## Temporary service failures
+
+A `500`, `502`, `503`, or `504` can come from a gateway, proxy, or upstream service. A `529` often indicates overload. Check service status and, if safe to repeat the task, wait before trying once more.
+
+For an HTML error page, save the page title and time for the network or gateway administrator. If only tool calls fail, specify whether the failure occurred before reading a file or after submitting its contents.
+
+## A useful support report
+
+Summarize one failure rather than uploading an entire session:
+
+```text
+Time and zone: Tuesday 14:26 UTC+8 (include the date)
+Endpoint: POST /v1/messages
+Symptom: Short chat works. Reading a test file leads to 400.
+Field: tool_reference
+```
+
+Include the output of `claude --version`, the requested model ID, and a request ID for private lookup. Remove keys, authentication headers, file contents, and personal paths. An empty usage log doesn't prove the gateway never saw the request. It may have rejected it before forwarding.
+
+## Related reading
+
+- [Claude Code 401 and 403 errors: check credentials and model access](/en/docs/relay/claude-code-403)
+- [Claude Code error 429: when to retry and how to resume work](/en/docs/relay/claude-code-429)
+- [Troubleshoot Claude Code timeouts and interrupted streams](/en/docs/relay/claude-code-network)

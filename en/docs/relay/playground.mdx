@@ -1,0 +1,45 @@
+---
+title: "Compare model replies with a task in a playground"
+sidebarTitle: "Playground tests"
+description: "Test whether models preserve exceptions in a fictional schedule change. Compare time to first output, complete replies, and charges, then repeat in your client."
+---
+
+If you turn internal schedules into customer notices, one question matters early in model selection: will the model turn “pickup only” into “all orders”?
+
+Use Hvoy’s tests and rankings to shortlist models, then try them in your provider’s playground. The provider may charge for requests or save conversations. Check the pricing and history settings before testing, and keep real orders and API keys out of the prompt.
+
+## Define a correct answer first
+
+Here’s a fictional store notice. A correct reply must preserve the locations, timing, order types, and customer options. It must not promise a refund.
+
+```text
+Turn this schedule into a customer text message.
+Return just the message. Add no new promises.
+
+North Street pauses pickup on Saturday afternoon.
+Morning pickup is unchanged.
+Customers booked for the afternoon may move to Sunday
+or contact the store to choose another time.
+Delivery orders are unaffected.
+South Street stays open as usual.
+```
+
+“North Street is closed on Saturday” reads naturally but affects more customers than the original. “We’ve moved your pickup to Sunday” also fails because the customer was supposed to choose.
+
+## Change only the model
+
+1. Start a blank conversation and select a specific model ID. If automatic routing hides the actual model, label the result with the route instead of attributing it to a particular model.
+2. Use the same prompt and output limit. Keep any system instructions, web search, and other tool settings consistent.
+3. Record the time to first visible output, time to completion, and settled charge separately. Mark missing or altered conditions in each reply, then open a fresh chat for the next model.
+
+If both replies pass, try a follow-up: “Make it one sentence, keeping every exception.” Continue in each model’s original conversation this time so you can see whether the revision loses any conditions.
+
+## Repeat the task in your everyday client
+
+A single text message won’t establish how a model handles long documents or tool calls. Retest the shortlisted model with the same material in the client you normally use. If the result changes substantially, check the [model ID and endpoint settings](/en/docs/relay/client-settings), then look for history or additional instructions the client may have included.
+
+## Related reading
+
+- [Add a custom provider in Chatbox and Cherry Studio](/en/docs/relay/chatbox-cherry-studio)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)
+- [How to read an API relay's model catalog](/en/docs/relay/model-catalog)

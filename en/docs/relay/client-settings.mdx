@@ -1,0 +1,46 @@
+---
+title: "Set the API URL, protocol, and model ID in a client"
+sidebarTitle: "Client settings"
+description: "Turn a full request URL into the correct host, base URL, or endpoint path. Check model IDs and key fields to fix duplicate paths and authentication errors."
+---
+
+The provider gives you a full request URL, but the client asks for a host and a path. Find out which part the client adds automatically before pasting anything. Hvoy publishes tests and rankings. A ranking page URL isn’t an API endpoint.
+
+## Work backward from the full URL
+
+Suppose the provider’s example sends a request to `https://api.example/team/v1/chat/completions`. In this example, the service requires the `/team` prefix. Here’s how the same address fits different clients:
+
+- **Full request URL:** If the client appends nothing, enter the full URL above.
+- **Base URL:** If the client adds `/chat/completions`, enter `https://api.example/team/v1`.
+- **Service address:** If the client adds `/v1/chat/completions`, enter `https://api.example/team`.
+- **Separate host and path:** Enter `https://api.example` for the host and `/team/v1/chat/completions` for the path.
+
+Field labels alone may not tell you what the client appends. Check the request preview or field instructions. If the host field rejects paths and there’s nowhere to enter `/team`, ask the provider for a compatible endpoint.
+
+## Match the protocol to the model
+
+Check where the provider’s sample request goes. `/chat/completions`, `/responses`, and `/messages` use different request formats. Even on the same host, you can’t just change the URL and keep the old request format.
+
+Copy the full ID from the list of models supported by that endpoint, including any required prefix. You can choose a convenient display name in the client, but keep it separate from the model field sent to the provider.
+
+## Does the key field need Bearer?
+
+If the client asks for an API key and builds the authentication header for you, enter only the key. When setting headers manually, check whether the provider requires `Authorization` or `x-api-key`. For example, if the provider specifies Bearer authentication, the header format is:
+
+```text
+Authorization: Bearer $RELAY_API_KEY
+```
+
+The variable stands in for a secret. Only tools that support variable expansion will read its value. A plain text field may send the literal characters instead. Use the client’s secret storage feature.
+
+## Send a plain text request first
+
+Start a new conversation, select the configured model, and leave attachments and tools off. For `401`, check the key issuer and authentication format. For `404`, compare the actual request path and the model named in the error. Status codes are clues, so read the response details too.
+
+After a complete reply, enable streaming, images, or tool calls one at a time. If a request fails, you’ll know which capability to investigate. For desktop chat apps, see [Chatbox and Cherry Studio settings](/en/docs/relay/chatbox-cherry-studio).
+
+## Related reading
+
+- [Compare model replies with a task in a playground](/en/docs/relay/playground)
+- [Add a custom provider in Chatbox and Cherry Studio](/en/docs/relay/chatbox-cherry-studio)
+- [Relay API endpoints: from the model catalog to your first request](/en/docs/relay/api-endpoints)

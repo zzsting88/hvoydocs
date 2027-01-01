@@ -1,0 +1,60 @@
+---
+title: "Your first Claude Code session: from installation check to first reply"
+sidebarTitle: "First connection"
+description: "Enter a gateway token in a temporary Bash environment, check Claude Code's session status, and test the connection without sending project code."
+---
+
+For your first test, check that the terminal can run Claude Code and that your message reaches the intended service. Start in an empty directory so the test doesn't involve work files.
+
+## Find the command
+
+The first command should print a version. The second should list startup options.
+
+```bash
+claude --version
+claude --help
+```
+
+If the command isn't found, check the [installation guide](/en/docs/relay/claude-code-install) for your system. On a managed computer, use the package your team provides. Reopen the terminal after installation and run `command -v claude` to locate the executable. In PowerShell, use `Get-Command claude`.
+
+## Connect for one session
+
+This example assumes a gateway that accepts Messages requests and Bearer tokens. If you sign in with an account, follow the client's login prompts and skip this configuration.
+
+Verify the gateway address and check your user settings for old endpoints or credentials that could override this test. Replace the example URL with the provider's base URL. Open Bash, turn off command tracing and terminal recording, then run the whole block:
+
+```bash
+(
+  unset ANTHROPIC_API_KEY
+  export ANTHROPIC_BASE_URL='https://relay.example'
+  read -r -s -p 'Gateway token: ' ANTHROPIC_AUTH_TOKEN || exit 1
+  printf '\n'
+  test -n "$ANTHROPIC_AUTH_TOKEN" || exit 1
+  export ANTHROPIC_AUTH_TOKEN
+  claude
+)
+```
+
+Enter the token only at the `Gateway token:` prompt. The input stays hidden. The parentheses limit the settings to a subshell and its child processes. Exiting leaves your original terminal variables unchanged.
+
+## Check the destination
+
+Type `/status` inside Claude Code and review the connection and model details shown. If you see an unfamiliar address, exit and inspect `env` in user settings. Otherwise, try a short message. This call may incur a charge.
+
+```text
+Without using tools, translate “春雨” into English.
+```
+
+After the reply, match the time to a usage entry at the gateway. If the provider doesn't expose records, ask an administrator to look up the request ID. A reply alone doesn't identify the route.
+
+## Start again later
+
+For occasional use, repeat the temporary setup. For regular use, have a credential manager supply the token at launch. Keep plaintext tokens out of project settings and command history.
+
+If the command starts but you get no reply, see [API error troubleshooting](/en/docs/relay/claude-code-api-error). For multiple command-line tools, see [manual CLI setup](/en/docs/relay/cli-setup).
+
+## Related reading
+
+- [Connect Claude Code to a relay API](/en/docs/relay/claude-code-relay)
+- [How Claude Code selects models: aliases, defaults, and overrides](/en/docs/relay/claude-code-models)
+- [What to check when Claude Code reports an API Error](/en/docs/relay/claude-code-api-error)

@@ -1,0 +1,29 @@
+---
+title: "Can I use my existing key on a different domain with the same name?"
+sidebarTitle: "Verify relay domains"
+description: "Check sign-in, payment, and API destinations before accepting a backup domain, migration notice, or profile import."
+---
+
+Don’t send the key yet. Matching logos and names don’t establish shared accounts. Even a working list of models doesn’t establish who operates the new address.
+
+## Read the hostname
+
+Suppose you normally sign in at `relay.example`. These addresses look similar but have different meanings:
+
+- `api.relay.example` is a subdomain. Still check that the setup guide lists it as an API host.
+- `relay.example.other.example` is under `other.example`. The familiar name at the start is misleading.
+- In `other.example/relay.example`, the familiar name is just a path. The request goes to `other.example`.
+
+HTTPS protects the connection to the host you visited. It doesn’t establish ownership of a brand.
+
+## Verify a migration or backup address
+
+Cross-check an existing bookmark, announcement in the old dashboard, or established support channel. Don’t rely on the account that sent the link. Sign-in, payment, and API hosts may legitimately differ. Verify each purpose. Preview imported profiles and check the Base URL before saving.
+
+If a key already went to the wrong place, [revoke and replace it](/en/docs/relay/key-safety) at the original site. If you entered a password too, change it through a trusted address, sign out other sessions, and review billing and account changes.
+
+## Related reading
+
+- [Who can read an API key you enter in a tool?](/en/docs/relay/key-safety)
+- [Set the API URL, protocol, and model ID in a client](/en/docs/relay/client-settings)
+- [Why is my API key invalid even though I copied it correctly?](/en/docs/relay/invalid-key)

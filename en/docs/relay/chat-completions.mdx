@@ -1,0 +1,73 @@
+---
+title: "Chat Completions API: send messages and read streamed or complete replies"
+sidebarTitle: "Chat Completions"
+description: "Send a Node.js chat request, check choices and finish_reason, and assemble delta.content from SSE events without accepting a disconnected stream as a complete answer."
+---
+
+A pickup notice contains the code `R-208`. A regular request can return the whole answer at once, but a stream might split it into `R-` and `208`. Display the incoming text as it arrives, but wait for completion before enabling the copy button.
+
+## Start with a non-streaming request
+
+This example assumes `POST /v1/chat/completions` with Bearer authentication. Run it in a server-side Node.js environment with `fetch`. Replace the example address and set `RELAY_API_KEY` and `RELAY_CHAT_MODEL` to the relay’s key and chat model ID.
+
+```js
+const key = process.env.RELAY_API_KEY;
+const model = process.env.RELAY_CHAT_MODEL;
+if (!key || !model) throw Error("Missing config");
+const url = "https://relay.example/v1/chat/completions";
+const request = {
+  model,
+  stream: false,
+  messages: [{
+    role: "user",
+    content: "Pickup code only: locker 3, pickup code R-208.",
+  }],
+};
+const res = await fetch(url, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${key}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(request),
+});
+if (!res.ok) throw Error(`HTTP ${res.status}`);
+const body = await res.json();
+if (body.error) throw Error("API error");
+const choice = body.choices?.[0];
+const text = choice?.message?.content;
+if (choice?.finish_reason !== "stop" || !text?.trim()) {
+  throw Error("Incomplete text reply");
+}
+console.log(text.trim());
+```
+
+Keep `messages` in conversation order. To ask for the locker number next, retain the original `user` message and full `assistant` reply in the array, then append the question. Don’t send only “Which locker?” and assume the server remembers the notice.
+
+## Switch to streaming
+
+After setting `stream` to `true`, replace the JSON body reader with a client that understands server-sent events (SSE). Blank lines separate events in this simplified example.
+
+```text
+data: {"choices":[{"index":0,"delta":{"content":"R-"}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"208"}}]}
+
+data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+```
+
+Append `delta.content` separately for each `index`, without inserting spaces. Role-only or usage-only events may contain no text. A network chunk need not match a complete event, so don’t parse each raw chunk as JSON.
+
+## Know when to withhold the result
+
+- `length` indicates a generation limit. The pickup code may be incomplete.
+- `tool_calls` indicates a tool request, not the end of a plain text answer.
+- If the connection closes before the expected end event, mark the current text incomplete. Clear old fragments before retrying so you don’t splice two replies together.
+
+## Related reading
+
+- [How to test a Claude API relay with a Messages request](/en/docs/relay/claude-api)
+- [Grok API: check which event notice is current](/en/docs/relay/grok-api)
+- [API errors: change the request or wait and retry?](/en/docs/relay/error-codes)

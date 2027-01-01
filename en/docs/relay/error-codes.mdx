@@ -1,0 +1,32 @@
+---
+title: "API errors: change the request or wait and retry?"
+sidebarTitle: "Error codes and broken streams"
+description: "Diagnose 400, 401, 402, 403, 404, 429, 502, 503, 504, and response.failed after HTTP 200."
+---
+
+Keep the timestamp, request ID, and error `code` or `type`. Relays can translate upstream errors. The same status can have several causes, so use these as starting points.
+
+## Immediate rejections
+
+- **400:** Check the named parameter. Try short text without optional fields, then add images, tools, or structured output one at a time. For a policy rejection, follow the service rules rather than resubmitting.
+- **404:** Check the final path for a doubled `/v1`. Verify that the endpoint accepts the model ID. An unknown model can also produce a 404.
+- **401 / 403:** Check [credentials and permissions](/en/docs/relay/invalid-key). Ask the provider about eligibility if it specifies account or regional restrictions.
+- **402:** If the error concerns billing, check available funds, key budgets, and plan coverage separately. An account balance doesn’t grant every key access.
+
+## Intermittent failures
+
+**429** may indicate too many requests, too many tokens per interval, or exhausted quota. Read the details. Honor `Retry-After` if present and reduce concurrency. For exhausted quota, check the reset time instead of retrying immediately.
+
+**502 / 503 / 504** generally mean an invalid upstream response, temporary unavailability, or a gateway timeout, respectively. If your client times out first, there may be no HTTP status. Retry only repeatable operations, with a delay and a limit. Check whether your SDK already retries before adding another loop.
+
+## HTTP 200 but only half a reply
+
+An open stream can still fail. A Responses stream ending in `response.failed` is a failure even if text arrived earlier. Check the protocol’s terminal event and stop reason. Keep partial output separate from finished results.
+
+If a tool may have created a ticket, sent mail, or made a payment, check that system before retrying. A timeout only tells you that the result didn’t arrive in time.
+
+## Related reading
+
+- [Why is my API key invalid even though I copied it correctly?](/en/docs/relay/invalid-key)
+- [Why is the model API timing out when the status page looks normal?](/en/docs/relay/status)
+- [Model API failover: when is a retry safe?](/en/docs/relay/failover)

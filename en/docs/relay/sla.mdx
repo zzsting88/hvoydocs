@@ -1,0 +1,42 @@
+---
+title: "How to read a model API SLA: availability, exclusions, and credits"
+sidebarTitle: "SLA terms"
+description: "Compare time-based and request-based availability, check how interrupted streams and retries count, and collect evidence for a service credit claim."
+---
+
+Live captions keep cutting out during an event, yet the provider reports a high overall success rate for the month. Both observations can be true. To find out whether the interruption qualifies for compensation, locate the service level agreement (SLA) that applies to your account.
+
+## Identify what the agreement covers
+
+Check the contracting party, plan, effective date, and covered services. A commitment to gateway reachability alone says little about whether a particular model will stream captions continuously. If a model is covered, check the version, region, and streaming endpoint too.
+
+Hvoy tests and the provider’s historical success rates describe observations under specific conditions. Eligibility for compensation depends on the agreement.
+
+## Check the denominator and the definition of failure
+
+These are examples. Use the formula in your agreement for an actual claim.
+
+```text
+Time: available time ÷ eligible time
+Requests: successful calls ÷ eligible calls
+```
+
+A brief outage during peak viewing can affect many requests. It may weigh more heavily in a request-based calculation than in a time-based one. Check the measurement period, time zone, and whether the provider measures models separately.
+
+Ask the provider how these cases would count:
+
+- The API returns a success status but the caption stream breaks halfway through. Does success require response headers, initial content, or complete output?
+- A backup route succeeds after the captions should have appeared. Is there a completion deadline? Do retries count as one call or several attempts?
+- The provider attributes the interruption to scheduled maintenance. How much notice does the agreement require, through which channel, and did the notice qualify?
+
+## Keep evidence of interruptions
+
+Record start and end times with time zones, model versions, request IDs, and where each stream stopped. Save redacted logs and the [status page notice](/en/docs/relay/status) as it appeared at the time. Separate confirmed failures from calls still under investigation.
+
+Check the claim deadline, submission channel, eligible charges, and compensation cap. If the remedy is a credit against future bills, check whether unused credit carries over. Don’t budget for a cash refund.
+
+## Related reading
+
+- [Buying model API access: what to verify after a successful relay trial](/en/docs/relay/procurement)
+- [Why do requests fail on a route with high availability?](/en/docs/relay/reliability)
+- [Model API failover: when is a retry safe?](/en/docs/relay/failover)

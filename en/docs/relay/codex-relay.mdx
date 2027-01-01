@@ -1,0 +1,57 @@
+---
+title: "Connect Codex CLI to a relay API"
+sidebarTitle: "Codex setup"
+description: "Add a custom provider to config.toml, pass the key through an environment variable, and test the Responses API and tool calls with a read-only task."
+---
+
+If a key works in a chat app but fails in Codex CLI, check the API first. This setup uses the Responses API. If the provider only lists Chat Completions, ask whether your model accepts Responses requests and supports tool calls.
+
+Check the API address, model ID, and key with the provider you choose. If you claimed free tokens from Hvoy, [look up the matching API URL](/en/docs/hvoyai/tokenUsage) first.
+
+## Add a provider to your existing configuration
+
+Back up `~/.codex/config.toml`. If `model` or `model_provider` already exists, edit the existing value instead of adding a duplicate at the end. Both are top-level settings and belong above the first bracketed table header.
+
+```toml
+model = "your-model-id"
+model_provider = "work_api"
+
+[model_providers.work_api]
+name = "Work API"
+base_url = "https://relay.example/v1"
+wire_api = "responses"
+env_key = "CODEX_WORK_KEY"
+```
+
+- Replace `your-model-id` with the full ID of a model your key can access.
+- `work_api` is a local name. It must match the last part of the table header. If the name is taken, change it in both places.
+- For an endpoint at `https://relay.example/v1/responses`, the `base_url` ends at `/v1`. Replace the example domain before connecting.
+
+## Check the key in the terminal that starts Codex
+
+Set `env_key` to the variable name, not the secret. Use your local secret manager to supply `CODEX_WORK_KEY`. On macOS or Linux, check that a child process can read a nonempty value without printing it:
+
+```sh
+sh -c 'test -n "$CODEX_WORK_KEY" && printf "set\n"'
+```
+
+Seeing `set` only confirms that the variable is available. If nothing appears, check whether you exported it, especially in an editor terminal or remote session.
+
+## Test a file read
+
+Create `note.txt` in a temporary directory with no private code. Write a sentence of your choice in the file. Start `codex` from the same terminal and send this in a new conversation:
+
+```text
+Read only note.txt and repeat its first line.
+Do not change any files.
+```
+
+Check that Codex attempts a file read and returns the right text. If your provider offers request logs, match the time, model, and status. If you get a reply but no file contents, check local permission prompts first, then verify tool support on the endpoint.
+
+A path ending in `/responses/responses` points to a base URL problem. If an error still names your previous account or model, check launch arguments and the active configuration. To roll back, quit Codex, restore the backup, and start a new session.
+
+## Related reading
+
+- [Troubleshoot Codex CLI timeouts and interrupted streams](/en/docs/relay/codex-network)
+- [Switch Claude Code and Codex gateways with CC Switch](/en/docs/relay/cc-switch)
+- [Manual CLI setup: connect different tools to one gateway](/en/docs/relay/cli-setup)

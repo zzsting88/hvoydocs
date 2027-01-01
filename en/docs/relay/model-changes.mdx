@@ -1,0 +1,27 @@
+---
+title: "A relay is retiring a model. What needs to change?"
+sidebarTitle: "Model retirements and price changes"
+description: "Identify affected IDs, groups, and dates in a changelog and plan a trial, cutover, and fallback."
+---
+
+A retirement can affect one route or an entire version. Find the **exact model ID, group, endpoint, and effective time**, including time zone, in the notice. A similar display name doesn’t establish that another model is affected.
+
+## Find callers still using the old version
+
+Filter recent usage by the old ID and trace callers by project or key identifier. Check infrequent jobs too. Month-end reports, editor fallbacks, routing rules, and test environments may not appear in today’s usage.
+
+For a price change alone, check whether existing plans are affected. Reprice one real usage record at both rates and calculate how many jobs fit the budget. If the ID and protocol stay the same, you usually don’t need to rewrite the request.
+
+## Keep versions separate during cutover
+
+1. Copy the profile and label the candidate clearly. Check allowlists, context limits, and tool support against the new listing.
+2. Run a noncritical task through input, streaming, and tool use. Verify the recorded response and charge before moving more work.
+3. Define a stopping rule, such as pausing when structured output fails to parse. Once the old ID expires, rollback requires another tested route. Restoring the old file won’t bring the retired ID back.
+
+After the deadline, check for usage and failures on the old ID again. Timestamps can point to missed scheduled jobs or processes that never restarted.
+
+## Related reading
+
+- [How to read an API relay's model catalog](/en/docs/relay/model-catalog)
+- [Claude Code stopped connecting after an update. What changed?](/en/docs/relay/claude-code-updates)
+- [How smart routing selects a model and an upstream route](/en/docs/relay/smart-routing)

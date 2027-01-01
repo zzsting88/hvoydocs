@@ -1,0 +1,45 @@
+---
+title: "Switch Claude Code and Codex gateways with CC Switch"
+sidebarTitle: "CC Switch"
+description: "Create separate CLI profiles in CC Switch, distinguish direct connections from local routing, verify a switch, and restore a working configuration."
+---
+
+If you move between a personal test environment and a team gateway, CC Switch can save a profile for each. It's a third-party desktop tool that manages local configuration. Before switching, check that the destination is approved for the repository. Take particular care not to send team code to a personal test environment.
+
+## Keep a working configuration
+
+Choose an installer for your operating system and architecture from the [CC Switch releases](https://github.com/farion1231/cc-switch/releases). Check that the target CLI is installed and note the current sign-in method and model.
+
+```bash
+claude --version
+codex --version
+```
+
+Run only the check for the tool you plan to use. Switching can rewrite the tool's own settings and authentication files. Back up what you need in a private location outside the repository. If you use account sign-in, make sure you can sign in again.
+
+## Create a profile for each tool
+
+Select the target tool in CC Switch before adding a custom provider. Give it a descriptive name, such as “Team test · read-only reviews.” The same gateway can require different base URLs for different tools.
+
+- **Claude Code:** Choose a Messages-compatible configuration. For `https://relay.example/v1/messages`, enter `https://relay.example` as the base URL. Choose Bearer or API key authentication as required by the gateway.
+- **Codex:** If the provider supports Responses, check what the preset appends. For `https://relay.example/v1/responses` and a preset that adds `/responses`, enter `https://relay.example/v1`.
+
+Before using an import link, check the application the browser will open, the destination host, and the model. The link may contain a full credential. Don't forward or screenshot it. Enter the details manually if the source is uncertain.
+
+## Verify the active profile
+
+Saving a provider may not activate it. Select the destination profile, switch to it, and restart the relevant CLI. In direct mode, check the destination domain. If you deliberately enabled local routing, a loopback address in the CLI may be expected. Check the upstream selected by the local router as well.
+
+Send a short message from an empty directory and match it to a record at the destination gateway. The test may incur charges. If fetching the model list fails, check whether that endpoint is available. Listing and calling models may require different permissions.
+
+## Restore the original setup
+
+Pause new work and switch back to the original profile. Restore the previous routing mode if you changed it. If the CLI still points to the wrong address after restarting, check whether shell startup scripts supply a separate URL and credentials.
+
+If needed, close the tools before restoring the backup and signing in again. Choose one place to maintain each configuration so CC Switch and [manual settings](/en/docs/relay/cli-setup) don't overwrite each other.
+
+## Related reading
+
+- [Manual CLI setup: connect different tools to one gateway](/en/docs/relay/cli-setup)
+- [Connect Claude Code to a relay API](/en/docs/relay/claude-code-relay)
+- [Connect Codex CLI to a relay API](/en/docs/relay/codex-relay)

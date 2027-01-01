@@ -1,0 +1,39 @@
+---
+title: "Where should I install Claude Code: terminal, editor, or remote host?"
+sidebarTitle: "Where to install Claude Code"
+description: "Check the CLI path on macOS, Windows, Linux, and remote development environments before setting credentials."
+---
+
+The editor extension opens, but your terminal can’t find `claude`. Check which terminal you opened. If the editor is connected to a remote machine, its integrated terminal may run there. Reinstalling on your laptop won’t add a command to the remote host.
+
+## Choose where it runs
+
+- **Local terminal:** Install the CLI locally. A standalone terminal session makes startup flags and environment variables easier to check on your first relay test.
+- **Editor:** Follow the extension instructions and check whether it runs locally or remotely. Opening an extension doesn’t mean it uses the credentials in your current shell.
+- **WSL, containers, or remote hosts:** If you run the CLI there, check installation and network permissions in that environment. Don’t put a personal key in a shared image.
+
+## Install and check the path
+
+On macOS with Homebrew:
+
+```bash
+brew install --cask claude-code
+```
+
+On native Windows with WinGet, use PowerShell:
+
+```powershell
+winget install Anthropic.ClaudeCode
+```
+
+For Linux or another installation method, see the [Claude Code setup guide](https://code.claude.com/docs/en/setup). If you already have an installation, identify its source before adding a second copy in another directory.
+
+Open a new terminal. Run `command -v claude` on macOS or Linux, or `Get-Command claude` in PowerShell, to find the executable. Then run `claude --version`. If the command is missing, check the user’s PATH before changing API settings or keys.
+
+Once you see a version, [send a test message](/en/docs/relay/claude-code-quickstart). If the CLI works but the extension fails, check the extension’s provider settings and launch environment separately.
+
+## Related reading
+
+- [Your first Claude Code session: from installation check to first reply](/en/docs/relay/claude-code-quickstart)
+- [Connect Claude Code to a relay API](/en/docs/relay/claude-code-relay)
+- [Claude Code stopped connecting after an update. What changed?](/en/docs/relay/claude-code-updates)

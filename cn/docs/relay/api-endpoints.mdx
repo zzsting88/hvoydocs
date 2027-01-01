@@ -1,0 +1,52 @@
+---
+title: "中转站 API 端点速查：从查模型到第一次调用"
+sidebarTitle: "API 端点速查"
+description: "一张表分清 Models、Chat Completions、Responses、Messages 和 Images 接口的用途与路径，附拉取模型列表代码和首次排错。"
+---
+
+在 Hvoy 榜单挑好中转站后，直接打开对应站点的接口文档准备接入（Hvoy 提供检测和榜单，不代发模型请求）。下面示例中的 `https://relay.example` 请替换为你实际使用的中转站地址，不是每家站都同时开放所有接口。
+
+## 一、拿到 Key 后，先拉一遍模型目录
+
+如果站点支持 Bearer 鉴权和 `GET /v1/models`，可以先在服务端跑下面这段 Node.js 代码，打印这把 Key 能看到的完整模型 ID（只提供网页目录的站点，直接在控制台查看即可）：
+
+```js
+const key = process.env.RELAY_API_KEY;
+if (!key) throw Error("Missing relay key");
+
+const res = await fetch("https://relay.example/v1/models", {
+  headers: { Authorization: `Bearer ${key}` },
+});
+if (!res.ok) throw Error(`HTTP ${res.status}`);
+
+const catalog = await res.json();
+if (!Array.isArray(catalog.data)) {
+  throw Error("Unexpected catalog format");
+}
+for (const item of catalog.data) console.log(item.id);
+```
+
+目录里列出了某个模型 ID，不代表你能直接拿它传图或调工具，还要回到站点确认这个分组支持的接口路径、输入类型和计费规则；如果没看到想要的模型，也检查一下接口有没有分页。
+
+## 二、按用途选对接口端点
+
+| 使用场景 | 常见路径 | 核心输入字段 | 文本结果位置 / 注意事项 |
+| --- | --- | --- | --- |
+| 查询可用模型 | `GET /v1/models` | — | `data[].id` |
+| 通用聊天与补全 | `POST /v1/chat/completions` | `messages` | `choices[0].message.content`，流式走 SSE |
+| Responses 协议应用（如 Codex） | `POST /v1/responses` | `input` | `output` 数组（混有消息和工具调用，不能照搬 Chat 解析逻辑） |
+| Claude 原生接口（如 Claude Code） | `POST /v1/messages` | `messages` + `max_tokens` | `content` 内容块数组，按站点要求配鉴权头与版本头 |
+| 文生图 / 改图 | `POST /v1/images/generations` 或 `/v1/images/edits` | `prompt`（改图另附原图） | 返回 `url`、`b64_json` 或异步任务 ID；能识图不代表能生图 |
+
+## 三、第一次调用报错，先看这四项
+
+- **`401` / `403`**：核对 Key 是否属于当前站点、鉴权头格式（Bearer 还是 `x-api-key`）以及分组权限。
+- **`404` / `405`**：先看实际发出的 URL 有没有多拼了一层 `/v1`，再看请求方法对不对、错误正文里是不是写着模型不存在。
+- **`400`**：核对当前端点的必填字段，把可选参数全去掉跑通纯文本，再逐个加回。
+- **`429`**：看报错正文区分是限流还是余额耗尽——限流按 `Retry-After` 等待再试，额度用完重发没用。
+
+## 相关阅读
+
+- [OpenAI 兼容接口接入与流式回复处理](/cn/docs/relay/openai-compatible)
+- [Claude Messages API 接入与服务端工具验证](/cn/docs/relay/claude-api)
+- [图像生成 API 接入：文生图、改图与结果保存](/cn/docs/relay/image-api)

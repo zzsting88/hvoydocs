@@ -1,0 +1,42 @@
+---
+title: "Troubleshoot Codex CLI timeouts and interrupted streams"
+sidebarTitle: "Codex connectivity"
+description: "Check DNS, HTTPS, and streaming from the terminal running Codex when the website loads but CLI requests time out or stop mid-reply."
+---
+
+The provider’s website loads in your browser, but Codex on a remote development machine never replies. The connection to test is the one from that machine to the API host. Hvoy rankings offer a point of comparison, but the test nodes may use a different network path.
+
+## Locate the process making the request
+
+Find the terminal running `codex`, whether on your laptop, in a development container, or on a remote host. Check the active provider’s `base_url`. The API and the sign-in page may use different domains.
+
+If Codex works at the office but times out at home, test the same device and configuration on each permitted network. Keep the model and key unchanged so you can isolate the effect of the network.
+
+## Test HTTPS without a key
+
+On macOS or Linux, replace the example URL with your API base URL. This command sends an unauthenticated HEAD request and displays only HTTP status lines or connection errors. It doesn’t upload code or conversation history.
+
+```sh
+curl -q -sSI \
+  --connect-timeout 5 --max-time 15 \
+  https://relay.example/v1 | grep '^HTTP/'
+```
+
+- `Could not resolve host`: Check the spelling of the host and the DNS settings in that environment.
+- Connection timeout: Check whether your terminal needs a corporate proxy and whether network policy allows the host.
+- Certificate verification failure: Check the system clock and trusted certificates. Don’t disable verification to send a key.
+- `401`, `404`, or `405`: A server responded over HTTP. The base URL may not accept this probe. It tells you nothing yet about model access.
+
+## Tell a slow start from a dropped stream
+
+Open a new Codex conversation and ask for a single short word. If that works, request several paragraphs of release notes for a fictional project without reading the repository. Model requests may incur charges.
+
+If short replies work but longer ones stop after a similar interval, record the start, first visible output, and disconnect times. Ask your network administrator or provider to check proxy idle timeouts and streaming logs. For an explicit authentication or path error even on short requests, check the [Codex setup](/en/docs/relay/codex-relay).
+
+If Codex ran a command before disconnecting, inspect workspace changes and running tasks before retrying. Otherwise you might execute the same action twice.
+
+## Related reading
+
+- [API errors: change the request or wait and retry?](/en/docs/relay/error-codes)
+- [Why is the model API timing out when the status page looks normal?](/en/docs/relay/status)
+- [Is the connection slow, or is the model slow to respond?](/en/docs/relay/latency)

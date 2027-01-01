@@ -1,6 +1,8 @@
 {
   "scripts": {
     "dev": "mint dev --port 3333",
+    "build:seo": "node scripts/generate-seo.mjs",
+    "test:seo": "node --test scripts/generate-seo.test.mjs",
     "pm2:start": "pm2 start ecosystem.config.cjs",
     "pm2:restart": "pm2 restart tongapi-docs",
     "pm2:stop": "pm2 stop tongapi-docs",
@@ -8,7 +10,8 @@
     "pm2:status": "pm2 status tongapi-docs"
   },
   "dependencies": {
-    "openai": "^6.15.0"
+    "openai": "^6.15.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/node": "^25.0.3"

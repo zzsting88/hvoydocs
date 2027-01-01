@@ -1,0 +1,45 @@
+---
+title: "Build an API relay and test access by team"
+sidebarTitle: "Build a relay"
+description: "Set up a test relay, check the final upstream path and model mapping, then verify that you can limit or suspend one team without interrupting another."
+---
+
+Support wants to try a chat model while the records team processes documents in batches. Both teams need one internal API address, but you need to pause batch work independently. Start with one working route, then add team permissions.
+
+## Connect one upstream route
+
+Check that the upstream terms allow your intended use. Deploy the relay in a controlled environment and restrict the admin interface to operators. Issue a separate upstream key for testing and store it in a server-side secret store. Clients should receive only credentials issued by the relay.
+
+Create a channel in the relay, select the upstream protocol, enter the base URL, and reference the upstream key. Enable one authorized model. This example shows what to check, not a configuration file to import.
+
+```text
+Base URL      https://upstream.example
+Relay appends /v1/chat/completions
+Final path    /v1/chat/completions
+Client alias  help-draft
+Upstream ID   demo-chat-rev-b
+```
+
+If the relay appends only `/chat/completions`, include `/v1` in the example base URL. When troubleshooting a path error, inspect the outgoing URL rather than relying on the settings screen.
+
+## Test the full path
+
+Issue a test key to support and grant the team access to `help-draft`. Send a short message without customer data from the client the team actually uses. Check the reply, the model mapping in the relay log, and the upstream usage record. If the client streams responses, verify that the interface stops generating when the stream ends.
+
+An admin console’s channel test may bypass client authentication and group rules.
+
+## Test what the relay should reject
+
+Give the records team its own key, concurrency limit, and list of allowed models.
+
+- Use the records key to request the support-only alias and then its upstream model ID. Verify that the relay rejects both requests before forwarding them.
+- Suspend the records team. New batch requests should stop while support can still send messages. Check separately what happens to jobs already running.
+- Revoke a test key and confirm it no longer works.
+
+Save a version of the configuration without secrets before launch. If a new channel breaks, stop assigning it new requests and restore the tested configuration. Before charging external customers, check [resale rights and billing rules](/en/docs/relay/reseller).
+
+## Related reading
+
+- [How smart routing selects a model and an upstream route](/en/docs/relay/smart-routing)
+- [Reselling model APIs: permissions, metering, and billing](/en/docs/relay/reseller)
+- [White-label model APIs: test the portal and customer permissions](/en/docs/relay/white-label)

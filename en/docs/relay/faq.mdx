@@ -1,0 +1,33 @@
+---
+title: "Where do I get the API address, key, and credits for a relay?"
+sidebarTitle: "First-time relay FAQ"
+description: "Tell web subscriptions from API credits and find the three settings your client needs."
+---
+
+## I picked a group on Hvoy. Where do I sign in?
+
+Note the site, group, and model. Open that site’s dashboard for its setup instructions. Hvoy compares probe results and prices across sites. Signing in to Hvoy doesn’t create accounts at those sites.
+
+If you claimed free tokens from Hvoy, follow the [free token guide](/en/docs/hvoyai/tokenUsage) instead of pairing the key with an unrelated site from the leaderboard.
+
+## What goes in each field?
+
+- **Base URL:** The address that receives API traffic. It may differ from the sign-in page. Whether to include `/v1` depends on what your client appends.
+- **API key:** A credential issued by the receiving service. Never use your password, verification code, or browser cookie here.
+- **Model ID:** The name sent in requests. Two sites can display the same name but require different prefixes.
+
+Start a new chat and send one short message. Look for its time, model, and charge at the site. A successful connection check may only mean the client could list models.
+
+## Does my web subscription cover this?
+
+Check the product on your receipt. Web chat, a provider’s API balance, and a relay plan usually have separate billing. Only count on a plan if it explicitly covers your API and group. Don’t expect a key or balance to transfer when you change sites.
+
+## Who can resolve a charge?
+
+Check the payee and the service that recorded the usage. Give that service the order number, timestamp, and request ID. For a problem with a listing or test result, [contact Hvoy](/en/docs/get-started/help). Neither case calls for posting a full key in a group chat.
+
+## Related reading
+
+- [Can I use my existing key on a different domain with the same name?](/en/docs/relay/domains)
+- [Who can read an API key you enter in a tool?](/en/docs/relay/key-safety)
+- [Your first Hvoy relay check: do you need an account, and can it cost money?](/en/docs/relay/first-test)

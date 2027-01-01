@@ -1,0 +1,42 @@
+---
+title: "Choosing between DeepSeek Harness, Claude Code, and Codex CLI"
+sidebarTitle: "Coding agents compared"
+description: "Compare how three coding agents connect to models, then use the same import bug to test file access, approvals, regression tests, and total charges."
+---
+
+Your team already has an API endpoint and wants to change coding agents without switching models. Check which APIs the endpoint exposes for that model. Then test whether each agent can use them to read files, request commands, and process the results. A working chat reply only tests part of that workflow.
+
+## Match your API to an agent
+
+- **DeepSeek Harness:** To switch protocols within one tool, check the custom model API options. Select Chat Completions, Responses, or Messages according to what your provider offers. Keep third-party keys out of the built-in official account settings.
+- **Claude Code:** If you have a Messages-compatible endpoint, start with the [Claude Code setup](/en/docs/relay/claude-code-relay). Beyond the model ID, verify how the provider handles tool definitions and results.
+- **Codex CLI:** If you have a Responses endpoint, try a [custom provider configuration](/en/docs/relay/codex-relay). If all you have is a Chat Completions URL, changing its suffix doesn’t establish compatibility.
+
+Record the agent and model separately. When DeepSeek Harness uses a custom API, the selected provider and model ID determine which model receives the request.
+
+## Give each agent the same bug
+
+Prepare a sample project with no sensitive data. Suppose its contact importer drops leading zeros from phone numbers. Give each agent a clean copy of the same project with identical file permissions and command approval rules.
+
+```text
+Importing a contact changes phone number 00123 to 123.
+Find where the leading zeros disappear, explain why,
+and wait for my approval.
+After approval, add a regression test, fix the bug,
+and run the relevant tests.
+Keep the export format unchanged. Install no dependencies.
+```
+
+Check whether the agent identifies the file and failing step and actually waits for approval. After approval, verify that the test reproduces the problem before the fix and passes afterward. Review the diff yourself to confirm that export logic didn’t change.
+
+## Decide which agent to keep
+
+If every write needs approval, look for a permission setting that enforces it. One run in which the agent followed a prompt isn’t enough. If you often inherit unfinished tasks, close the session midway and see whether you can resume from the existing diff and test results.
+
+Record manual interventions, elapsed time, and actual charges for each task. If you can’t run the same model in every agent, you’re comparing combinations of tools and models. Don’t attribute every difference to the agent alone.
+
+## Related reading
+
+- [Set up your own API key in Cursor and verify the model](/en/docs/relay/cursor)
+- [Connect Codex CLI to a relay API](/en/docs/relay/codex-relay)
+- [Where should I install Claude Code: terminal, editor, or remote host?](/en/docs/relay/claude-code-install)

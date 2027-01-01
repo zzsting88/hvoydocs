@@ -1,0 +1,36 @@
+---
+title: "What remains after you delete a chat?"
+sidebarTitle: "Data retention and deletion"
+description: "Check retention separately for API content, chat history, billing records, and upstream services."
+---
+
+Suppose you upload a contract to a web playground and also summarize it with an API script. After you delete the chat, the script’s usage still appears on your bill. That entry alone proves neither that the contract remains nor that every copy is gone.
+
+## Ask about each type of record
+
+**Inputs and replies.** Does a promise not to store content cover attachments, images, tool arguments, and debug samples from errors? A playground may save conversations for later use under different rules from direct API calls.
+
+**Usage and billing.** Timestamps, model names, token counts, charges, and request IDs can exist independently of the content. A dashboard that shows only a few days of activity doesn’t tell you when older records are purged.
+
+**Other copies.** Your client may store local history. The relay forwards requests upstream. Check each processor, storage region, backup expiry, and training policy. “Not used for training” doesn’t specify retention time.
+
+## Request deletion
+
+Use a verified support channel. Supply the necessary identifiers, not another copy of the file, conversation, or secret key.
+
+```text
+Account or project ID:
+Time and time zone:
+Conversation ID / request ID:
+Please delete the chat, attachments, and eligible debug copies.
+Which records were deleted? Which must be kept and for how long?
+When will backups expire? Must I contact the upstream separately?
+```
+
+If your project has residency or retention requirements, get written terms for your account before uploading a real file. Use fictional samples until then.
+
+## Related reading
+
+- [Your first Hvoy relay check: do you need an account, and can it cost money?](/en/docs/relay/first-test)
+- [Who can read an API key you enter in a tool?](/en/docs/relay/key-safety)
+- [Buying model API access: what to verify after a successful relay trial](/en/docs/relay/procurement)

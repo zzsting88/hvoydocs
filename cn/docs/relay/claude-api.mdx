@@ -1,0 +1,80 @@
+---
+title: "Claude Messages API 接入与服务端工具验证"
+sidebarTitle: "Claude API 与工具验证"
+description: "用 Anthropic SDK 接入中转站 /v1/messages，核对 stop_reason、内容块与单笔扣费，并验证联网搜索和代码执行是否真正运行。"
+---
+
+中转站能在聊天网页里调 Claude，不代表你的代码就能直接用 Anthropic SDK 调通——不少站点只转了 OpenAI 兼容格式，没有开放原生的 `POST /v1/messages`。接进项目前，先用一条能核对答案的小请求测一遍兼容性和账单。
+
+## 一、用 Anthropic SDK 做最小接入验收
+
+服务端安装 `@anthropic-ai/sdk`，通过环境变量提供中转站签发的 `RELAY_API_KEY` 和完整模型 ID `CLAUDE_MODEL_ID`（下面假设站点接受 SDK 的 `apiKey` 鉴权，端点位于域名下的 `/v1/messages`）：
+
+```js
+import Anthropic from "@anthropic-ai/sdk";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.CLAUDE_MODEL_ID;
+if (!apiKey || !model) throw Error("Missing config");
+
+const client = new Anthropic({
+  baseURL: "https://relay.example",
+  apiKey,
+  maxRetries: 0,
+});
+
+const reply = await client.messages.create({
+  model,
+  max_tokens: 320,
+  messages: [{ role: "user", content: "滤芯从 A3 移到 B7。只回复新货架号。" }],
+});
+
+if (reply.stop_reason !== "end_turn") {
+  throw Error(`Unexpected stop_reason: ${reply.stop_reason}`);
+}
+for (const part of reply.content) {
+  if (part.type === "text") console.log(part.text);
+}
+```
+
+按现象快速定位问题：
+
+- **报 `404`**：SDK 会自动拼 `/v1/messages`，先查 `baseURL` 是不是多写了 `/v1`；路径没问题再查报错是不是指模型 ID 不存在。
+- **返回 `200` 却没拿到完整文本**：看 `stop_reason` 和 `content` 数组里的块类型。如果是 `max_tokens`，说明触及输出上限被截断了。
+- **核对这一笔扣费**：上面故意把 `maxRetries` 设成 `0` 方便对账。把请求时间、模型、响应里的 `usage` 和请求 ID 记下来，去站点明细核对输入、输出和缓存扣款。
+
+## 二、验证联网搜索和代码执行是否真的运行了
+
+模型在文本里写一句“我已联网搜索”或贴一段 Python 代码，不代表服务端真的查了网页或跑了代码。测试支持服务端工具的 Claude 线路时，**必须核对响应 `content` 里配套的工具调用块和结果块**。
+
+先分清两类工具：
+
+- **客户端自定义工具**：模型返回 `tool_use`，由你自己的程序执行后把结果传回去。
+- **服务端工具（如 `web_search`、`code_execution`）**：由服务端直接跑完，应用只读取返回块。**千万别把模型响应里的代码直接丢给本机终端自动执行。**
+
+工具的完整 `type` 会带版本标记，按中转站文档填入环境变量，每次单独测一项：
+
+```js
+const search = [{ type: process.env.SEARCH_TOOL_TYPE, name: "web_search" }];
+const compute = [{ type: process.env.EXEC_TOOL_TYPE, name: "code_execution" }];
+```
+
+### 1. 测联网搜索（`web_search`）
+
+带上 `tools: search`，让模型搜索一个有明确官方页面的技术问题（例如查找 Python 官方文档里判断闰年的标准库函数及文档链接），拿到响应后检查三点：
+
+1. 在 `content` 里找到 `server_tool_use` 块并记下它的 `id`。
+2. 按 `tool_use_id` 找到对应的 `web_search_tool_result` 块，确认里面是真实搜索结果而不是错误对象（HTTP 200 也可能包着工具报错）。
+3. 核对返回的链接和内容是否真实对应。如果响应里只有普通文字链接、没有工具块，说明这条线路并没有走通服务端搜索。
+
+### 2. 测代码执行（`code_execution`）
+
+另开请求带上 `tools: compute`，给一段容易心算出错的筛选任务（例如用 `calendar.isleap` 从 `1900, 1996, 2000, 2100, 2400` 中筛出闰年，预期为 `1996, 2000, 2400`）。拿到对应的执行结果块（如 `bash_code_execution_tool_result`）后，检查 `return_code` 是否为 `0`，再核对 `stdout` 和 `stderr`。
+
+如果返回 `stop_reason: "pause_turn"`，按接口规范保留完整的助手响应块和原 `tools` 定义继续发请求，并加上最大续接次数上限防止死循环。
+
+## 相关阅读
+
+- [中转站 API 端点速查：从查模型到第一次调用](/cn/docs/relay/api-endpoints)
+- [Claude Code 接入中转 API：地址、认证与验收](/cn/docs/relay/claude-code-relay)
+- [API 费用突然暴涨？排查思路与降本方法](/cn/docs/relay/reduce-costs)

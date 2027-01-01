@@ -1,0 +1,46 @@
+---
+title: "Where to look when model API costs suddenly rise"
+sidebarTitle: "Reducing API costs"
+description: "Trace a nightly product summary job to separate new work from duplicate requests and growing prompts. Cut unnecessary calls and check that quality holds up."
+---
+
+Only a few product pages change each day, but the summary bill keeps growing with the entire catalog. Find out which products triggered calls. Switching to a cheaper model might still leave you rewriting every page tomorrow night.
+
+## Match business tasks to API requests
+
+Choose two nights with similar workloads. Assign a task ID to each product and language pair. Group the first call, retries and follow-up edits under that ID. Log usage, charges and final status without storing full product details in the logs.
+
+Compare the two nights in this order:
+
+1. **More tasks?** Check for new languages or a sync job marking unchanged products as updated.
+2. **More requests per task?** Look for duplicate dispatches, timeout retries and complete rewrites after formatting errors.
+3. **More tokens per request?** Separate input from output. Did the prompt start including the entire catalog? Is the model writing explanations you'll never display?
+
+If usage stayed flat but charges rose, check the group, rates and [billing details](/en/docs/relay/billing-details).
+
+## Which summaries can you reuse?
+
+Suppose the catalog has 860 products, each needing a summary in one language. Yesterday, relevant fields changed for 74 products. Another 16 products had summaries that failed review. If the others are still valid, you need to schedule only 90 tasks tonight.
+
+A product's update timestamp alone won't tell you what changed. Stock levels might not matter to a description, but new safety warnings must appear. Use fields like these to decide whether a previous result still applies:
+
+```text
+Store and visibility scope
+Product ID and language
+Version of the source fields used
+Writing rules version, review status
+```
+
+Keep private data from different stores separate. When the rules change, flag affected summaries so stale information doesn't stay on display.
+
+## Change one thing at a time
+
+Remove duplicate jobs first. Then test sending only relevant fields. Finally, try a less expensive model for straightforward products. After each change, use the same sample to check specifications, units and safety warnings. Compare total charges and manual rework.
+
+If shorter inputs cause the model to omit restrictions on use, restore those fields. A lower bill doesn't make incomplete summaries acceptable.
+
+## Related reading
+
+- [How much can prompt caching save on Claude API calls?](/en/docs/relay/claude-cost)
+- [When a cheaper GPT API call costs more per finished task](/en/docs/relay/gpt-cost)
+- [How to budget an API key for a background job](/en/docs/relay/key-budgets)

@@ -1,0 +1,47 @@
+---
+title: "How to convert API relay multipliers into actual prices"
+sidebarTitle: "Billing multipliers"
+description: "Use credit purchase prices and model and group multipliers to explain why two 0.1× quotes can cost different amounts."
+---
+
+Two groups offer the same model. One advertises a 0.75 multiplier, the other 0.6. Ask both providers the same question: **How many credits does a million input tokens cost before that multiplier applies?**
+
+## Find the starting price
+
+Some relays start with a common base rate, apply a model multiplier and then apply a group multiplier. Others show the final price for your group. Applying the group multiplier again to that final price would make the quote look cheaper than it is.
+
+Check what the provider means by “completion multiplier.” It may express the output price as a multiple of the input price. If the sheet already lists a final output price, use that column directly.
+
+## Convert credits to cash
+
+All figures here are hypothetical. Relay A starts at 16 credits per million input tokens. Its model multiplier is 1.5 and its group multiplier is 0.75. Output costs 3.5 times as much as input.
+
+```text
+Input:  16 × 1.5 × 0.75 = 18 credits
+Output: 18 × 3.5 = 63 credits
+```
+
+Suppose you paid CNY 72 for 90 credits, all usable in this group, with no other fees. Each credit costs CNY 0.80. Per million tokens, that works out to:
+
+- Input: 18 × 0.80 = CNY 14.40.
+- Output: 63 × 0.80 = CNY 50.40.
+
+Leave any bonus credits usable only in other groups out of that 90-credit total.
+
+## Revisit the 0.6 quote
+
+Suppose Relay B charges 32 credits per million input tokens after the model multiplier. Applying 0.6 gives 19.2 credits. At the same cash cost per credit, B actually charges more for input. For long writing tasks, you'll also need B's output price.
+
+Once you shortlist a site and group on the Hvoy leaderboard, check which rate applies to your account on the relay's site. Cache reads and writes, long-context tiers or flat fees can all change the total. Pick a usage record and [recalculate the charge line by line](/en/docs/relay/billing-details).
+
+## How can two 0.1× quotes cost very different amounts?
+
+Platform credits are units you buy. The group multiplier determines how many units a request consumes. Suppose a task has an eight-credit base cost at both sites. At 0.1×, both debit 0.8 credits. If a credit costs ¥1 at site A and ¥5 at site B, you pay ¥0.80 and ¥4 respectively. Even with a dollar sign on the balance, check what you paid for the usable credits.
+
+Match currency and units too. Multiply a per-thousand-token rate by 1,000 to get the per-million rate. For per-request, per-image, or time-based prices, estimate the calls, images, or seconds needed for the same task before comparing totals.
+
+## Related reading
+
+- [API subscription or pay as you go? Compare your usage patterns](/en/docs/relay/subscriptions)
+- [How to reconcile a single API charge](/en/docs/relay/billing-details)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)

@@ -1,0 +1,37 @@
+---
+title: "Codex CLI costs: subscription or metered API access?"
+sidebarTitle: "Codex costs"
+description: "Compare account subscriptions, direct API billing, and relay charges. Estimate costs from a complete coding task and check quota resets and overage rules."
+---
+
+You already have a chat subscription and want Codex to clear a backlog of bugs. Before you start, check which account and provider credentials the session uses. The interface and model name can stay the same while charges go to a different bill.
+
+## Who bills the task?
+
+- **Account subscription:** Check whether the plan includes Codex CLI, which models it covers, when the allowance resets, and whether you can buy extra usage or have to wait.
+- **Direct API:** If you use a key from the API provider, check the rates and balance for that project. Don’t count unused chat subscription allowances toward it.
+- **Relay API:** Check the relay provider’s price for the model, billing units, and order of deductions. If you have both a plan and prepaid credit, find out whether overages automatically draw on the balance.
+
+Hvoy publishes tests and rankings. It doesn’t bill these calls. Check actual charges with whoever issues the bill.
+
+## Estimate metered costs from a ticket
+
+Suppose a ticket asks you to fix stale results after clearing a search box and add a regression test. Let Codex investigate, make the change, and get the test passing. Reading files, trying a fix, and revising it after a failed test can each lead to more model calls.
+
+1. Pick a project or key that no other job is using. Note the start and finish times.
+2. Once charges settle, find all related requests in that interval. Include retries and final verification, not just the last reply.
+3. Sum the actual charges. If you only have usage figures, apply the relevant rates for input, cache reads, output, and other billed items. Avoid counting cached input twice if it’s already part of the input total.
+
+Measure a separate task that touches several files. Multiply the cost of each task type by its expected frequency and add the results for the billing period. A top-up is a prepayment, not the cost of a task.
+
+## Compare only costs that would change
+
+If you’ll keep your subscription anyway, factor in the allowance you have left and compare any extra purchases with the API bill. If you’d subscribe just for this backlog, include the full subscription period.
+
+For a deadline, check whether the allowance might run out before delivery. For metered use, distinguish a spending alert from a hard cap: a notification won’t stop a retry loop. Run a small test with the [Codex setup guide](/en/docs/relay/codex-relay) before switching.
+
+## Related reading
+
+- [Connect Codex CLI to a relay API](/en/docs/relay/codex-relay)
+- [API subscription or pay as you go? Compare your usage patterns](/en/docs/relay/subscriptions)
+- [When a cheaper GPT API call costs more per finished task](/en/docs/relay/gpt-cost)

@@ -52,6 +52,33 @@
     return `${title} ${url.replace(/[-/]/g, " ")}`;
   }
 
+  // Search the topic directory without downloading every relay article on focus.
+  async function relayIndex(lang) {
+    const url = `/${lang}/docs/relay/overview`;
+    const title = lang === "en" ? "API Relay Guides" : "中转站知识";
+    const entries = [{ url, title, text: fallbackText(url, title) }];
+    try {
+      const res = await fetch(url, { credentials: "same-origin" });
+      if (!res.ok) return entries;
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      for (const link of doc.querySelectorAll(".relay-topic a[href]")) {
+        const path = link.getAttribute("href");
+        const heading = link.querySelector("span")?.textContent.trim();
+        if (!heading || !path.startsWith(`/${lang}/docs/relay/`)) continue;
+        entries.push({
+          url: path,
+          title: heading,
+          label: link.title,
+          text: link.querySelector("small")?.textContent.trim() || heading,
+          keywords: path.split("/").pop().replace(/-/g, " ")
+        });
+      }
+    } catch (_) {
+      // Keep the directory link available if the preview is offline.
+    }
+    return entries;
+  }
+
   function buildIndex() {
     const lang = currentLanguage();
     if (indexes.has(lang)) return indexes.get(lang);
@@ -67,8 +94,8 @@
             return { url, title: pageTitle, label: title, keywords, text: extractMainText(doc) || fallbackText(url, title) };
           })
           .catch(() => ({ url, title, keywords, text: fallbackText(url, title) }))
-      )
-    );
+      ).concat(relayIndex(lang))
+    ).then((results) => results.flat());
     indexes.set(lang, indexPromise);
     return indexPromise;
   }

@@ -1,0 +1,142 @@
+---
+title: "API Relay Guides"
+sidebarTitle: "All relay guides"
+description: "Browse guides to choosing a relay, checking model behavior, connecting clients, comparing costs, and fixing errors."
+mode: wide
+---
+
+New to relays? Learn [who handles a request](/en/docs/relay/basics), [how to choose a site](/en/docs/relay/choose), and [how to compare actual prices](/en/docs/relay/billing-multiplier). Once you have a key, [run a first check](/en/docs/relay/first-test) before connecting your tools.
+
+Ready to connect? Go straight to [Claude Code](/en/docs/relay/claude-code-install), [Codex CLI](/en/docs/relay/codex-relay), or [chat clients](/en/docs/relay/chatbox-cherry-studio). For a failed request, check the [API error reference](/en/docs/relay/error-codes).
+
+<Accordion title="Relay basics and upstreams">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/basics" title="What is an API relay?"><span>What is an AI API relay, and how does it differ from a direct API?</span><small>Follow a translation request to see who receives the text and bills you, and what aggregators and token sites actually sell.</small></a>
+    <a href="/en/docs/relay/upstream" title="API vs. subscription upstreams"><span>Does an “official upstream” mean API access or a subscription?</span><small>Separate the plan a relay sells you from its own access rights, quotas, resale terms, and backup routes.</small></a>
+    <a href="/en/docs/relay/relay-software" title="Relay panels and adapters"><span>What do New API, Sub2API, and CLI Proxy API do?</span><small>Distinguish channel management, subscription adapters, and CLI access, and decide whether similar-looking sites are interchangeable.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Choosing a relay and comparing prices">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/choose" title="Choosing a relay"><span>How to choose an API relay for the work you actually do</span><small>Shortlist groups on Hvoy, check low quotes and prepayment risks, and compare costs and results on a familiar task.</small></a>
+    <a href="/en/docs/relay/model-catalog" title="Model catalog"><span>How to read an API relay's model catalog</span><small>Check IDs, groups, and endpoints, compare Chinese models and multi-model workflows, and troubleshoot listed models that fail.</small></a>
+    <a href="/en/docs/relay/read-rankings" title="Reading leaderboard data"><span>How to read Hvoy’s leaderboard: coverage, quotes, and test times</span><small>Distinguish monitored, listed, and priced sites, then use probe times, ad labels, and hands-on reviews to shortlist groups.</small></a>
+    <a href="/en/docs/relay/billing-multiplier" title="Billing multipliers"><span>How to convert API relay multipliers into actual prices</span><small>Use credit purchase prices and model and group multipliers to explain why two 0.1× quotes can cost different amounts.</small></a>
+    <a href="/en/docs/relay/subscriptions" title="Plans vs. metered use"><span>API subscription or pay as you go? Compare your usage patterns</span><small>Distinguish equivalent API value from cash and use daily limits, monthly fees, and overage rates to compare plans.</small></a>
+    <a href="/en/docs/relay/openrouter-alternatives" title="Aggregator alternatives"><span>How to choose and test OpenRouter alternatives</span><small>Compare direct APIs, managed aggregators, and self-hosted gateways. Test existing client dependencies, measure cost per usable result, and plan a rollback.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Keys and testing">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/faq" title="First-time relay FAQ"><span>Where do I get the API address, key, and credits for a relay?</span><small>Tell web subscriptions from API credits and find the three settings your client needs.</small></a>
+    <a href="/en/docs/relay/domains" title="Verify relay domains"><span>Can I use my existing key on a different domain with the same name?</span><small>Check sign-in, payment, and API destinations before accepting a backup domain, migration notice, or profile import.</small></a>
+    <a href="/en/docs/relay/key-safety" title="Key storage and exposure"><span>Who can read an API key you enter in a tool?</span><small>Check where local apps, websites, and hosted tools send credentials and respond to a key exposed in code, logs, or chat.</small></a>
+    <a href="/en/docs/relay/data-retention" title="Data retention and deletion"><span>What remains after you delete a chat?</span><small>Check retention separately for API content, chat history, billing records, and upstream services.</small></a>
+    <a href="/en/docs/relay/key-budgets" title="Key budgets"><span>How to budget an API key for a background job</span><small>Set nightly and project spending limits for a batch job, test what happens at the cap and check whether shared plan usage counts toward it.</small></a>
+    <a href="/en/docs/relay/first-test" title="Your first Hvoy check"><span>Your first Hvoy relay check: do you need an account, and can it cost money?</span><small>Test without signing in, prepare a limited key, and distinguish connectivity, a full check, and an incomplete request.</small></a>
+    <a href="/en/docs/relay/authenticity" title="Checking model identity"><span>How to investigate a suspected model substitution</span><small>Use Hvoy results, long-text retrieval, and tool calls to separate model issues from truncation or translation errors.</small></a>
+    <a href="/en/docs/relay/compare-routes" title="Group comparison worksheet"><span>How to compare two groups serving the same model</span><small>Run matching tasks and record usable results, retry costs, and wait times.</small></a>
+    <a href="/en/docs/relay/reliability" title="Availability and success rates"><span>Why do requests fail on a route with high availability?</span><small>Check which 2xx, 429, and 5xx results count and distinguish probe availability from completed tasks.</small></a>
+    <a href="/en/docs/relay/latency" title="Network vs. first-token latency"><span>Is the connection slow, or is the model slow to respond?</span><small>Use curl to separate DNS, TCP, TLS, and first byte, then time the first text in a stream.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Clients and coding tools">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/client-settings" title="Client settings"><span>Set the API URL, protocol, and model ID in a client</span><small>Turn a full request URL into the correct host, base URL, or endpoint path. Check model IDs and key fields to fix duplicate paths and authentication errors.</small></a>
+    <a href="/en/docs/relay/playground" title="Playground tests"><span>Compare model replies with a task in a playground</span><small>Test whether models preserve exceptions in a fictional schedule change. Compare time to first output, complete replies, and charges, then repeat in your client.</small></a>
+    <a href="/en/docs/relay/chatbox-cherry-studio" title="Chatbox &amp; Cherry Studio"><span>Add a custom provider in Chatbox and Cherry Studio</span><small>Compare the Chatbox API host with Cherry Studio endpoint settings, decide when to include /v1, and troubleshoot empty model lists and older chats.</small></a>
+    <a href="/en/docs/relay/compare-cli" title="Coding agents compared"><span>Choosing between DeepSeek Harness, Claude Code, and Codex CLI</span><small>Compare how three coding agents connect to models, then use the same import bug to test file access, approvals, regression tests, and total charges.</small></a>
+    <a href="/en/docs/relay/cursor" title="Cursor API keys"><span>Set up your own API key in Cursor and verify the model</span><small>Set an OpenAI-compatible base URL and model ID in Cursor, then test chat, file references, and Agent separately when key verification succeeds but requests fail.</small></a>
+    <a href="/en/docs/relay/codex-plans" title="Codex costs"><span>Codex CLI costs: subscription or metered API access?</span><small>Compare account subscriptions, direct API billing, and relay charges. Estimate costs from a complete coding task and check quota resets and overage rules.</small></a>
+    <a href="/en/docs/relay/codex-relay" title="Codex setup"><span>Connect Codex CLI to a relay API</span><small>Add a custom provider to config.toml, pass the key through an environment variable, and test the Responses API and tool calls with a read-only task.</small></a>
+    <a href="/en/docs/relay/codex-network" title="Codex connectivity"><span>Troubleshoot Codex CLI timeouts and interrupted streams</span><small>Check DNS, HTTPS, and streaming from the terminal running Codex when the website loads but CLI requests time out or stop mid-reply.</small></a>
+    <a href="/en/docs/relay/cc-switch" title="CC Switch"><span>Switch Claude Code and Codex gateways with CC Switch</span><small>Create separate CLI profiles in CC Switch, distinguish direct connections from local routing, verify a switch, and restore a working configuration.</small></a>
+    <a href="/en/docs/relay/cli-setup" title="Manual CLI setup"><span>Manual CLI setup: connect different tools to one gateway</span><small>Configure Messages and Responses base URLs and credentials for Claude Code and Codex, then check access from Bash, PowerShell, and background services.</small></a>
+    <a href="/en/docs/relay/coding-tools" title="Coding tool usage"><span>Manage API usage across a team’s AI coding tools</span><small>Separate credentials for editors, terminal agents, and automated reviews, attribute charges to each tool, and pause a retry loop without disrupting other work.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Claude Code">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/claude-code-install" title="Where to install Claude Code"><span>Where should I install Claude Code: terminal, editor, or remote host?</span><small>Check the CLI path on macOS, Windows, Linux, and remote development environments before setting credentials.</small></a>
+    <a href="/en/docs/relay/claude-code-quickstart" title="First connection"><span>Your first Claude Code session: from installation check to first reply</span><small>Enter a gateway token in a temporary Bash environment, check Claude Code's session status, and test the connection without sending project code.</small></a>
+    <a href="/en/docs/relay/claude-code-relay" title="Relay connection"><span>Connect Claude Code to a relay API</span><small>Derive the Claude Code base URL from a Messages request, choose the right credential variable, and verify tool calls, model records, and charges.</small></a>
+    <a href="/en/docs/relay/claude-code-models" title="Model selection order"><span>How Claude Code selects models: aliases, defaults, and overrides</span><small>See how /model, --model, ANTHROPIC_MODEL, and saved defaults interact when you open a terminal, resume a Claude Code session, or start a subtask.</small></a>
+    <a href="/en/docs/relay/claude-code-opus" title="Try Opus"><span>Try Opus in Claude Code before pinning a model</span><small>Test an Opus model in a separate session, compare results and total task cost, then decide whether to pin the opus alias or change your startup model.</small></a>
+    <a href="/en/docs/relay/claude-code-context" title="Context and compaction"><span>Keep your progress when Claude Code runs low on context</span><small>Inspect usage with /context, preserve decisions with /compact, and compare Claude Code's estimate with gateway limits when a prompt is too long.</small></a>
+    <a href="/en/docs/relay/claude-code-api-error" title="API Error reference"><span>What to check when Claude Code reports an API Error</span><small>Use the HTTP status and failure stage to check Claude Code request paths, model parameters, and billing, then collect the details a provider can trace.</small></a>
+    <a href="/en/docs/relay/claude-code-403" title="401 and 403"><span>Claude Code 401 and 403 errors: check credentials and model access</span><small>Check which credential variables Claude Code inherits without printing secrets, then verify the gateway, project, and model before signing in again.</small></a>
+    <a href="/en/docs/relay/claude-code-429" title="429 rate limits"><span>Claude Code error 429: when to retry and how to resume work</span><small>Read Retry-After, distinguish request, token, and concurrency limits, and bring Claude Code sessions and automated jobs back in stages.</small></a>
+    <a href="/en/docs/relay/claude-code-network" title="Network and streaming"><span>Troubleshoot Claude Code timeouts and interrupted streams</span><small>Check DNS, HTTPS, and proxy settings where Claude Code runs. Tell connection failures apart from slow first responses and streams that stop midway.</small></a>
+    <a href="/en/docs/relay/claude-code-updates" title="After a Claude Code update"><span>Claude Code stopped connecting after an update. What changed?</span><small>Use release notes and local version checks to distinguish a client change from a new default model or relay outage.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Models and APIs">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/api-endpoints" title="API endpoints"><span>Relay API endpoints: from the model catalog to your first request</span><small>Choose Models, Chat Completions, Responses, Messages, or Images by task. Check request methods, input fields, and response locations, then diagnose first-call errors.</small></a>
+    <a href="/en/docs/relay/openai-compatible" title="OpenAI compatibility"><span>OpenAI-compatible APIs: switch relays in an existing app</span><small>Configure a separate relay URL, key, and model ID in the OpenAI SDK. Catch duplicate v1 paths and verify streaming, structured replies, and tool calls one at a time.</small></a>
+    <a href="/en/docs/relay/chat-completions" title="Chat Completions"><span>Chat Completions API: send messages and read streamed or complete replies</span><small>Send a Node.js chat request, check choices and finish_reason, and assemble delta.content from SSE events without accepting a disconnected stream as a complete answer.</small></a>
+    <a href="/en/docs/relay/claude-api" title="Claude relay checks"><span>How to test a Claude API relay with a Messages request</span><small>Check the SDK path, content blocks, stop reason, and charge for a single Claude Messages request before choosing a relay.</small></a>
+    <a href="/en/docs/relay/claude-tools" title="Claude server tools"><span>Claude web search and code execution: verify that a tool ran</span><small>Test web_search and code_execution separately on a Claude relay. Match call IDs to search results, execution output, and errors instead of relying on the text alone.</small></a>
+    <a href="/en/docs/relay/haiku-api" title="Haiku classification"><span>Claude Haiku API: route lost-and-found messages</span><small>Classify lost-and-found messages with the Haiku API, test negation and mixed intent, and keep replies attached to the right records during batch processing.</small></a>
+    <a href="/en/docs/relay/sonnet-api" title="Sonnet code fixes"><span>Claude Sonnet API: verify a code fix with regression tests</span><small>Use a Python bug that drops leading zeros from stop IDs to test a Sonnet API patch. Limit the change and run local assertions before switching versions.</small></a>
+    <a href="/en/docs/relay/opus-api" title="Opus migration review"><span>Claude Opus API: review a database migration and rollback plan</span><small>Cross-check read and write rules, cutover steps, and rollback requirements with the Opus API. Trace a post-migration address change to test the rollback promise.</small></a>
+    <a href="/en/docs/relay/fable-api" title="Fable scheduling"><span>Claude Fable API: test multistep reasoning with an exhibit schedule</span><small>Test a Fable API route with a shared freight elevator, installation times, and a changing deadline. Check the earliest finish and catch impossible schedules.</small></a>
+    <a href="/en/docs/relay/gemini-api" title="Gemini image input"><span>Gemini API image input: test a relay with two sample labels</span><small>Send a local PNG to Gemini through an OpenAI-compatible endpoint. Change one character to test image delivery and troubleshoot format or size errors.</small></a>
+    <a href="/en/docs/relay/grok-api" title="Grok notice checks"><span>Grok API: check which event notice is current</span><small>Test a Grok chat endpoint with out-of-order notices, reposts, and corrections. Apply a cutoff time and distinguish source-based summaries from live search.</small></a>
+    <a href="/en/docs/relay/image-api" title="Image generation"><span>Image generation API: create and retrieve a mobile cover</span><small>Generate a mobile cover with space for a headline, choose between generation and editing, and handle image URLs, Base64 data, or asynchronous job IDs.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Troubleshooting and maintenance">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/error-codes" title="Error codes and broken streams"><span>API errors: change the request or wait and retry?</span><small>Diagnose 400, 401, 402, 403, 404, 429, 502, 503, 504, and response.failed after HTTP 200.</small></a>
+    <a href="/en/docs/relay/invalid-key" title="Invalid API key or permissions"><span>Why is my API key invalid even though I copied it correctly?</span><small>For invalid_api_key, Incorrect API key provided, or 401, check which key reached which host.</small></a>
+    <a href="/en/docs/relay/status" title="Status page checks"><span>Why is the model API timing out when the status page looks normal?</span><small>Check incident scope and update times, isolate API timeouts with controlled requests, and verify recovery from the environment that failed.</small></a>
+    <a href="/en/docs/relay/model-changes" title="Model retirements and price changes"><span>A relay is retiring a model. What needs to change?</span><small>Identify affected IDs, groups, and dates in a changelog and plan a trial, cutover, and fallback.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Billing and cost control">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/billing-details" title="Billing details"><span>How to reconcile a single API charge</span><small>Match a request ID to a debit, avoid counting cached input twice and check whether context tiers, retries or rounding explain a discrepancy.</small></a>
+    <a href="/en/docs/relay/reduce-costs" title="Reducing API costs"><span>Where to look when model API costs suddenly rise</span><small>Trace a nightly product summary job to separate new work from duplicate requests and growing prompts. Cut unnecessary calls and check that quality holds up.</small></a>
+    <a href="/en/docs/relay/claude-cost" title="Claude cache costs"><span>How much can prompt caching save on Claude API calls?</span><small>Compare regular input, cache writes and reads for a reusable editing handbook. Work out how many cache hits it takes for a Claude API quote to pay off.</small></a>
+    <a href="/en/docs/relay/gpt-cost" title="GPT task costs"><span>When a cheaper GPT API call costs more per finished task</span><small>Test GPT endpoint compatibility on order extraction, count failed attempts and retries, and compare the cost of each record that passes validation.</small></a>
+    <a href="/en/docs/relay/fable-51-pricing" title="Fable 5.1 document costs"><span>Claude Fable 5.1: what changes when you read a document ten times?</span><small>Estimate repeated input, output, and cache charges from a Fable 5.1 group’s rates and usage records.</small></a>
+    <a href="/en/docs/relay/fable-52-pricing" title="Fable 5.2 upgrade costs"><span>Is a new Fable 5.2 quote worth switching for?</span><small>Compare context limits, actual output, and retry costs against your current version before migrating.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Payments and procurement">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/alipay" title="Alipay order checks"><span>How to check an Alipay charge when a relay hasn't credited your account</span><small>Match an Alipay transaction to a relay order and account ledger. Check unexpected payees, duplicate charges and recurring payment agreements.</small></a>
+    <a href="/en/docs/relay/crypto-payment" title="Crypto payment risks"><span>How to check a crypto payment record for an API relay</span><small>Check the network, token, recipient and order expiry. Distinguish on-chain confirmation from account credit and spot fake support or recovery fees.</small></a>
+    <a href="/en/docs/relay/referrals" title="Referral rewards"><span>Referral credits and first-payment bonuses: who gets what?</span><small>Check attribution, eligible payments, expiry, and potential reversals after a refund.</small></a>
+    <a href="/en/docs/relay/refunds" title="Refunds and disputes"><span>What evidence to submit for an API relay refund or billing dispute</span><small>Distinguish duplicate payments, usage charges, unused credits and renewals. Gather the right records, describe your request and verify the outcome.</small></a>
+    <a href="/en/docs/relay/procurement" title="Procurement checks"><span>Buying model API access: what to verify after a successful relay trial</span><small>Use a support ticket classifier to check vendor identity, data handling, invoicing and reconciliation. Define acceptance tests and an exit plan before deployment.</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Gateways and operations">
+  <div className="help-home-list relay-topic">
+    <a href="/en/docs/relay/gateway" title="Gateway basics"><span>How an LLM API gateway handles a model request</span><small>Follow an image request through a gateway to check project permissions, model selection, attachment support, and usage records for each call.</small></a>
+    <a href="/en/docs/relay/gateway-vs-relay" title="Gateway vs. relay"><span>What’s the difference between an LLM gateway and an API relay?</span><small>Compare who owns the upstream account, who handles data, and who can resolve a disputed charge when you use a gateway or buy API access from a relay.</small></a>
+    <a href="/en/docs/relay/smart-routing" title="Smart routing"><span>How smart routing selects a model and an upstream route</span><small>Compare fixed and automatic model selection on support tickets. Check routing errors, cost per correct assignment, and consistency across follow-up messages.</small></a>
+    <a href="/en/docs/relay/failover" title="Failover"><span>Model API failover: when is a retry safe?</span><small>Handle rate limits, timeouts, and interrupted streams. Set a shared retry budget and prevent duplicate tool actions when switching upstream routes.</small></a>
+    <a href="/en/docs/relay/sla" title="SLA terms"><span>How to read a model API SLA: availability, exclusions, and credits</span><small>Compare time-based and request-based availability, check how interrupted streams and retries count, and collect evidence for a service credit claim.</small></a>
+    <a href="/en/docs/relay/build-relay" title="Build a relay"><span>Build an API relay and test access by team</span><small>Set up a test relay, check the final upstream path and model mapping, then verify that you can limit or suspend one team without interrupting another.</small></a>
+    <a href="/en/docs/relay/reseller" title="API resale"><span>Reselling model APIs: permissions, metering, and billing</span><small>Check resale rights and subscription revenue estimates, then reconcile customer usage, retries, and billing periods.</small></a>
+    <a href="/en/docs/relay/white-label" title="White-label services"><span>White-label model APIs: test the portal and customer permissions</span><small>Compare hosted and custom portals, then test invitations, account recovery, customer isolation, data disclosures, and migration before launch.</small></a>
+  </div>
+</Accordion>
+
+## Related reading
+
+- [What is an AI API relay, and how does it differ from a direct API?](/en/docs/relay/basics)
+- [How to choose an API relay for the work you actually do](/en/docs/relay/choose)
+- [Your first Hvoy relay check: do you need an account, and can it cost money?](/en/docs/relay/first-test)

@@ -1,0 +1,59 @@
+---
+title: "How to test a Claude API relay with a Messages request"
+sidebarTitle: "Claude relay checks"
+description: "Check the SDK path, content blocks, stop reason, and charge for a single Claude Messages request before choosing a relay."
+---
+
+If a relay’s chat page works but your app fails, check which endpoint the app calls. A relay that offers Claude chat may not support `POST /v1/messages`, the endpoint used by the Anthropic SDK.
+
+Hvoy provides tests and rankings to help you shortlist relays. Your calls go to the relay you choose, not to Hvoy. Use that relay’s address, key, and model ID.
+
+## Send a request with a known answer
+
+Suppose your app extracts shelf locations from warehouse notices. Include both the old and new locations in a fictional notice so you can tell whether the app returns the right one.
+
+Install `@anthropic-ai/sdk` on the server. Set `RELAY_API_KEY` to a key issued by the relay and `CLAUDE_MODEL_ID` to an ID from its catalog. Replace the example domain with the verified address. This example assumes the relay accepts the SDK’s API key authentication and serves `/v1/messages` at the domain root.
+
+```js
+import Anthropic from "@anthropic-ai/sdk";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.CLAUDE_MODEL_ID;
+if (!apiKey || !model) throw Error("Missing config");
+
+const client = new Anthropic({
+  baseURL: "https://relay.example",
+  apiKey,
+  maxRetries: 0,
+});
+const reply = await client.messages.create({
+  model,
+  max_tokens: 320,
+  messages: [{
+    role: "user",
+    content: "Filters moved from A3 to B7. New shelf ID only.",
+  }],
+});
+if (reply.stop_reason !== "end_turn") {
+  throw Error(String(reply.stop_reason));
+}
+for (const part of reply.content) {
+  if (part.type === "text") console.log(part.text);
+}
+```
+
+## Diagnose the result
+
+- **404:** Check the final path. The SDK appends `/v1/messages`, so adding `/v1` to the base URL can duplicate that segment. If the path is correct, check whether the error names the model ID.
+- **200 but no answer:** Inspect `stop_reason` and the block types in `content`. A value of `max_tokens` means the output hit its limit. Don’t treat partial text as complete.
+- **B7:** The text test passed. Test [web search and code execution](/en/docs/relay/claude-tools) separately if your app needs them. Neither a correct answer nor a model name in the response proves the identity of the upstream model.
+
+## Reconcile the charge
+
+The example disables SDK retries to make the call easier to trace. Record the time, model, `usage`, and request ID if available. Match them to the relay’s billing entry. Check input, output, and cache usage separately under its billing rules, then compare the actual debit. If you only see a balance change, rule out other calls on the same key before asking the relay for an itemized record.
+
+## Related reading
+
+- [Claude web search and code execution: verify that a tool ran](/en/docs/relay/claude-tools)
+- [Claude Haiku API: route lost-and-found messages](/en/docs/relay/haiku-api)
+- [How much can prompt caching save on Claude API calls?](/en/docs/relay/claude-cost)

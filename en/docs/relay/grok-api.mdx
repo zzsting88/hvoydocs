@@ -1,0 +1,49 @@
+---
+title: "Grok API: check which event notice is current"
+sidebarTitle: "Grok notice checks"
+description: "Test a Grok chat endpoint with out-of-order notices, reposts, and corrections. Apply a cutoff time and distinguish source-based summaries from live search."
+---
+
+A community event has moved, but volunteers are still sharing the old poster. Before asking Grok to draft a one-line reply, decide whether it should summarize the notices on hand or look for newer ones. Those jobs require different API features.
+
+## Test chat with notices you already have
+
+Check the relay’s service coverage and connectivity from your deployment network. Choose a Grok chat model your key can access and verify support for `POST /v1/chat/completions`. An image model isn’t a substitute for chat. For poster artwork, check the [image endpoint](/en/docs/relay/image-api) separately.
+
+The latest repost appears first in this fictional test. All times refer to the same day in Beijing time.
+
+```js
+const notices = [
+  "C 10:20 Volunteer reposts A with no update.",
+  "A 08:30 Organizer: Book club meets in West Hall.",
+  "B 10:05 Organizer: Now East Hall, same time.",
+];
+const request = {
+  model: process.env.GROK_MODEL_ID,
+  messages: [{
+    role: "user",
+    content: [
+      "Use only these notes and original organizer timestamps.",
+      "Give the venue and source ID as of 10:30.",
+      "If information is missing, say what is missing.",
+      ...notices,
+    ].join("\n"),
+  }],
+};
+```
+
+Set `GROK_MODEL_ID` to the relay’s full model ID. From your server, send `request` as JSON to the [Chat Completions endpoint](/en/docs/relay/chat-completions) using the relay’s key. Expect “East Hall, source B.” The repost arrived later but repeated an older notice.
+
+## Move the cutoff back
+
+Send a fresh request with the cutoff changed to 09:30 and everything else unchanged. Only A applies, so the answer should be “West Hall.” Then ask for the event’s start time. “Same time” doesn’t establish when it starts.
+
+## Decide when search is necessary
+
+If someone asks whether anything has changed since then, the three notices only establish what was known in that sample. Check whether the route offers a search tool and exposes sources and publication times to your app. Without verifiable retrieval results, state the cutoff in your reply and ask the volunteer to check the organizer’s original announcement. A model name alone does not imply a live information feed.
+
+## Related reading
+
+- [Chat Completions API: send messages and read streamed or complete replies](/en/docs/relay/chat-completions)
+- [Claude web search and code execution: verify that a tool ran](/en/docs/relay/claude-tools)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)

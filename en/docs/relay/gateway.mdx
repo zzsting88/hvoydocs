@@ -1,0 +1,38 @@
+---
+title: "How an LLM API gateway handles a model request"
+sidebarTitle: "Gateway basics"
+description: "Follow an image request through a gateway to check project permissions, model selection, attachment support, and usage records for each call."
+---
+
+A product editor uses the same API address to polish copy and generate captions from photos. Text edits work, but captions keep failing. Where do the two requests start to differ?
+
+## From editor to model
+
+An LLM API gateway gives applications a common entry point for model calls. It can handle differences between model APIs on the server. Here’s how a gateway with project permissions might handle a caption request.
+
+1. The editor sends the image and instructions to the application backend. The backend calls the gateway with a project key, a model ID, and the formatted input.
+2. The gateway checks whether the project can use the model and selects an upstream route for that model and endpoint. If the gateway translates the request, its conversion rules affect what reaches the model.
+3. The gateway passes the result back to the application. If usage records are available, the application can match the charge to an editor action by request ID.
+
+A team can run its own gateway or use a managed one. Hvoy provides testing and rankings. It doesn’t forward your application’s model requests. Get the API address and key from the service you use.
+
+## Why text works but images fail
+
+Check which endpoint the client actually calls. Does the provider support image input for that model **on that endpoint**? A model with vision capabilities may sit behind a gateway that doesn't accept the client’s attachment format.
+
+Make a test image with a short word on it. Leave the word out of the filename and prompt. Try text alone, then ask the model to read the image, keeping the key, model, and endpoint fixed.
+
+- **Request rejected:** Check image type and size. Does the endpoint expect a file, a URL, or encoded data?
+- **Reply misses the word:** Check whether the client sent the attachment and the gateway preserved the image field. For a URL, verify that the service fetching the image can reach it.
+
+A wrong answer alone doesn’t locate the fault. Save the test image and redacted request records so you can reproduce each step.
+
+## Match usage to a click
+
+The editor might read the photo and polish the caption in separate calls. Assign one task ID to the edit, then record each call’s request ID and usage. Compare those entries with the provider’s statement to distinguish an expected second step from an accidental repeat.
+
+## Related reading
+
+- [What’s the difference between an LLM gateway and an API relay?](/en/docs/relay/gateway-vs-relay)
+- [How smart routing selects a model and an upstream route](/en/docs/relay/smart-routing)
+- [Relay API endpoints: from the model catalog to your first request](/en/docs/relay/api-endpoints)

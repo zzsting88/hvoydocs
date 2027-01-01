@@ -1,0 +1,47 @@
+---
+title: "What evidence to submit for an API relay refund or billing dispute"
+sidebarTitle: "Refunds and disputes"
+description: "Distinguish duplicate payments, usage charges, unused credits and renewals. Gather the right records, describe your request and verify the outcome."
+---
+
+A report ran twice, and you see two billing entries. Did your payment account get charged twice, or did the relay deduct two calls from an existing balance? For the first problem, look up the order. For the second, find the request records.
+
+## Match the evidence to the issue
+
+- **Two payments for one order.** Keep the merchant order number and both payment records. Check whether both settled or one is pending or reversed.
+- **Several usage charges for one action.** Record the job ID, request IDs, timestamps and time zone. Mark timeouts, retries and the final result. Ask the relay to explain the execution status and pricing basis for each charge.
+- **Unused balance.** List remaining paid credits, bonus credits and usage separately. Attach the terms in effect at purchase. The available balance isn't necessarily the refundable amount.
+- **Unexpected renewal.** Save the renewal record, cancellation request and effective date. Stopping future renewals and requesting a refund for the current period are separate actions. Confirm both outcomes.
+
+If you suspect a stolen API key, revoke it and preserve usage records from the affected period. Report unauthorized payments to the payment provider promptly rather than waiting for the merchant's investigation.
+
+## Identify the exact charge in dispute
+
+Adapt this hypothetical report export example to your records. Mark anything you can't verify as unresolved.
+
+```text
+Issue: Two charges for one export
+Time and time zone:
+Merchant order number or job ID:
+First request ID, status and charge:
+Second request ID, status and charge:
+Received: One downloadable report
+Request: Check both execution records.
+If the second charge was an error,
+please reverse it and tell me where
+the credit will appear.
+```
+
+Submit the case through the merchant's or marketplace's official support channel. Redact keys, unrelated transactions and personal details from screenshots. Keep the ticket number, submission time and applicable dispute deadline.
+
+## After the merchant says it issued a refund
+
+Confirm whether the adjustment went to your relay balance or original payment account. Check the amount, currency, processing date and refund reference. For a partial refund, ask how the amount was calculated. If the stated processing period passes without a result, use the reference to follow up with the relevant provider.
+
+Eligibility depends on applicable law, the terms at purchase and the findings of the review. If the issue remains unresolved, track the marketplace and payment provider deadlines separately. Hvoy tests and ranks relays. It can't reconcile a merchant's books or approve a refund.
+
+## Related reading
+
+- [How to reconcile a single API charge](/en/docs/relay/billing-details)
+- [How to check an Alipay charge when a relay hasn't credited your account](/en/docs/relay/alipay)
+- [How to check a crypto payment record for an API relay](/en/docs/relay/crypto-payment)

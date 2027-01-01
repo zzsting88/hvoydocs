@@ -1,0 +1,33 @@
+---
+title: "Your first Hvoy relay check: do you need an account, and can it cost money?"
+sidebarTitle: "Your first Hvoy check"
+description: "Test without signing in, prepare a limited key, and distinguish connectivity, a full check, and an incomplete request."
+---
+
+You don’t need to register or sign in to test on the [Hvoy homepage](https://www.hvoyai.com/). **The check makes real requests to the target API, so the provider may charge your account.** Cost depends on the model, tests, and provider rules. If you don’t have a key or prefer not to spend credits, start with the [leaderboard](https://www.hvoyai.com/leaderboard/).
+
+## Run a check
+
+1. Create a dedicated test key at the relay. If available, set a low budget, an expiry, and access only to the model you need. Note the group and starting balance.
+2. Enter the relay’s API base address and the key on Hvoy’s homepage. Don’t use a web chat address or put the key in the URL.
+3. Select a model the key can call. If multiple groups offer the same name, confirm which group the key uses, then start the check.
+
+Use a connectivity test to see whether the endpoint accepts a call. A full check also examines several aspects of the response. Neither replaces a file upload, tool call, or complete task in your own client.
+
+## Interpret the outcome
+
+- **Incomplete:** Check the address, model access, funds, rate limits, and network messages. A missing result is neither a pass nor evidence of substitution. Avoid repeated attempts until you know what failed.
+- **Warning:** Note the specific discrepancy. Keep the group, model, and parameters fixed for a limited retest at another time, then try a sanitized task of your own. A version change or temporary outage can also affect results.
+- **Normal:** This applies to what the check actually tested. If you plan to use a coding assistant, follow up with a file read and tool call.
+
+## Finish and report issues
+
+Review usage and charges for the test period at the relay. Revoke a key you no longer need at the issuing site. Closing the browser won’t disable it.
+
+When [contacting Hvoy](/en/docs/get-started/help), include the page URL, model and group, time, steps to reproduce, and a short error excerpt. Check link parameters, screenshot backgrounds, and prompts. Remove keys, account details, payment credentials, and client data. For billing discrepancies, also contact the service that charged you.
+
+## Related reading
+
+- [How to investigate a suspected model substitution](/en/docs/relay/authenticity)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)
+- [Set the API URL, protocol, and model ID in a client](/en/docs/relay/client-settings)

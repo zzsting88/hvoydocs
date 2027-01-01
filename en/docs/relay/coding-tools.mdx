@@ -1,0 +1,37 @@
+---
+title: "Manage API usage across a team’s AI coding tools"
+sidebarTitle: "Coding tool usage"
+description: "Separate credentials for editors, terminal agents, and automated reviews, attribute charges to each tool, and pause a retry loop without disrupting other work."
+---
+
+Your team uses one provider for editor chat, terminal coding sessions, and automated pull request reviews. Usage spikes overnight. Was someone working late, or did a review job keep restarting? It’s easier to tell if you separate the workloads when you set them up.
+
+## Assign keys to jobs you can stop independently
+
+If your provider supports multiple keys, separate them by tool and environment. Use labels like these in your records, never the key values.
+
+- `editor-dev`: Requests developers start in the editor. For multiple users, split these further by person or project.
+- `cli-sandbox`: A terminal agent working in a test repository. You can disable its access during debugging without interrupting the editor.
+- `review-ci`: Automated reviews. Inject the key through the pipeline’s secret store and keep it out of reach of code from untrusted branches.
+
+Assign an owner to each label and record its permitted models and budget. If limits apply only to the account, one tool can still consume another’s allowance. Set separate concurrency, timeout, and retry limits in the pipeline.
+
+## Connect one tool at a time
+
+A single provider can offer several APIs. Check the setup for [Cursor with your own key](/en/docs/relay/cursor), [Claude Code with Messages](/en/docs/relay/claude-code-relay), and [Codex CLI with Responses](/en/docs/relay/codex-relay) separately.
+
+After connecting each tool, run a task without private code while the other tools are idle. Check usage by time and key label. If editor requests appear under `review-ci`, inspect shared environment variables and inherited settings before adding another tool.
+
+## When automated reviews keep generating charges
+
+1. Pause new review jobs. Look for multiple runs against the same commit and save the run IDs and time range.
+2. Compare the job history with the provider’s request records. One review can legitimately require several model calls. If every run fails at the same step and starts over, check the retry conditions first.
+3. After fixing the trigger, resume with a single test commit. Check for duplicate runs and confirm that charges appear under the expected label before reopening the queue.
+
+If you suspect a credential leak, revoke the affected key immediately and check for unusual usage. Update the secret store before restarting jobs. Never paste an old key into a team chat for comparison.
+
+## Related reading
+
+- [How to budget an API key for a background job](/en/docs/relay/key-budgets)
+- [Choosing between DeepSeek Harness, Claude Code, and Codex CLI](/en/docs/relay/compare-cli)
+- [Manual CLI setup: connect different tools to one gateway](/en/docs/relay/cli-setup)

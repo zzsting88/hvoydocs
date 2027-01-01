@@ -1,0 +1,60 @@
+---
+title: "Image generation API: create and retrieve a mobile cover"
+sidebarTitle: "Image generation"
+description: "Generate a mobile cover with space for a headline, choose between generation and editing, and handle image URLs, Base64 data, or asynchronous job IDs."
+---
+
+A book club might change its meeting date at short notice. Have the model draw only the background and let the page render the title and date. A schedule change then needs a text update rather than another image request.
+
+## Choose generation or editing
+
+- Starting from a description? Check whether the relay offers `POST /v1/images/generations` and the model supports text-to-image generation.
+- Already have an illustration you can use and just need to move the subject? Look for `POST /v1/images/edits` or the relay’s editing endpoint. Check the upload fields, file format, and mask requirements. A local file path in the prompt won’t upload the image.
+
+## Generate a background without lettering
+
+This example assumes a synchronous OpenAI-compatible Images endpoint. Install `openai` on the server, replace the sample address, and set `RELAY_API_KEY` and `IMAGE_MODEL_ID` to the relay key and image model ID. Check how many images a request may return and what the relay bills for before submitting.
+
+```js
+import OpenAI from "openai";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.IMAGE_MODEL_ID;
+if (!apiKey || !model) throw Error("Missing config");
+const client = new OpenAI({
+  baseURL: "https://relay.example/v1",
+  apiKey,
+  maxRetries: 0,
+});
+const result = await client.images.generate({
+  model,
+  prompt: [
+    "Portrait paper-cut illustration, open book on a sill at night.",
+    "Book in the bottom half. Leave the top half dark blue and empty.",
+    "No lettering, logos, or borders.",
+  ].join(" "),
+});
+for (const image of result.data ?? []) {
+  if (image.b64_json) console.log("base64");
+  else if (image.url) console.log("url");
+  else console.log("unknown");
+}
+```
+
+“Portrait” describes composition, not pixel dimensions. If the layout needs an exact size, check the model’s supported `size` options and inspect the actual dimensions after generation.
+
+## Save each image according to its format
+
+The example logs only the result type to keep temporary links and image data out of logs.
+
+- `url`: Verify that the link points to a trusted image host. Download it to your own storage before it expires. Don’t forward the relay key to the image host.
+- `b64_json`: Base64-decode each item separately. Check the file type and size before saving. Writing the encoded string directly won’t produce an image file.
+- **Job ID only:** For asynchronous APIs, follow the relay’s status endpoint for the original job. Check it after a timeout too, to avoid a duplicate submission and charge.
+
+Preview the cover on the actual mobile page with the longest headline. If the crop hides the book, adjust the crop position before requesting a new image.
+
+## Related reading
+
+- [Gemini API image input: test a relay with two sample labels](/en/docs/relay/gemini-api)
+- [Relay API endpoints: from the model catalog to your first request](/en/docs/relay/api-endpoints)
+- [How to reconcile a single API charge](/en/docs/relay/billing-details)

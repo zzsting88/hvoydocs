@@ -1,0 +1,37 @@
+---
+title: "Buying model API access: what to verify after a successful relay trial"
+sidebarTitle: "Procurement checks"
+description: "Use a support ticket classifier to check vendor identity, data handling, invoicing and reconciliation. Define acceptance tests and an exit plan before deployment."
+---
+
+A support team tries a model for ticket classification. The endpoint works, but real tickets may include customer names, contact details and service histories. Decide which fields may leave the company and which must stay internal before you commit to a vendor.
+
+## Write down the deal breakers
+
+Ask the business owner to specify permitted data, required model capabilities, peak traffic and the longest acceptable wait. Have security, legal and finance identify requirements that would block deployment if unmet.
+
+Suppose company policy prohibits storing ticket text in vendor logs. Asking whether the provider uses data for training won't answer that question. Find out what the relay and each upstream provider receive, whether error logs contain the text, where processing takes place, how long data is kept and how deletion can be verified. Use fictional tickets until you have written answers.
+
+## Request evidence from each candidate
+
+- **Identity and invoices.** Compare the contracting entity, payee and invoice issuer. Request a written explanation for differences and ask finance to review a sample invoice.
+- **Usage and pricing.** Request a redacted sample bill. Can you allocate costs by project and trace charges to request IDs? Check how the vendor communicates price changes, handles overages and treats expiring prepaid balances.
+- **Incidents and changes.** Ask about peak rate limits, incident contacts, queued jobs during recovery and whether the vendor can switch upstream providers or substitute models without approval. Put any required service levels, scope and remedies in the contract.
+
+Group prices, uptime and latency on the Hvoy leaderboard can help shortlist relays. Probe results don't establish contractual guarantees or data handling practices.
+
+## Test candidates on the same tickets
+
+Include routine questions, urgent complaints and ambiguous cases that need a person. Define acceptance criteria before the trial. Count missed urgent complaints separately so overall accuracy doesn't hide them.
+
+Simulate peak arrival patterns and record queue time, completion time, handling of failures and charges. Pick a ticket and ask engineering to trace the job ID to a request. Have finance trace that request to a debit. Resolve any gaps before expanding usage.
+
+## Agree on an exit plan
+
+Rehearse a provider outage before launch. Route new tickets to a manual queue, retain unfinished jobs and prevent duplicate assignments on recovery. When the contract ends, assign someone to export required billing records, revoke keys, reconcile remaining funds and obtain the agreed evidence of data deletion.
+
+## Related reading
+
+- [What remains after you delete a chat?](/en/docs/relay/data-retention)
+- [How to read a model API SLA: availability, exclusions, and credits](/en/docs/relay/sla)
+- [Does an “official upstream” mean API access or a subscription?](/en/docs/relay/upstream)

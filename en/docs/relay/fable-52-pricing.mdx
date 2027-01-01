@@ -1,0 +1,32 @@
+---
+title: "Is a new Fable 5.2 quote worth switching for?"
+sidebarTitle: "Fable 5.2 upgrade costs"
+description: "Compare context limits, actual output, and retry costs against your current version before migrating."
+---
+
+A relay lists Claude Fable 5.2 at a lower input rate than your current version. Before changing the team default, consider a long editing job. A longer rewrite can cancel out the input savings.
+
+## Make the quotes comparable
+
+In the same group, note both full IDs, supported endpoints, input limits, and maximum output per call. Use two pay-as-you-go prices or rates from the same plan. If the new version requires a different group, account for group multipliers and how deposits convert to credits.
+
+If the client only shows `Fable`, check where that alias points. If the site doesn’t list 5.2, don’t guess the ID by editing the last digit.
+
+## Include actual output length
+
+These are hypothetical figures, not quoted prices. Both runs use 20,000 input tokens:
+
+- Old configuration: ¥15 per million input and ¥50 per million output, with 2,000 tokens generated. Total: ¥0.40.
+- New configuration: ¥12 per million input and ¥50 per million output, with 4,000 tokens generated. Total: ¥0.44.
+
+If the extra text saves a follow-up turn, the second option may still cost less. Include revisions and failed attempts in the total for one finished document.
+
+## Switch one project first
+
+Choose a sanitized document of a typical length. Ask both versions to preserve numbering, dates, and references. Check for missing sections, truncated output, and failed tool calls. You can also try a [scheduling task](/en/docs/relay/fable-api) with changing constraints. Keep the old configuration until results and charges meet expectations.
+
+## Related reading
+
+- [A relay is retiring a model. What needs to change?](/en/docs/relay/model-changes)
+- [Claude Fable API: test multistep reasoning with an exhibit schedule](/en/docs/relay/fable-api)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)

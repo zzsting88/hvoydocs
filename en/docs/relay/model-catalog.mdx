@@ -1,0 +1,48 @@
+---
+title: "How to read an API relay's model catalog"
+sidebarTitle: "Model catalog"
+description: "Check IDs, groups, and endpoints, compare Chinese models and multi-model workflows, and troubleshoot listed models that fail."
+---
+
+You need to copy model numbers and rated voltages from equipment labels into a spreadsheet. A catalog entry has an “image” tag. Can it read a photo, or does it generate pictures? The tag alone doesn't tell you whether it can transcribe a label.
+
+## Filter by the task
+
+For label transcription, you need image input and text output. If the next program expects fixed fields, check whether the endpoint can return the required format. You can rule out entries that only turn text into images.
+
+For multipage material, check file size, image count, context window and maximum output length separately. A large context window doesn't mean you can upload a whole scan in one request.
+
+## Keep a short record for each candidate
+
+When comparing relays for a model on Hvoy, record both the site and the group. Check the relay's catalog and your account permissions to complete these fields:
+
+```text
+Display name and version:
+Full model ID for requests:
+Site, group and available endpoints:
+Accepted inputs and outputs:
+Billing unit and size limits:
+Date checked:
+```
+
+Display names are for readers. Use the relay's exact ID in the `model` field, including prefixes and version suffixes. If an alias can point to newer versions over time, ask whether you can pin a version for repeatable tests.
+
+Distinguish per-image, per-request and per-million-token rates. If one call can include several photos, check how the relay counts images and whether it bills text output separately.
+
+## Try a fictional label
+
+Make a sample image without real serial numbers and leave one field blank. Test the group and endpoint your production key will use. Check whether the model preserves hyphens in the model number and leaves the missing field blank. Then inspect the usage record.
+
+If a listed model returns an error, use the error details to check the full ID and endpoint path, then key permissions, group and image limits. If plain text works but images fail, check whether that group accepts image input and whether your client sent the image. A leaderboard probe can't verify those details for you.
+
+## Comparing Chinese models and multi-model workflows
+
+Record the provider and version. Matching aliases across sites don’t establish a shared model. For Chinese receipts, compare a model that fills the table directly from an image with a two-model workflow that transcribes the image first and then extracts fields. Use the same sanitized receipts and count fully correct tables. Include both calls and any retries in the two-model cost.
+
+Test coding and long documents separately if those matter. Reading a receipt correctly doesn’t establish either skill. See [token plans for Chinese models](/en/docs/hvoyai/domestic-token-plan) for subscription limits.
+
+## Related reading
+
+- [How to read Hvoy’s leaderboard: coverage, quotes, and test times](/en/docs/relay/read-rankings)
+- [Gemini API image input: test a relay with two sample labels](/en/docs/relay/gemini-api)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)

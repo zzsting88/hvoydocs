@@ -1,0 +1,37 @@
+---
+title: "How to choose and test OpenRouter alternatives"
+sidebarTitle: "Aggregator alternatives"
+description: "Compare direct APIs, managed aggregators, and self-hosted gateways. Test existing client dependencies, measure cost per usable result, and plan a rollback."
+---
+
+If you’re looking for an OpenRouter alternative, list the models and endpoints your application has actually called recently. A meeting assistant might usually summarize discussions but occasionally extract owners and deadlines from long transcripts. A service that produces good summaries may still return action items your task system can’t read.
+
+## Narrow the options by reason for switching
+
+- **You depend on one provider’s features.** Try its direct API. Check account access to the version, tools, and context length you need. Your application will need to handle that provider’s errors and rate limits.
+- **You need one endpoint and bill for several models.** Compare managed aggregators from the network where you deploy. Verify billing currency, invoice type, and available usage exports.
+- **You have multiple upstream accounts and want control over data destinations.** Consider a self-hosted gateway. Include the labor involved in maintaining adapters, rotating keys, and responding to incidents.
+
+Hvoy’s tests and rankings can help you shortlist services. Hvoy doesn’t provide a replacement inference endpoint or take over your previous account or balance.
+
+## Turn existing dependencies into acceptance tests
+
+Record the current model version, request path, routing options, and response fields. Separate fields your client must read from optional settings specific to your old platform. Don’t assume similar model names refer to the same version.
+
+Run the same fictional meeting transcripts through both the current and candidate setups.
+
+1. Stream a short meeting summary. Verify that the client displays the content and recognizes the end of the stream.
+2. Put a key decision at the end of a long transcript. Check for omissions and record how the service reports inputs that exceed its limit.
+3. Leave one action item without an owner. Check that the task system recognizes it as unassigned. Generate drafts only and disable real notifications during the test.
+
+Divide the total test spend, including retries and required fees, by the number of results that pass. If none pass, resolve compatibility issues before comparing unit costs.
+
+## Keep a way back
+
+Switch the endpoint, key reference, and model mapping as a single configuration. Start with internal meetings. Restore the old configuration if the task system can’t parse action items or timeouts become frequent. Once old jobs finish and you’ve exported the statements, retire the previous key and handle any balance under the original platform’s terms.
+
+## Related reading
+
+- [How to choose an API relay for the work you actually do](/en/docs/relay/choose)
+- [OpenAI-compatible APIs: switch relays in an existing app](/en/docs/relay/openai-compatible)
+- [What’s the difference between an LLM gateway and an API relay?](/en/docs/relay/gateway-vs-relay)

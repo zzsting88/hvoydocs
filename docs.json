@@ -157,13 +157,88 @@
                 ]
               },
               {
-                "group": "API中转站",
+                "group": "Hvoy 使用",
                 "pages": [
                   "cn/docs/hvoyai/verify",
                   "cn/docs/hvoyai/price-api",
                   "cn/docs/hvoyai/rank",
                   "cn/docs/hvoyai/index-rank",
                   "cn/docs/faq/partner"
+                ]
+              },
+              {
+                "group": "中转站知识",
+                "pages": [
+                  "cn/docs/relay/overview",
+                  {
+                    "group": "基础概念",
+                    "pages": [
+                      "cn/docs/relay/basics",
+                      "cn/docs/relay/upstream",
+                      "cn/docs/relay/relay-software"
+                    ]
+                  },
+                  {
+                    "group": "选站、榜单与计费",
+                    "pages": [
+                      "cn/docs/relay/choose",
+                      "cn/docs/relay/read-rankings",
+                      "cn/docs/relay/billing-multiplier",
+                      "cn/docs/relay/subscriptions",
+                      "cn/docs/relay/billing-details",
+                      "cn/docs/relay/reduce-costs"
+                    ]
+                  },
+                  {
+                    "group": "密钥、安全与检测",
+                    "pages": [
+                      "cn/docs/relay/faq",
+                      "cn/docs/relay/key-safety",
+                      "cn/docs/relay/key-budgets",
+                      "cn/docs/relay/first-test",
+                      "cn/docs/relay/authenticity",
+                      "cn/docs/relay/latency"
+                    ]
+                  },
+                  {
+                    "group": "客户端与编程工具",
+                    "pages": [
+                      "cn/docs/relay/client-settings",
+                      "cn/docs/relay/chatbox-cherry-studio",
+                      "cn/docs/relay/cursor",
+                      "cn/docs/relay/codex-relay",
+                      "cn/docs/relay/cc-switch"
+                    ]
+                  },
+                  {
+                    "group": "Claude Code",
+                    "pages": [
+                      "cn/docs/relay/claude-code-install",
+                      "cn/docs/relay/claude-code-relay",
+                      "cn/docs/relay/claude-code-models",
+                      "cn/docs/relay/claude-code-api-error"
+                    ]
+                  },
+                  {
+                    "group": "API 开发与调用",
+                    "pages": [
+                      "cn/docs/relay/api-endpoints",
+                      "cn/docs/relay/openai-compatible",
+                      "cn/docs/relay/claude-api",
+                      "cn/docs/relay/gemini-api",
+                      "cn/docs/relay/image-api"
+                    ]
+                  },
+                  {
+                    "group": "排错、充值与运营",
+                    "pages": [
+                      "cn/docs/relay/error-codes",
+                      "cn/docs/relay/alipay",
+                      "cn/docs/relay/refunds",
+                      "cn/docs/relay/gateway-vs-relay",
+                      "cn/docs/relay/build-relay"
+                    ]
+                  }
                 ]
               },
               {
@@ -200,13 +275,145 @@
                 ]
               },
               {
-                "group": "API Relays",
+                "group": "Using Hvoy",
                 "pages": [
                   "en/docs/hvoyai/verify",
                   "en/docs/hvoyai/price-api",
                   "en/docs/hvoyai/rank",
                   "en/docs/hvoyai/index-rank",
                   "en/docs/faq/partner"
+                ]
+              },
+              {
+                "group": "API Relay Guides",
+                "pages": [
+                  "en/docs/relay/overview",
+                  {
+                    "group": "Relay basics and upstreams",
+                    "pages": [
+                      "en/docs/relay/basics",
+                      "en/docs/relay/upstream",
+                      "en/docs/relay/relay-software"
+                    ]
+                  },
+                  {
+                    "group": "Choosing a relay and comparing prices",
+                    "pages": [
+                      "en/docs/relay/choose",
+                      "en/docs/relay/model-catalog",
+                      "en/docs/relay/read-rankings",
+                      "en/docs/relay/billing-multiplier",
+                      "en/docs/relay/subscriptions",
+                      "en/docs/relay/openrouter-alternatives"
+                    ]
+                  },
+                  {
+                    "group": "Keys and testing",
+                    "pages": [
+                      "en/docs/relay/faq",
+                      "en/docs/relay/domains",
+                      "en/docs/relay/key-safety",
+                      "en/docs/relay/data-retention",
+                      "en/docs/relay/key-budgets",
+                      "en/docs/relay/first-test",
+                      "en/docs/relay/authenticity",
+                      "en/docs/relay/compare-routes",
+                      "en/docs/relay/reliability",
+                      "en/docs/relay/latency"
+                    ]
+                  },
+                  {
+                    "group": "Clients and coding tools",
+                    "pages": [
+                      "en/docs/relay/client-settings",
+                      "en/docs/relay/playground",
+                      "en/docs/relay/chatbox-cherry-studio",
+                      "en/docs/relay/compare-cli",
+                      "en/docs/relay/cursor",
+                      "en/docs/relay/codex-plans",
+                      "en/docs/relay/codex-relay",
+                      "en/docs/relay/codex-network",
+                      "en/docs/relay/cc-switch",
+                      "en/docs/relay/cli-setup",
+                      "en/docs/relay/coding-tools"
+                    ]
+                  },
+                  {
+                    "group": "Claude Code",
+                    "pages": [
+                      "en/docs/relay/claude-code-install",
+                      "en/docs/relay/claude-code-quickstart",
+                      "en/docs/relay/claude-code-relay",
+                      "en/docs/relay/claude-code-models",
+                      "en/docs/relay/claude-code-opus",
+                      "en/docs/relay/claude-code-context",
+                      "en/docs/relay/claude-code-api-error",
+                      "en/docs/relay/claude-code-403",
+                      "en/docs/relay/claude-code-429",
+                      "en/docs/relay/claude-code-network",
+                      "en/docs/relay/claude-code-updates"
+                    ]
+                  },
+                  {
+                    "group": "Models and APIs",
+                    "pages": [
+                      "en/docs/relay/api-endpoints",
+                      "en/docs/relay/openai-compatible",
+                      "en/docs/relay/chat-completions",
+                      "en/docs/relay/claude-api",
+                      "en/docs/relay/claude-tools",
+                      "en/docs/relay/haiku-api",
+                      "en/docs/relay/sonnet-api",
+                      "en/docs/relay/opus-api",
+                      "en/docs/relay/fable-api",
+                      "en/docs/relay/gemini-api",
+                      "en/docs/relay/grok-api",
+                      "en/docs/relay/image-api"
+                    ]
+                  },
+                  {
+                    "group": "Troubleshooting and maintenance",
+                    "pages": [
+                      "en/docs/relay/error-codes",
+                      "en/docs/relay/invalid-key",
+                      "en/docs/relay/status",
+                      "en/docs/relay/model-changes"
+                    ]
+                  },
+                  {
+                    "group": "Billing and cost control",
+                    "pages": [
+                      "en/docs/relay/billing-details",
+                      "en/docs/relay/reduce-costs",
+                      "en/docs/relay/claude-cost",
+                      "en/docs/relay/gpt-cost",
+                      "en/docs/relay/fable-51-pricing",
+                      "en/docs/relay/fable-52-pricing"
+                    ]
+                  },
+                  {
+                    "group": "Payments and procurement",
+                    "pages": [
+                      "en/docs/relay/alipay",
+                      "en/docs/relay/crypto-payment",
+                      "en/docs/relay/referrals",
+                      "en/docs/relay/refunds",
+                      "en/docs/relay/procurement"
+                    ]
+                  },
+                  {
+                    "group": "Gateways and operations",
+                    "pages": [
+                      "en/docs/relay/gateway",
+                      "en/docs/relay/gateway-vs-relay",
+                      "en/docs/relay/smart-routing",
+                      "en/docs/relay/failover",
+                      "en/docs/relay/sla",
+                      "en/docs/relay/build-relay",
+                      "en/docs/relay/reseller",
+                      "en/docs/relay/white-label"
+                    ]
+                  }
                 ]
               },
               {

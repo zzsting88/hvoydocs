@@ -1,0 +1,35 @@
+---
+title: "How to check an Alipay charge when a relay hasn't credited your account"
+sidebarTitle: "Alipay order checks"
+description: "Match an Alipay transaction to a relay order and account ledger. Check unexpected payees, duplicate charges and recurring payment agreements."
+---
+
+Alipay says the transaction succeeded, but the relay still shows “Awaiting payment.” Don't pay again. The payment record tells you the status of the funds. The relay's order and account history tell you where the credits went.
+
+Hvoy tests and ranks API relays. It doesn't handle this transaction. Check the relay's own order and payment details to verify whether it accepts Alipay and who collects the funds.
+
+## When to pause
+
+- **Unexpected payee.** Compare the order domain, merchant name and payee shown in Alipay. If a third-party collector appears, verify the relationship through the site's published support channel. Stop if someone sends a personal payment code or pushes you to switch to a direct transfer.
+- **Different product.** Check which account or team would receive API credits, or whether the order is for a time-limited plan. Look for a separate recurring payment agreement.
+- **Mismatched amount.** Compare the order total in CNY with the amount in Alipay. If the relay uses another currency or credits, keep the conversion rate, fees and bonus terms shown at the time. Don't subtract balances in different units.
+
+If you need reimbursement, check who issues the invoice, the document type and the required billing name. An Alipay receipt may not meet your employer's requirements.
+
+## Check three records after a debit
+
+1. Look up the status, transaction number, amount and time in your own Alipay history. Don't rely on a screenshot from a chat.
+2. Locate the relay order and note its merchant order number, product, destination account and status. The merchant order number and the Alipay transaction number may differ. Keep both.
+3. Check the destination account's ledger or subscription dates. If the balance hasn't risen, look for credits applied to a team, extra plan units or usage charges posted after the credit.
+
+## When to raise a dispute
+
+If Alipay shows a debit but the order is incomplete, give the merchant both references and redacted screenshots for reconciliation. Report duplicate charges, unfamiliar agreements or unauthorized transactions promptly through Alipay's official in-app support. Check the dispute deadline.
+
+Don't make a second payment to “repair” an order. Never share verification codes, payment passwords or screen control with support. For refund requests, see [refunds and billing disputes](/en/docs/relay/refunds).
+
+## Related reading
+
+- [How to reconcile a single API charge](/en/docs/relay/billing-details)
+- [What evidence to submit for an API relay refund or billing dispute](/en/docs/relay/refunds)
+- [Referral credits and first-payment bonuses: who gets what?](/en/docs/relay/referrals)

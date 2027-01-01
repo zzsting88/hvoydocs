@@ -1,0 +1,33 @@
+---
+title: "How to investigate a suspected model substitution"
+sidebarTitle: "Checking model identity"
+description: "Use Hvoy results, long-text retrieval, and tool calls to separate model issues from truncation or translation errors."
+---
+
+A model can pick up its name from a prompt. The `model` field in a response might be an alias. If quality has dropped, start with a task that used to work and now fails repeatedly.
+
+## Check the group you actually use
+
+On the [Hvoy homepage](https://www.hvoyai.com/), enter the API address, a test key, and the target model. For listed sites, check recent probes first. Match the group and time to your own usage.
+
+The [leaderboard’s discrepancy metric](/en/docs/hvoyai/rank) covers suspected mismatches, quality issues, and inconsistent results. It can flag a group for review, but it can’t identify the upstream model behind an individual request.
+
+## Did two sites switch models if they slowed down together?
+
+Two sites can share an upstream queue. Even with the same prompt, message history, sampling settings, cache hits, and temporary routing can change speed or wording. Start fresh sessions, match those conditions where possible, and record the times. Check whether the difference persists. Different wording alone doesn’t identify the model.
+
+## Try two checks with known answers
+
+**Retrieval.** Make a fictional inventory and assign random bin codes to items near the beginning, middle, and end. Ask for just the item-to-bin mapping. Start short and add unrelated rows. If the first code keeps disappearing, check client history trimming and input limits. Don’t pay for a full window on your first attempt.
+
+**Tool calls.** If supported, define a read-only `lookup_bin` tool with a string argument called `item_id`. Try item `0072`. Inspect the raw response for a tool call and check that both leading zeros survived. A sentence claiming the lookup happened doesn’t count.
+
+## Narrow down a discrepancy
+
+Repeat the same input, version, and settings against an authorized reference endpoint. If only one client fails, inspect what it sent. If the issue appears only after protocol translation, check the field mapping. If one group consistently fails, send timestamps, request IDs, and sanitized examples to the operator for a routing check. One wrong answer doesn’t establish substitution.
+
+## Related reading
+
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)
+- [Why do requests fail on a route with high availability?](/en/docs/relay/reliability)
+- [How to read an API relay's model catalog](/en/docs/relay/model-catalog)

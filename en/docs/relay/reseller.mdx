@@ -1,0 +1,49 @@
+---
+title: "Reselling model APIs: permissions, metering, and billing"
+sidebarTitle: "API resale"
+description: "Check resale rights and subscription revenue estimates, then reconcile customer usage, retries, and billing periods."
+---
+
+A translation studio wants partners to call a model from their own systems. Previously, partners only received finished translations. Now they’ll have keys to submit work themselves. The studio needs to revisit both its pricing and its upstream permissions.
+
+## Check what you can sell
+
+Describe exactly what customers can do. Can they submit only translation jobs, or can they pick models and send arbitrary prompts? Can they give others access to the API? Ask the upstream provider to confirm which uses it permits and keep the applicable version of the terms.
+
+Permission to use a model in your own application may not include selling general API credits to third parties. Referring customers to a provider that opens accounts and collects payment also differs from reselling access and issuing your own bills.
+
+## What can a subscription resale estimate miss?
+
+Verify that the upstream permits this use first. Even with permission, a plan’s advertised equivalent value doesn’t establish how much you can sell each month.
+
+Suppose fixed costs are ¥900 a month and receipts are ¥0.30 per unit. You need 3,000 paid units just to cover that fixed cost. If usage windows and concurrency limits leave you with only 2,400 completed, paid units, revenue is ¥720, a shortfall of ¥180 before payment fees, refunds, or operations. These hypothetical figures illustrate the calculation, not a real plan’s output or profit.
+
+## Separate customer usage from upstream cost
+
+Issue a separate client key to each partner and keep upstream credentials on your server. Set model permissions, concurrency limits, and spending limits per customer. Check when limits take effect, especially when several jobs run at once and charges are still pending.
+
+Suppose the customer pays per delivered translation while the upstream bills for model usage. A job ID can link the following records:
+
+```text
+Customer job   spring-menu
+First call     Timeout, cost pending
+Second call    Success, usage recorded
+Delivery       One translation delivered
+Customer bill  One translation
+```
+
+Save both request IDs. Check the upstream statement to see whether the first call incurred a cost. If you switch to usage-based customer billing, specify how you price failures, retries, and cached input in the quote.
+
+## Reconcile differences before invoicing
+
+1. Agree on a time zone and whether submission, delivery, or settlement determines the billing period. Apply that rule to jobs that span periods.
+2. Match deliveries by customer job ID and upstream charges by request ID. Flag duplicate entries, unsettled charges, and calls without a matching job.
+3. Recalculate the amount due using the customer rate card in effect at the time. Keep the original entry and record the reason and amount of any adjustment separately.
+
+For a dispute, share the relevant customer’s job details, billing unit, and adjustments. Don’t forward an entire upstream statement containing other customers’ usage.
+
+## Related reading
+
+- [White-label model APIs: test the portal and customer permissions](/en/docs/relay/white-label)
+- [Does an “official upstream” mean API access or a subscription?](/en/docs/relay/upstream)
+- [How to reconcile a single API charge](/en/docs/relay/billing-details)

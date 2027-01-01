@@ -1,0 +1,58 @@
+---
+title: "Relay API endpoints: from the model catalog to your first request"
+sidebarTitle: "API endpoints"
+description: "Choose Models, Chat Completions, Responses, Messages, or Images by task. Check request methods, input fields, and response locations, then diagnose first-call errors."
+---
+
+Once you’ve shortlisted relays on Hvoy, open the relay’s API documentation. Hvoy provides tests and rankings; it doesn’t forward model requests. Here `https://relay.example` stands for a relay host. The paths below are common conventions, not a list of endpoints every relay offers.
+
+## Check the catalog with your key
+
+If the relay supports Bearer authentication and `GET /v1/models`, this server-side example lists the model IDs visible to your key. Set `RELAY_API_KEY` to the relay’s key and replace the sample hostname. If the catalog is web-only, look up the entry in the relay’s console instead.
+
+```js
+const key = process.env.RELAY_API_KEY;
+if (!key) throw Error("Missing relay key");
+const res = await fetch("https://relay.example/v1/models", {
+  headers: { Authorization: `Bearer ${key}` },
+});
+if (!res.ok) throw Error(`HTTP ${res.status}`);
+const catalog = await res.json();
+if (!Array.isArray(catalog.data)) {
+  throw Error("Unexpected catalog format");
+}
+for (const item of catalog.data) console.log(item.id);
+```
+
+A listed ID only tells you it appears on that page. Check the entry’s input types, supported paths, billing rules, and permissions for your key. If a model is missing, check for additional catalog pages.
+
+## Match the path to your application
+
+**Display a reply in a chat window**
+
+`POST /v1/chat/completions` accepts `messages`. A plain text reply usually appears in `message.content` inside `choices`. For incremental display, see [Chat Completions and streaming](/en/docs/relay/chat-completions).
+
+**Connect an app that already uses Responses**
+
+`POST /v1/responses` takes `input`. The raw `output` array can include messages and tool calls. Read each item by type instead of reusing a Chat Completions parser.
+
+**Use Claude content blocks and tools**
+
+`POST /v1/messages` also accepts `messages`, but replies contain blocks in `content`. Follow the relay’s [Claude API](/en/docs/relay/claude-api) instructions for authentication, version headers, and output limits.
+
+**Generate or edit an image**
+
+`POST /v1/images/generations` commonly uses `prompt` to describe an image. To upload an original, check `POST /v1/images/edits` and its upload format separately. Image understanding doesn’t imply [image generation](/en/docs/relay/image-api).
+
+## Troubleshoot the first failed call
+
+- `401` or `403`: Check that the key belongs to this relay, the authentication format is correct, and the key’s group has access to the model.
+- `404` or `405`: Check the final URL and method, then look for an unknown model in the error. Watch for [paths the client appends](/en/docs/relay/openai-compatible).
+- `400`: Check required fields for the selected endpoint. Remove optional parameters, then restore them one at a time.
+- `429`: Read the error to distinguish a rate limit from an exhausted quota. For a rate limit, wait as instructed by the server. Repeated retries won’t restore quota.
+
+## Related reading
+
+- [OpenAI-compatible APIs: switch relays in an existing app](/en/docs/relay/openai-compatible)
+- [Chat Completions API: send messages and read streamed or complete replies](/en/docs/relay/chat-completions)
+- [How to test a Claude API relay with a Messages request](/en/docs/relay/claude-api)

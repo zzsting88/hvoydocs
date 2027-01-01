@@ -1,0 +1,28 @@
+---
+title: "Claude Fable 5.1: what changes when you read a document ten times?"
+sidebarTitle: "Fable 5.1 document costs"
+description: "Estimate repeated input, output, and cache charges from a Fable 5.1 group’s rates and usage records."
+---
+
+Suppose you use Claude Fable 5.1 to read a manual, then ask ten short questions. Do you pay only for a few new words each time? That depends on how much context the client resends and how the relay bills repeated input.
+
+## Identify the exact listing
+
+Find the full model ID for 5.1 in your group and check that your endpoint supports that version. Note the units for input, output, cache reads, and cache writes. If long prompts enter another price tier, check whether the higher rate applies to the entire request or only the excess.
+
+A context window limits how much fits in a request. It isn’t a free token allowance. Leave room for system instructions, conversation history, and output.
+
+## Estimate ten turns using the first two
+
+Assume a 40,000-token manual and 500 output tokens per turn. Ignore questions and history for this illustration. Take hypothetical rates of ¥12 for input and ¥60 for output per million tokens.
+
+- One turn: ¥0.48 for the manual and ¥0.03 for the reply, or ¥0.51 total.
+- Ten turns resending the full manual without a cache discount: about ¥5.10. Conversation history adds more.
+
+On turn two, ask only for the manual’s revision date. Check regular input, cache reads, and writes. If the input total includes cache reads, separate the categories before applying rates so you don’t count those tokens twice. Without a breakdown, budget at full price and reconcile against the balance. See [Claude cache costs](/en/docs/relay/claude-cost).
+
+## Related reading
+
+- [Is a new Fable 5.2 quote worth switching for?](/en/docs/relay/fable-52-pricing)
+- [How much can prompt caching save on Claude API calls?](/en/docs/relay/claude-cost)
+- [Claude Fable API: test multistep reasoning with an exhibit schedule](/en/docs/relay/fable-api)

@@ -1,0 +1,45 @@
+---
+title: "Claude Code 401 and 403 errors: check credentials and model access"
+sidebarTitle: "401 and 403"
+description: "Check which credential variables Claude Code inherits without printing secrets, then verify the gateway, project, and model before signing in again."
+---
+
+For a `401`, first check whether the server recognizes the credential. For a `403`, check whether the current identity may perform the operation. Gateways can use these codes differently, so read the explanation. A block page from a corporate proxy, for example, calls for a network policy check rather than a model permission change.
+
+## Identify the recipient
+
+Open `/status` in Claude Code. Compare the sign-in method and destination with what you expect. Review the launch script and `env` in `~/.claude/settings.json`, especially any old `ANTHROPIC_BASE_URL`. If you don't recognize the destination, stop using that configuration before sending another token.
+
+For an expired account session, follow the sign-in prompt. If you use a gateway-issued token, `/login` can't grant it gateway permissions. Neither situation calls for automatically signing out of everything or clearing all settings.
+
+## Check variables without printing secrets
+
+Run this in the same terminal you use to start Claude Code. It launches a child process and prints only the names of nonempty variables it inherited:
+
+```bash
+sh -c '
+  if test -n "$ANTHROPIC_AUTH_TOKEN"; then
+    printf "ANTHROPIC_AUTH_TOKEN: set\n"
+  fi
+  if test -n "$ANTHROPIC_API_KEY"; then
+    printf "ANTHROPIC_API_KEY: set\n"
+  fi
+'
+```
+
+No output means neither variable reached this child with a nonempty value. Claude Code may still obtain credentials from settings or a credential manager. If both appear, use a temporary terminal with only the one the gateway requires: the first for Bearer authentication, the second for `x-api-key`.
+
+## Does every model fail?
+
+In the admin console, check whether the credential expired, was disabled, or belongs to another project. If you have access to a known working model, try one short request with the same gateway and credential. The call may cost money.
+
+- If that model works but the target fails, compare the requested model ID with the project allowlist. An alias may point to a different deployment.
+- If both fail, ask an administrator to check project membership, endpoint permissions, and network access policies. Listing models doesn't necessarily grant permission to use Messages.
+
+If a token went to the wrong host, revoke and replace it immediately and review usage for unexpected activity. Give the administrator the time, request ID, and key label, never the key itself.
+
+## Related reading
+
+- [Why is my API key invalid even though I copied it correctly?](/en/docs/relay/invalid-key)
+- [Connect Claude Code to a relay API](/en/docs/relay/claude-code-relay)
+- [How Claude Code selects models: aliases, defaults, and overrides](/en/docs/relay/claude-code-models)

@@ -1,0 +1,35 @@
+---
+title: "Set up your own API key in Cursor and verify the model"
+sidebarTitle: "Cursor API keys"
+description: "Set an OpenAI-compatible base URL and model ID in Cursor, then test chat, file references, and Agent separately when key verification succeeds but requests fail."
+---
+
+Cursor accepts your key, but the provider’s logs show no sign of your last coding question. Check the model selected when you sent the message. Key verification and chat are separate operations. Automatic model selection, completions, and Agent may also use different settings.
+
+## Add a model you can identify
+
+Find the model settings in Cursor. Note your original URL and default model so you can restore them. If your installation or team policy doesn’t allow custom keys or endpoints, ask your administrator which options are available.
+
+1. Look for the OpenAI API Key and Base URL override settings. For an OpenAI-compatible provider, confirm the required base URL, such as `https://relay.example/v1`.
+2. Verify that the address belongs to the key issuer before entering a dedicated key in the key field. Keep it out of workspace configuration files.
+3. Add or enable the model using the provider’s full model ID. Start a new chat and explicitly select that model instead of using automatic selection for the test.
+
+## Test each feature in an empty workspace
+
+Create a directory for test files only. Write “Delivery moved to Thursday” in `sample.txt`, then run these checks separately.
+
+- **Chat:** Without attaching a file, ask for a variable name for the delivery day. Note the time and look for the corresponding model in the provider’s request log.
+- **File reference:** Attach `sample.txt` using the editor’s file reference feature. Ask “What day is delivery now?” If the answer is wrong, check whether the file was actually attached to the message.
+- **Agent:** If the model supports tools, ask it to propose moving delivery to Friday and wait for approval before writing. Check the permission prompt and final diff.
+
+## Why do only some features work?
+
+If chat shows up in the logs but Agent fails, look for errors involving tool arguments, model capabilities, or workspace permissions. If chat works but inline completion fails, check whether completion accepts your own key. A successful chat doesn’t establish that every feature uses the relay.
+
+If no matching request appears, check the log time range and selected model, then confirm that the URL override took effect. Using your own key doesn’t prove that code travels only through the host you entered. Review both Cursor’s and the provider’s data handling terms before using a private repository.
+
+## Related reading
+
+- [Choosing between DeepSeek Harness, Claude Code, and Codex CLI](/en/docs/relay/compare-cli)
+- [Set the API URL, protocol, and model ID in a client](/en/docs/relay/client-settings)
+- [Manage API usage across a team’s AI coding tools](/en/docs/relay/coding-tools)

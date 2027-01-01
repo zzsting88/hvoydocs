@@ -1,0 +1,51 @@
+---
+title: "Connect Claude Code to a relay API"
+sidebarTitle: "Relay connection"
+description: "Derive the Claude Code base URL from a Messages request, choose the right credential variable, and verify tool calls, model records, and charges."
+---
+
+A relay receives the prompts, code snippets, and tool results that Claude Code sends. Before opening a work repository, check that your team permits sharing that material with the service. Find out what the relay and its upstream provider each retain.
+
+After picking a group on the [Hvoy leaderboard](https://www.hvoyai.com/leaderboard), get the API address and key from that site. For a free key claimed on Hvoy, follow the [free token guide](/en/docs/hvoyai/tokenUsage) to find its matching address and model.
+
+## Work back from the request path
+
+Look for an **Anthropic Messages** example in the provider's documentation. A chat completions endpoint or a Claude entry in a model catalog alone doesn't establish compatibility with Claude Code.
+
+Suppose the provider shows this request:
+
+```text
+POST https://relay.example/team/v1/messages
+```
+
+Claude Code appends `/v1/messages`, so set `ANTHROPIC_BASE_URL` to `https://relay.example/team`. Keep routing prefixes like `/team` but leave out the operation path. For a 404, ask the gateway administrator to check whether the incoming path contains `/v1` twice.
+
+## Match the authentication header
+
+- For `Authorization: Bearer`, use `ANTHROPIC_AUTH_TOKEN`. Leave `Bearer` out of the value.
+- For `x-api-key`, use `ANTHROPIC_API_KEY`.
+
+Set only the variable that matches the example, using a credential issued for that gateway. Verify the hostname, then follow the [first connection steps](/en/docs/relay/claude-code-quickstart) in a temporary terminal. Never try a key from another service.
+
+## Test a complete tool call
+
+In an empty test directory, create `sample.txt` by hand and put a test word of your choice in it. Start Claude Code and ask:
+
+```text
+Read only sample.txt and reply with the word in it.
+Don't edit files or run other commands.
+```
+
+Check that the interface shows a file read and the answer matches the file. If ordinary chat works but the turn fails after the read, check whether the relay forwards tool calls and results. If output stops mid-sentence, investigate the streaming connection separately.
+
+## Reconcile usage and charges
+
+Find the records by test time and key label. One task can make several requests, especially when Claude Code sends a file read back to the model. Compare each model ID, input and output usage, cache charges, and actual debit against the quoted rates.
+
+If the log shows only the alias you sent, ask how the provider maps it and whether failures can trigger a model change. A model naming itself in a reply doesn't establish how the gateway routed the request.
+
+## Related reading
+
+- [How Claude Code selects models: aliases, defaults, and overrides](/en/docs/relay/claude-code-models)
+- [Claude Code 401 and 403 errors: check credentials and model access](/en/docs/relay/claude-code-403)
+- [How to test a Claude API relay with a Messages request](/en/docs/relay/claude-api)

@@ -1,0 +1,36 @@
+---
+title: "How smart routing selects a model and an upstream route"
+sidebarTitle: "Smart routing"
+description: "Compare fixed and automatic model selection on support tickets. Check routing errors, cost per correct assignment, and consistency across follow-up messages."
+---
+
+A support ticket says, “The replacement still won’t turn on. I’d like a refund.” A classifier that latches onto “replacement” could send it to the wrong queue. Tickets like this can tell you whether changing how you select a model helps reduce misclassification.
+
+## Separate two decisions
+
+**Model selection** determines which model interprets the ticket. Pinning a version helps when you need to review past decisions. If the gateway chooses automatically, ask which models qualify, how it selects one, and whether you can see the model used for each call. A generic alias may point to different versions over time.
+
+**Route selection** determines which upstream handles the call. Even a pinned model may have multiple routes. Filter out routes that don’t meet your requirements for processing location, attachment support, or data retention before comparing speed and price.
+
+## Set limits on automatic selection
+
+Here’s one policy you could implement in your application before sending a request if your gateway lacks these controls.
+
+- For short, text-only product questions, allow automatic selection if every candidate has passed the classification test.
+- For a ticket with a photo of damaged goods, use only models and routes you’ve tested with images.
+- For a follow-up about an exchange or refund, keep the tested model version and send the relevant conversation history. Pinning a model doesn’t give it memory of the previous turn.
+- If nothing qualifies, send the ticket to a person rather than relaxing a data restriction.
+
+## Test both policies on the same tickets
+
+Have support staff label the correct queue for each redacted example. Keep tricky changes of intent, images, and follow-up messages. Run the examples with a fixed model and with automatic selection, using identical instructions and queue options.
+
+Record the expected and actual queue, model version if available, elapsed time, and charge. Review misrouted refunds and manual reassignments separately. Divide the total cost of all calls by the number of correct assignments. A cheaper call may be a poor bargain if it creates more rework.
+
+If mistakes appear only after upstream errors, check the [failover rules](/en/docs/relay/failover) to see what changed on retry.
+
+## Related reading
+
+- [Model API failover: when is a retry safe?](/en/docs/relay/failover)
+- [A relay is retiring a model. What needs to change?](/en/docs/relay/model-changes)
+- [How an LLM API gateway handles a model request](/en/docs/relay/gateway)

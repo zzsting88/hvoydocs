@@ -1,0 +1,33 @@
+---
+title: "Why is my API key invalid even though I copied it correctly?"
+sidebarTitle: "Invalid API key or permissions"
+description: "For invalid_api_key, Incorrect API key provided, or 401, check which key reached which host."
+---
+
+When you change relays, it’s easy to update the key and leave the old address in place. The previous site may return `401` even if you copied every character correctly. If the key went to an untrusted host, revoke it at the issuing site before continuing.
+
+## Identify the request that failed
+
+1. Check the hostname and path in the error. A failure on `/v1/models` means listing models failed. It doesn’t establish whether a particular model can answer a chat request.
+2. Check the active profile. Desktop apps, terminals, and editor extensions may use different settings. After changing an environment variable, restart the process from a new terminal. A running process normally keeps its old environment.
+3. Check authentication. A dedicated API key field generally takes just the key. For a hand-written request, use the documented `Authorization: Bearer …` or `x-api-key` format. Don’t combine them.
+
+## Check for a value without revealing it
+
+This checks whether the process sees `OPENAI_API_KEY`. Substitute the variable your client reads. It neither prints the key nor tests its validity.
+
+```bash
+node -e 'const k = process.env.OPENAI_API_KEY; console.log(!k ? "missing" : /\s/.test(k) ? "contains whitespace" : "set")'
+```
+
+## Only some models work
+
+If one model works on the same host and another returns `403`, check [model allowlists and group permissions](/en/docs/relay/key-budgets). If every request returns `401`, check whether the issuer disabled, expired, or replaced the key. Don’t buy more credits to test authentication.
+
+For support, provide the time, client version, path, error code, and request ID. Remove credentials from headers, configuration, and screenshots first.
+
+## Related reading
+
+- [How to budget an API key for a background job](/en/docs/relay/key-budgets)
+- [Can I use my existing key on a different domain with the same name?](/en/docs/relay/domains)
+- [Set the API URL, protocol, and model ID in a client](/en/docs/relay/client-settings)

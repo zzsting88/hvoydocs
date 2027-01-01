@@ -1,0 +1,44 @@
+---
+title: "Claude Code error 429: when to retry and how to resume work"
+sidebarTitle: "429 rate limits"
+description: "Read Retry-After, distinguish request, token, and concurrency limits, and bring Claude Code sessions and automated jobs back in stages."
+---
+
+You can get `429 Too Many Requests` after typing just one message. Reading a file, processing a tool result, and continuing the answer can take several requests. Automated jobs in the same project may also share your limit.
+
+## Pause duplicate attempts
+
+Pause batch jobs and other retry loops. If the client is already waiting to retry, don't open another terminal to submit the same task. Note the time of the first failure, time zone, model, and request ID.
+
+If response headers are available, look for `Retry-After`. It can specify a delay in seconds or an HTTP date. For example:
+
+```text
+HTTP 429
+Retry-After: 37
+```
+
+Here, wait at least 37 seconds after receiving the response. For a date, wait until the specified time. Without guidance, increase the delay between attempts and cap the number of retries. Stagger restarts so jobs don't all retry together.
+
+## Identify the limit
+
+Compare the limit named in the error with the provider's usage records. Check whether it applies to a key, a whole project, or a shared pool for one model.
+
+- **Request rate:** Even short messages fail frequently. Check for scheduled jobs starting together or a script retrying on top of the client's retries.
+- **Token rate:** Failures start after large file reads. Review recent input and output usage, narrow the read, and avoid attaching the same log repeatedly.
+- **Concurrency:** New tasks fail while older ones are still generating. Wait for a task to finish before starting another and check for leftover background sessions.
+
+If the message says a periodic quota is exhausted, check the reset time or contact an administrator. A short delay won't replenish that allowance.
+
+## Resume in stages
+
+After waiting, keep the same gateway, key, and model and send one short test request. If it succeeds, resume one working session, then bring back automated jobs in batches. If a batch triggers the limit again, examine its concurrency and input size.
+
+If the interrupted task wrote files or made a commit, check the result before continuing from the first unfinished step. Don't replay the entire task.
+
+If 429s persist under light load, send the provider redacted request references, wait times, and usage for that period. Ask whether the limit came from the gateway or upstream. For `529` and other statuses, see [API errors](/en/docs/relay/claude-code-api-error).
+
+## Related reading
+
+- [How to budget an API key for a background job](/en/docs/relay/key-budgets)
+- [Keep your progress when Claude Code runs low on context](/en/docs/relay/claude-code-context)
+- [API errors: change the request or wait and retry?](/en/docs/relay/error-codes)

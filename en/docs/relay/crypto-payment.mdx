@@ -1,0 +1,35 @@
+---
+title: "How to check a crypto payment record for an API relay"
+sidebarTitle: "Crypto payment risks"
+description: "Check the network, token, recipient and order expiry. Distinguish on-chain confirmation from account credit and spot fake support or recovery fees."
+---
+
+A transaction shows as confirmed on-chain, but your relay balance hasn't changed. A confirmed transfer alone doesn't show that the merchant matched it to your order. **Don't send a second transfer to test the first one.**
+
+Hvoy provides testing and rankings. It doesn't hold funds or reverse blockchain transactions. Check whether the transaction is permitted under local law, your organization's financial rules and applicable service terms. Stop if you're unsure.
+
+## Details that are easy to misread
+
+Compare the original order with the transaction record. A screenshot forwarded in a private chat isn't a substitute for the order.
+
+- **Network and token.** A matching name or symbol doesn't establish that the network and asset match. Compare the full network names and any token contract identifier listed on the order.
+- **Recipient address and additional identifiers.** Check the entire address, not just the first and last characters. Look for any missing memo or reference required by the order. An address from a previous order may no longer be valid.
+- **Timing and amounts.** Put the order expiry, transaction time and confirmation time in the same time zone. Distinguish the amount debited, fees, amount received and account units the merchant quoted.
+
+A mismatch may prevent automatic reconciliation. An incorrect network or address can also make funds unrecoverable.
+
+## Who can check the status?
+
+If the wallet says “Processing” and there's no verifiable on-chain result yet, check with the wallet or custodian through its official channels. Avoid unsolicited links offering to speed up confirmation.
+
+If the transfer is confirmed but the account has no credit, retain the order number, network, transaction hash, timestamp and amount received. Ask the merchant through its published support channel to check confirmation requirements, order matching and the account ledger. A credit adjustment or recovery can't be guaranteed.
+
+## Beware of recovery scams
+
+A transaction hash can reveal linked addresses and other public activity. Share only what the official support channel needs. Keep tickets with account details out of public forums. If someone requests a recovery phrase, private key, unexplained signature or separate release fee to recover funds, end the conversation and preserve the evidence.
+
+## Related reading
+
+- [Can I use my existing key on a different domain with the same name?](/en/docs/relay/domains)
+- [What evidence to submit for an API relay refund or billing dispute](/en/docs/relay/refunds)
+- [Buying model API access: what to verify after a successful relay trial](/en/docs/relay/procurement)

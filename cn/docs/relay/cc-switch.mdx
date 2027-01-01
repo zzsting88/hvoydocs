@@ -1,0 +1,45 @@
+---
+title: "用 CC Switch 管理切换 Claude Code 和 Codex 配置"
+sidebarTitle: "CC Switch 与多工具切换"
+description: "用 CC Switch 分别管理 Claude Code 和 Codex 的中转配置，区分直连与本地路由，核对生效结果并安全回退。"
+---
+
+平时既要连个人测试中转，又要切回团队网关，来回改环境变量和配置文件既麻烦又容易串号。**CC Switch** 是一款管理本机配置的第三方桌面工具，能把 Claude Code、Codex 等 CLI 的供应商配置分开存、一键切。切换前先确认当前仓库允许把代码发给目标服务，别把工作代码误发到个人测试环境。
+
+## 一、安装前先备份能用的旧配置
+
+去 [CC Switch Releases](https://github.com/farion1231/cc-switch/releases) 按系统架构下载安装包，并确认要管理的 CLI 已经装好：
+
+```bash
+claude --version
+codex --version
+```
+
+切配置可能会改写工具本地的配置文件和认证文件。动手前，把你现有能正常用的配置备份到只有自己能访问的本地目录（别放进项目 Git 仓库）；原来靠账号登录的，确认自己能重新登录。
+
+## 二、给每款工具单独建配置
+
+不同 CLI 用的接口协议不一样，同一家网关给它们的 Base URL 也可能不同，不能直接互抄。在 CC Switch 里先选中目标工具，再添自定义供应商，名字里写明用途（如“团队网关-只读测试”）：
+
+- **Claude Code（Messages 协议）**：如果完整接口是 `https://relay.example/v1/messages`，基址通常填 `https://relay.example`（如果带路由前缀如 `/ai`，填 `https://relay.example/ai`）。按网关要求选 Bearer 令牌（对应 `ANTHROPIC_AUTH_TOKEN`）或 API Key（对应 `ANTHROPIC_API_KEY`）。
+- **Codex（Responses 协议）**：如果完整接口是 `https://relay.example/v1/responses`，预设会自动补 `/responses`，基址填 `https://relay.example/v1`。如果上游只支持 Chat Completions，需按需开启本地路由映射。
+
+使用一键导入链接前，一定先看清将要导入的目标域名和模型。导入链接里可能带着完整明文 Key，别转发也别截图；来源不明确时改手动填。
+
+## 三、确认到底切过去了没有
+
+1. **保存不等于启用**：点选目标供应商执行切换，然后**彻底关闭并重启对应的 CLI 终端**。
+2. **区分直连和本地路由**：直连时检查生效域名；开启本地路由时，CLI 里显示本地回环地址（如 `127.0.0.1`）是正常的，此时要去 CC Switch 里核对它背后指向的上游。
+3. **发一句短消息验收**：在空目录发一条简单文本，去目标网关后台按时间查用量记录。拉取模型列表失败不代表不能聊天，有些中转站单独限制了列模型接口。
+
+## 四、切换失败怎么恢复，以及和手动配置的关系
+
+- 切完连不上时，马上切回原配置；刚才开过本地路由的，把路由状态也一起恢复。
+- 重启 CLI 后如果还指着旧地址，检查终端启动脚本（如 `.zshrc`、`.bashrc` 或 PowerShell 配置）里是不是写死了旧的环境变量覆盖了配置文件。
+- **别两头同时改**：某款工具交给 CC Switch 管理后，就统一在 CC Switch 里改，别一边用 CC Switch、一边手动改配置文件互相覆盖。如果更习惯纯手动配置，可以直接看 [Claude Code 中转接入](/cn/docs/relay/claude-code-relay)和 [Codex 接入指南](/cn/docs/relay/codex-relay)。
+
+## 相关阅读
+
+- [Claude Code 接入中转 API：地址、认证与验收](/cn/docs/relay/claude-code-relay)
+- [Codex CLI 接入中转 API 与网络排查](/cn/docs/relay/codex-relay)
+- [免费 Token 使用教程](/cn/docs/hvoyai/tokenUsage)

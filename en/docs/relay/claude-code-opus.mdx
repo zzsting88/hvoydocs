@@ -1,0 +1,48 @@
+---
+title: "Try Opus in Claude Code before pinning a model"
+sidebarTitle: "Try Opus"
+description: "Test an Opus model in a separate session, compare results and total task cost, then decide whether to pin the opus alias or change your startup model."
+---
+
+You can ask Opus to review a change without replacing your everyday model. A separate session keeps your existing configuration intact and makes it easier to check the results and charges for this task.
+
+## Identify the Opus deployment
+
+Find an Opus model ID your account can use in the gateway's Messages documentation. Check whether the project budget covers it, whether usage incurs separate charges, and whether the gateway can substitute another model on failure. Similar display names can refer to different deployments.
+
+Here `OPUS_ID` is a variable you've set in the current terminal to the complete model ID. It isn't a secret. If you're unsure of the ID, ask the administrator rather than guessing a version number from a product name.
+
+```bash
+test -n "$OPUS_ID" && claude --model "$OPUS_ID"
+```
+
+If nothing starts, check that `OPUS_ID` isn't empty. In the session, inspect the selected model with `/status`, then compare it with the model field in the gateway's request record.
+
+## Choose a task with a known answer
+
+Pick a sanitized change for which you already have test results. Give your usual model and Opus the same material in separate fresh sessions. Don't show the second model the first model's conclusions. For example:
+
+```text
+Read only this diff. Identify an input that causes duplicate results across pages.
+Give the triggering conditions, code location, and a minimal regression test. Don't edit files.
+```
+
+Check whether you can reproduce the failure, whether the location is right, and whether the proposed test distinguishes the fixed behavior from the original. Record the time to a verifiable result. Include follow-ups and extra requests from tool calls in the total cost.
+
+## Pin only what you need
+
+To direct tasks that explicitly select `opus` to this ID, launch from Bash with:
+
+```bash
+test -n "$OPUS_ID" && ANTHROPIC_DEFAULT_OPUS_MODEL="$OPUS_ID" claude
+```
+
+This changes the `opus` mapping for this process only. If your startup model already uses `opus`, the mapping affects it too. It won't automatically switch a different model family to Opus.
+
+Consider setting `ANTHROPIC_MODEL` if you want this ID at every launch. Check which subtasks inherit the main model so you don't overlook their cost. To revert, exit the temporary session and launch as usual. If you edited persistent settings, restore the relevant entry using the [model selection order](/en/docs/relay/claude-code-models).
+
+## Related reading
+
+- [Keep your progress when Claude Code runs low on context](/en/docs/relay/claude-code-context)
+- [Claude Opus API: review a database migration and rollback plan](/en/docs/relay/opus-api)
+- [How much can prompt caching save on Claude API calls?](/en/docs/relay/claude-cost)

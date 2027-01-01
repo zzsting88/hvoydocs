@@ -232,6 +232,14 @@ html[data-current-path="/cn/api-reference/introduction/overview"] #header {
   font-weight: 600;
 }
 
+#header > .prose {
+  margin-top: 16px;
+  color: var(--tong-ink-muted);
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
 mdx-content p,
 mdx-content li {
   color: var(--tong-ink);
@@ -832,6 +840,16 @@ mdx-content .help-home-list a:hover span,
   color: var(--tong-blue);
 }
 
+.help-home-list.relay-topic {
+  margin-top: 0;
+}
+
+.help-home-list.relay-topic a {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
 .doc-support-footer {
   display: flex;
   align-items: center;
@@ -1174,6 +1192,13 @@ html[data-current-path$="/docs/hvoyai/recharge-user"] #content,
 }
 #content .recharge-products a { white-space: nowrap; }
 @media (max-width: 560px) {
+  #content :not(pre) > code {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   #content .recharge-products {
     display: grid;
     grid-template-columns: repeat(2, max-content);
@@ -1577,6 +1602,11 @@ a.items-center.space-x-3.group[href^="/en/docs/"].ml-auto::after {
   #page-title {
     font-size: 34px;
     line-height: 1.12;
+  }
+
+  #header > .prose {
+    margin-top: 12px;
+    font-size: 19px;
   }
 
   .faq-question > div {

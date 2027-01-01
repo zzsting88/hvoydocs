@@ -1,0 +1,46 @@
+---
+title: "Claude Fable API: test multistep reasoning with an exhibit schedule"
+sidebarTitle: "Fable scheduling"
+description: "Test a Fable API route with a shared freight elevator, installation times, and a changing deadline. Check the earliest finish and catch impossible schedules."
+---
+
+An exhibit hall has one freight elevator and two display cases. A schedule can look plausible until the crew notices that both cases need the elevator at the same time. Before using Claude Fable for planning, try a case you can check by hand.
+
+## Choose a version from the relay’s catalog
+
+If the catalog shows a label such as “Claude Fable 5.2,” verify the model ID and endpoint available to your key. The display name may not work in `model`, and another relay may not offer that version.
+
+If the relay supports the [Messages API](/en/docs/relay/claude-api), set `CLAUDE_MODEL_ID` to the verified ID. Put the following problem in the `content` of the first `user` message. Measure elapsed time from submission until you receive the entire answer.
+
+## First turn: can the inspection start on time?
+
+```text
+The freight elevator opens at 09:00.
+It carries one case at a time.
+A arrives at 09:00. Transport: 20 min. Setup: 10 min.
+B arrives at 09:10. Transport: 10 min. Setup: 25 min.
+The elevator is free as soon as transport ends.
+Two setup crews can work in parallel.
+Inspection needs both cases ready and must start by 09:55.
+List transport and setup times for both possible orders.
+What is the earliest inspection time?
+```
+
+For each order, check which case finishes last:
+
+- **A first:** A leaves the elevator at 09:20 and is ready at 09:30. B rides from 09:20 to 09:30 and is ready at 09:55, just in time.
+- **B first:** The elevator sits idle until 09:10. B is ready at 09:45. A leaves the elevator at 09:40 and is ready at 09:50. Waiting ten minutes up front saves five minutes overall.
+
+## Second turn: change one constraint
+
+Keep the full first reply and append this user message: “Inspection must now start by 09:45. Everything else stays the same. Is that possible? If not, how many minutes short are we?”
+
+The best schedule misses the deadline by five minutes. Reject any answer that shortens setup or moves an arrival earlier, even if the first turn was correct. Try the revised deadline in a fresh conversation too. If only the follow-up fails, check that your app sent the previous constraints back intact.
+
+When comparing versions, count a task as complete only when both answers pass. Record total elapsed time, retries, and actual charges rather than comparing first-turn speed alone.
+
+## Related reading
+
+- [Claude Fable 5.1: what changes when you read a document ten times?](/en/docs/relay/fable-51-pricing)
+- [Is a new Fable 5.2 quote worth switching for?](/en/docs/relay/fable-52-pricing)
+- [Claude Opus API: review a database migration and rollback plan](/en/docs/relay/opus-api)

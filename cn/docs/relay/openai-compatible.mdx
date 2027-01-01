@@ -1,0 +1,82 @@
+---
+title: "OpenAI 兼容接口接入与流式回复处理"
+sidebarTitle: "OpenAI 兼容与流式"
+description: "给现有应用切换 OpenAI 兼容中转站，核对 Base URL 拼接，用 SDK 或 fetch 正确读取普通回复与 SSE 流式回复。"
+---
+
+现有项目本来就在用 OpenAI SDK，想换一家中转站测试，动手前先查清楚应用到底调了哪个方法：`chat.completions.create` 和 `responses.create` 走的是两条不同路径，站点写着“OpenAI 兼容”，不一定两个都支持。
+
+## 一、先对准 Base URL，别多拼 `/v1`
+
+假设站点文档给出的完整地址是 `https://relay.example/v1/chat/completions`：
+
+- **OpenAI Node.js SDK**（调 `chat.completions.create`）：`baseURL` 填 `https://relay.example/v1`。
+- **某些会自动补 `/v1/chat/completions` 的客户端**：只填 `https://relay.example`。
+- **直接用 `fetch` / `curl`**：填完整地址。如果域名后面还带着站点专属路由前缀，一并保留。
+
+一上来就报 `404`，先打印实际发出去的主机和路径（**别打鉴权头**），看看是不是拼成了 `/v1/v1/` 或重复的 `/chat/completions`。
+
+## 二、用独立测试客户端跑通非流式调用
+
+先别直接改项目主配置，用独立的环境变量 `RELAY_API_KEY` 和 `RELAY_CHAT_MODEL` 跑一次最小测试，把 `maxRetries` 设成 `0` 方便排错和对账：
+
+```js
+import OpenAI from "openai";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.RELAY_CHAT_MODEL;
+if (!apiKey || !model) throw Error("Missing config");
+
+const client = new OpenAI({
+  baseURL: "https://relay.example/v1",
+  apiKey,
+  maxRetries: 0,
+});
+
+const res = await client.chat.completions.create({
+  model,
+  messages: [{ role: "user", content: "只提取编号：订单号 Q91。" }],
+});
+
+const choice = res.choices?.[0];
+if (choice?.finish_reason !== "stop" || !choice?.message?.content?.trim()) {
+  throw Error(`Incomplete reply: ${choice?.finish_reason}`);
+}
+console.log(choice.message.content.trim());
+```
+
+如果不用 SDK，直接用原生 `fetch` 调 `POST /v1/chat/completions` 也一样，记得带上 `Authorization: Bearer ${key}` 和 `Content-Type: application/json`，并检查 `res.ok`、响应体里有没有 `error` 字段，以及 `choices[0].finish_reason === "stop"`。多轮对话时，必须把前面的 `user` 和完整的 `assistant` 消息留在 `messages` 数组里一起发过去，接口本身不记上下文。
+
+## 三、切到流式（SSE）时的避坑点
+
+把 `stream` 改成 `true` 后，服务端会按 SSE（Server-Sent Events）事件分片返回，空行分隔每条事件：
+
+```text
+data: {"choices":[{"index":0,"delta":{"content":"R-"}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"208"}}]}
+
+data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+```
+
+前端和后端解析流式响应时，注意四件事：
+
+1. **按块解析但别直接把每个网络数据包当成完整 JSON**：TCP 分包可能把一行事件截成两半，应该使用现成的 SSE 解析器或 SDK 自带的流式迭代器。
+2. **直接拼接 `delta.content`，不要在片段之间强行加空格**；像 `R-` 和 `208` 这种被拆开的短码，页面可以边收边展示，但最好等结束标记到了再让用户复制或交给下游解析。
+3. **检查 `finish_reason` 再放行**：
+   - `length`：撞到输出长度上限，结果大概率被截断了。
+   - `tool_calls`：模型在请求调工具，不能当普通文本结束。
+   - **没收到结束事件就断流**：把这段内容标为“未完成”；如果重试，先清空旧片段，别把两轮回复拼成一条。
+4. **有些事件帧里只有角色或 `usage` 信息、没有正文**，解析时要做好空值判断。
+
+## 四、逐项验收应用真正依赖的能力
+
+纯文本通了之后，每次只恢复一项能力复测：流式输出、结构化输出（用本地校验器查字段名和类型）、只读工具调用（确认返回了真实的工具调用对象，而不是纯文字写一句“已查询”）。只要有必选能力不兼容，就保持原线路不动；真正切换或回退时，把地址、Key 和模型 ID 当成一整组一起换，避免旧 Key 发给新站。
+
+## 相关阅读
+
+- [中转站 API 端点速查：从查模型到第一次调用](/cn/docs/relay/api-endpoints)
+- [Claude Messages API 接入与服务端工具验证](/cn/docs/relay/claude-api)
+- [API 错误码、Key 无效与服务故障排查](/cn/docs/relay/error-codes)

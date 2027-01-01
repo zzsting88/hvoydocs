@@ -1,0 +1,48 @@
+---
+title: "API subscription or pay as you go? Compare your usage patterns"
+sidebarTitle: "Plans vs. metered use"
+description: "Distinguish equivalent API value from cash and use daily limits, monthly fees, and overage rates to compare plans."
+---
+
+First check that the plan includes API access. A web chat subscription, a developer tool seat and a relay's API allowance may be billed separately. Being able to chat in a browser doesn't mean your application can draw on that plan.
+
+## Is “equivalent API value” a cash balance?
+
+An estimate might multiply 1,000 assumed monthly calls by ¥0.50 each and advertise ¥500 in equivalent value. If you can use only 200 calls, that’s ¥100 at the same reference rate. The unused difference doesn’t entitle you to cash, transfer rights, or permission to resell.
+
+Monthly plans may cap simultaneous tasks, requests per minute, and eligible models. If a batch has to finish in half an hour each night, check those peak constraints before comparing monthly fees.
+
+## Break the month into days
+
+Take one complete billing cycle and count calls by day and model. If the plan uses credits or weighted requests, convert calls to plan units first. One long document might use several units. Add up usage across any models that share an allowance.
+
+Set aside groups and features the plan excludes. Their charges will still be due on top of the subscription.
+
+## The same 360 calls, two different bills
+
+Assume these hypothetical terms for a single task that uses one unit per call:
+
+- Metered calls cost CNY 0.16 each.
+- A CNY 48 monthly plan includes 420 units, capped at 28 plan units per day. Unused daily units don't roll over.
+- Calls beyond either cap cost CNY 0.16 each.
+
+**Regular use.** At 18 calls a day for 20 days, all 360 calls fit within the plan. The subscription costs CNY 48 versus CNY 57.60 for metered use.
+
+**Month-end batches.** At 60 calls a day for six days, only 28 calls each day count toward the allowance. That's just 168 covered calls for the month.
+
+```text
+Overage: 360 − 168 = 192 calls
+Total: 48 + 192 × 0.16 = CNY 78.72
+```
+
+Metered use still costs CNY 57.60. Under these assumptions, the plan breaks even at 300 calls actually covered. Dividing the monthly fee by the advertised 420 units misses the daily cap.
+
+## Before you renew
+
+Check the reset time, rollover rules and whether hitting a limit stops requests or starts drawing from your balance. If requests stop, can the job wait until the next reset? Check whether the plan renews automatically and when cancellation stops future charges. Record those dates alongside the units you actually used so you can run the comparison again at renewal.
+
+## Related reading
+
+- [Where do I get the API address, key, and credits for a relay?](/en/docs/relay/faq)
+- [How to budget an API key for a background job](/en/docs/relay/key-budgets)
+- [Codex CLI costs: subscription or metered API access?](/en/docs/relay/codex-plans)

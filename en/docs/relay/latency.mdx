@@ -1,0 +1,31 @@
+---
+title: "Is the connection slow, or is the model slow to respond?"
+sidebarTitle: "Network vs. first-token latency"
+description: "Use curl to separate DNS, TCP, TLS, and first byte, then time the first text in a stream."
+---
+
+If the service feels fast at work and slow at home, try the same computer on both networks. Measure the API host. The homepage may come from a cache on a different path.
+
+## Time a connection without a key
+
+If the site documents a public health endpoint, substitute it for the example URL. This macOS or Linux command reports seconds. Don’t use a sign-in link or any URL containing a token.
+
+```bash
+curl -sS -o /dev/null --max-time 15 \
+  -w 'HTTP %{http_code}\nDNS %{time_namelookup}\nTCP %{time_connect}\nTLS %{time_appconnect}\nFirst byte %{time_starttransfer}\n' \
+  'https://api.relay.example/health'
+```
+
+The timings all start at the beginning of the transfer. **Don’t add them.** For a fresh, direct HTTPS connection, TCP at 0.30 and TLS at 0.48 suggest a handshake of about 0.18 seconds. A 404 means a server replied, but that path doesn’t establish service health.
+
+## Time a real streaming request
+
+Start a fresh chat in your usual client with a fixed model and group. Note when you send, when the first text appears, and when output ends. Headers and empty keep-alive events aren’t visible text.
+
+If the connection is fast but text takes a while, try a shorter prompt to check the effect of context length. If text starts quickly but the whole reply takes ages, compare output length and pauses. Repeat at similar times on both networks. Record the median and keep a separate count of timeouts.
+
+## Related reading
+
+- [Set the API URL, protocol, and model ID in a client](/en/docs/relay/client-settings)
+- [Troubleshoot Codex CLI timeouts and interrupted streams](/en/docs/relay/codex-network)
+- [Troubleshoot Claude Code timeouts and interrupted streams](/en/docs/relay/claude-code-network)

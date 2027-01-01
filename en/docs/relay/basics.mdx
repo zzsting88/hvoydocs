@@ -1,0 +1,33 @@
+---
+title: "What is an AI API relay, and how does it differ from a direct API?"
+sidebarTitle: "What is an API relay?"
+description: "Follow a translation request to see who receives the text and bills you, and what aggregators and token sites actually sell."
+---
+
+When you click Translate, the API address determines who receives the original text. An **API** is the interface the app uses to request a service. A **relay** accepts the request and passes it on to a model service.
+
+## Two paths for the same text
+
+With a direct API, your translation app sends the text to the model provider. You use a key issued by that provider and check usage and charges in its account portal.
+
+If you buy credits from a relay, the app sends the text to the relay first. The relay uses your model and group to choose the next service, called its **upstream**, then returns the translation. The relay that charges you sets the customer-facing billing and refund rules.
+
+When you change the API address, check who can see the original text, where to find the bill, and who handles errors, even if the model name in the menu stays the same.
+
+## When does an aggregator help?
+
+You might translate with one model and proofread with another. An aggregator offering both can save you a second account and bill. A common entry point doesn’t mean both models accept PDFs or that one route will work when the other fails.
+
+If a client requires a data processing agreement directly with the provider, or your team needs direct support, check the provider’s own plans first. Confirm the regions, quotas, and features you need.
+
+## What do “token site” and “API site” mean?
+
+Neither label has a standard definition. Your translation app needs an API address, a key, and a model ID. A web login or membership alone may not provide them.
+
+A model processes text in units called tokens, but a balance labeled “tokens” may mean store credits. For an offer of a million free tokens, ask which models qualify and how input and output are charged.
+
+## Related reading
+
+- [Does an “official upstream” mean API access or a subscription?](/en/docs/relay/upstream)
+- [What do New API, Sub2API, and CLI Proxy API do?](/en/docs/relay/relay-software)
+- [How to choose an API relay for the work you actually do](/en/docs/relay/choose)

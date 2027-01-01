@@ -1,0 +1,50 @@
+---
+title: "Claude web search and code execution: verify that a tool ran"
+sidebarTitle: "Claude server tools"
+description: "Test web_search and code_execution separately on a Claude relay. Match call IDs to search results, execution output, and errors instead of relying on the text alone."
+---
+
+An answer that says “I searched” or includes Python code doesn’t establish that a search or execution took place. When testing a relay, check whether it passes through the tool calls and results as well as the answer.
+
+## Find out who runs the tool
+
+With the Claude [Messages API](/en/docs/relay/claude-api), your app typically handles a custom client tool by receiving `tool_use`, running the tool, and returning the result. Server tools run remotely and return content blocks. Don’t send code from a reply straight to your local shell.
+
+Verify support for the tool on your model, route, and account. Look up the full `type`, including any version suffix. These JavaScript fragments illustrate the `tools` field for two separate requests. Set the environment variables to the exact types documented by the relay and test one at a time.
+
+```js
+const search = [{
+  type: process.env.SEARCH_TOOL_TYPE,
+  name: "web_search",
+}];
+const compute = [{
+  type: process.env.EXEC_TOOL_TYPE,
+  name: "code_execution",
+}];
+```
+
+## Search: check a source you can open
+
+Set `tools` to `search` and ask: “Use web search to find the standard library function that checks for leap years in the official Python documentation. Return its name and the documentation link.”
+
+1. Find `server_tool_use` in `content` and note its `id`.
+2. Match it to `web_search_tool_result` by `tool_use_id`. Check whether the block contains a list of results or an error object. A tool error can arrive with HTTP 200.
+3. Open the official page and verify that it documents `calendar.isleap`. A link in prose without a tool record doesn’t let you verify a search from that response.
+
+## Execution: test tricky years
+
+Start a separate request with `tools` set to `compute`. Ask the model to use Python’s `calendar.isleap` to print only the leap years in input order.
+
+```text
+1900, 1996, 2000, 2100, 2400
+```
+
+Expect `1996, 2000, 2400`. For versions returning `bash_code_execution_tool_result`, check for a zero `return_code` and inspect `stdout`. Read `stderr` on failure. Other versions may use a different result format.
+
+If `stop_reason` is `pause_turn`, follow the endpoint’s continuation rules, preserving the full assistant content and original tool definitions. Cap the number of continuations. Track missing calls, tool errors, and answers that contradict tool output as separate issues.
+
+## Related reading
+
+- [Connect Claude Code to a relay API](/en/docs/relay/claude-code-relay)
+- [Claude Sonnet API: verify a code fix with regression tests](/en/docs/relay/sonnet-api)
+- [API errors: change the request or wait and retry?](/en/docs/relay/error-codes)

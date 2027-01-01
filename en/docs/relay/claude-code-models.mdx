@@ -1,0 +1,56 @@
+---
+title: "How Claude Code selects models: aliases, defaults, and overrides"
+sidebarTitle: "Model selection order"
+description: "See how /model, --model, ANTHROPIC_MODEL, and saved defaults interact when you open a terminal, resume a Claude Code session, or start a subtask."
+---
+
+If you pick a model in a session and the previous one comes back the next day, a launch script may still be specifying it. Check two things separately: which name the client selected and which model that name resolves to.
+
+## Change one session or future sessions
+
+For a one-off test, specify an alias at launch. To compare the same task in two terminals, run one of these lines in each window:
+
+```bash
+claude --model sonnet
+claude --model opus
+```
+
+The flag applies to that launch only. Inside a session, type `/model` to open the picker. Check the interface for the distinction between switching just this session and saving a new default. Typing `/model sonnet` directly may also save the choice.
+
+## Check startup settings in order
+
+Subject to account access and organization policy, check an ordinary new session in this order:
+
+1. Look for `--model` in the launch command, including flags added by shell aliases or an editor.
+2. Check the launch environment for `ANTHROPIC_MODEL`.
+3. Look for `model` in the effective settings, including choices saved from the picker.
+4. Check for an organization default. If nothing above selects a model, see whether your client supports and applies `ANTHROPIC_DEFAULT_MODEL`.
+
+For example, you may have saved `sonnet` but still start on `opus` because every launch inherits `ANTHROPIC_MODEL=opus`. Test that possibility in Bash by temporarily removing the variable and starting a fresh session:
+
+```bash
+(
+  unset ANTHROPIC_MODEL
+  claude
+)
+```
+
+This doesn't remove a variable of the same name from a settings file. If the result stays the same, inspect `env` in your settings and check whether a wrapper script launches the command.
+
+## Why aliases change
+
+`opus`, `sonnet`, and `haiku` are aliases. They needn't resolve to the same version over time. A variable such as `ANTHROPIC_DEFAULT_SONNET_MODEL` controls how the corresponding alias resolves. It doesn't switch every session to Sonnet.
+
+To reproduce a review, record the full model ID accepted by the endpoint, launch flags, and gateway record. For an Opus example, see [testing and pinning Opus](/en/docs/relay/claude-code-opus).
+
+## Resumed sessions and subtasks
+
+A resumed session may keep the model it was saved with. To test a new default, open a fresh session rather than using `--continue`.
+
+If only a subtask uses another model, check whether its definition sets `model` explicitly. Subtasks that inherit the main model may respond differently to a switch than ones with their own selection. If the model isn't selectable at all, check the allowlist and account permissions with your administrator.
+
+## Related reading
+
+- [Try Opus in Claude Code before pinning a model](/en/docs/relay/claude-code-opus)
+- [Keep your progress when Claude Code runs low on context](/en/docs/relay/claude-code-context)
+- [A relay is retiring a model. What needs to change?](/en/docs/relay/model-changes)

@@ -1,0 +1,27 @@
+---
+title: "Claude Code stopped connecting after an update. What changed?"
+sidebarTitle: "After a Claude Code update"
+description: "Use release notes and local version checks to distinguish a client change from a new default model or relay outage."
+---
+
+If the same setup worked yesterday, resist changing the extension, key, and CLI at once. Note the last successful run and first failure. Look for changes between those times.
+
+## Identify the installation that changed
+
+Run `claude --version` in the failing terminal. Use `type -a claude` on macOS or Linux, or `Get-Command claude -All` in PowerShell. If there are several paths, compare the first match in your editor and system terminal. They may run different installations.
+
+Open the [Claude Code changelog](https://code.claude.com/docs/en/changelog) and locate your current and last known working versions. For a startup failure, look for authentication and settings changes between them. For a tool failure, check tool arguments, permissions, and stream events. If the old version is unknown, say so. A release date isn’t a local installation date.
+
+## Repeat a fixed task
+
+1. Start a new session, select the previously working model explicitly, and send a short message without tools. If only the default fails, check [aliases and defaults](/en/docs/relay/claude-code-models).
+2. In the same session, read a harmless test file. Note whether the failure occurs when requesting the tool, obtaining local permission, or returning the result.
+3. Check relay notices and request logs. If several versions failed at the same time, investigate [service status](/en/docs/relay/status) before rolling back.
+
+Report the version, environment, time, error code, and minimal sanitized reproduction. If your team needs a temporary rollback, follow the original installation channel and organizational update policy. Avoid unverified installers shared in chat.
+
+## Related reading
+
+- [How Claude Code selects models: aliases, defaults, and overrides](/en/docs/relay/claude-code-models)
+- [What to check when Claude Code reports an API Error](/en/docs/relay/claude-code-api-error)
+- [A relay is retiring a model. What needs to change?](/en/docs/relay/model-changes)

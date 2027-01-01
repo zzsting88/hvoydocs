@@ -1,0 +1,33 @@
+---
+title: "Model API failover: when is a retry safe?"
+sidebarTitle: "Failover"
+description: "Handle rate limits, timeouts, and interrupted streams. Set a shared retry budget and prevent duplicate tool actions when switching upstream routes."
+---
+
+A booking assistant displays “Submitting” and then disconnects. Regenerating a reply and submitting another booking have very different consequences. Before switching routes, find out how far the operation got.
+
+## Which failures justify a new route?
+
+Failover means trying another available route after an attempt fails. Verify that the backup supports the requested model version and tool protocol and meets the original data handling requirements. Treat permission to switch models as a separate decision.
+
+- **Invalid credentials, missing permissions, or bad parameters:** Correct the request or configuration. Repeating the same invalid request rarely helps.
+- **Rate limit:** Find out whether the project has exhausted its quota or one upstream route is temporarily busy. Follow the account rules for quota issues. For a temporary limit with a `Retry-After` value, wait as directed or stop if the deadline is too close.
+- **Temporary upstream failure or timeout:** Consider another route if the request is safe to repeat and time remains. A timeout means someone stopped waiting for a result. The upstream may still have processed the request.
+
+## What if the response has started?
+
+If the user has seen part of a reply, mark it as interrupted. Display a fresh generation separately rather than appending it to the partial text. Don’t execute a tool call until you have received and validated all its arguments.
+
+If the booking tool already submitted an order, check its status using the business order ID. Return the existing booking if confirmed. Send an uncertain result for manual review. If the tool supports idempotency keys, reuse the original key for the same operation. A fresh model request ID won’t serve that purpose.
+
+## Share one time budget
+
+The application, client library, and gateway may all retry. Set a deadline for the entire operation, check each layer’s defaults, and put one layer in charge of automatic retries where possible. Include failed attempts and backoff in the budget.
+
+Simulate a primary route timeout in a test environment. Record the route label, start time, and outcome of each attempt. Verify that the failing route loses priority temporarily, then try a small amount of traffic after recovery. Check how many replies appeared, how many tool actions ran, and what the upstream charged.
+
+## Related reading
+
+- [How to read a model API SLA: availability, exclusions, and credits](/en/docs/relay/sla)
+- [Why is the model API timing out when the status page looks normal?](/en/docs/relay/status)
+- [How smart routing selects a model and an upstream route](/en/docs/relay/smart-routing)

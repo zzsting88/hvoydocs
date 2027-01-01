@@ -1,0 +1,43 @@
+---
+title: "When a cheaper GPT API call costs more per finished task"
+sidebarTitle: "GPT task costs"
+description: "Test GPT endpoint compatibility on order extraction, count failed attempts and retries, and compare the cost of each record that passes validation."
+---
+
+Suppose you use GPT to turn order notes into records for a warehouse system. A note says “decide next week,” but the model invents a delivery date. The call may be billable even though the warehouse can't use the record.
+
+## Test the same sample on the endpoint you use
+
+Find the same GPT version on the Hvoy leaderboard and note each relay and group. Check whether your application uses Responses or Chat Completions. Verify that each group supports that endpoint and the structured output controls you rely on. A plain chat test won't exercise your import workflow.
+
+Prepare fictional order notes and define acceptance rules in advance:
+
+- Preserve leading zeros in order numbers.
+- Leave undecided dates blank rather than guessing.
+- When an order has two corrections, use the last explicit correction.
+
+Keep the prompt, output limits and retry policy fixed. Run both sets of results through the same validator. Spot-check some records that parse successfully to catch valid-looking but inaccurate data.
+
+## Include the cost of failed attempts
+
+In this hypothetical trial, each group processes 64 notes. The simulated charges include all retries.
+
+**Group A** costs CNY 0.06 per attempt. On the first pass, 48 records qualify. Each of the other 16 gets one retry, fixing 12 of them.
+
+```text
+Total: 80 × 0.06 = CNY 4.80
+Accepted records: 48 + 12 = 60
+Per record: 4.80 ÷ 60 = CNY 0.08
+```
+
+**Group B** costs CNY 0.07 per attempt. All 64 records pass on the first try, for a total of CNY 4.48 or CNY 0.07 per accepted record. Group A still has four records that need manual work, which the calculation doesn't price in.
+
+## Separate pricing from integration issues
+
+If one field keeps failing, check whether your application sent the intended format constraints, the group supports them and the output limit cut the response short. Fix the issue and rerun the original sample. For token-based billing, sum the actual charges across all attempts and divide by the number of distinct orders accepted. Don't reuse the flat rates from the example.
+
+## Related reading
+
+- [Where to look when model API costs suddenly rise](/en/docs/relay/reduce-costs)
+- [Codex CLI costs: subscription or metered API access?](/en/docs/relay/codex-plans)
+- [How to compare two groups serving the same model](/en/docs/relay/compare-routes)

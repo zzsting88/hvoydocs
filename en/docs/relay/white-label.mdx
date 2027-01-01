@@ -1,0 +1,36 @@
+---
+title: "White-label model APIs: test the portal and customer permissions"
+sidebarTitle: "White-label services"
+description: "Compare hosted and custom portals, then test invitations, account recovery, customer isolation, data disclosures, and migration before launch."
+---
+
+A software company adds model access to a distributor’s branded portal. The login page has the new logo, but a password reset email arrives from an unfamiliar domain. Which link should customers trust? Who can help recover the account? A test account can reveal these gaps before launch.
+
+## Check what the white-label offer includes
+
+White labeling generally means presenting a product backed by another company under your brand. It’s separate from [resale rights](/en/docs/relay/reseller). Permission to change a logo may not include selling model credits.
+
+- **Hosted portal:** Ask the operator to show which domains, email templates, and support links you can change. Find out which account operations require its staff.
+- **Your own portal:** If the upstream offers only inference, arrange customer registration, key issuance, billing history, and support separately. Multiple API keys don’t necessarily give you separate customer accounts.
+
+## Walk through two test organizations
+
+Create organizations A and B with different contacts and fictional data. Invite a colleague as an administrator of A, then switch to an ordinary member account for the following checks.
+
+1. Follow the invitation into the portal. Check that the sender domain, login address, password reset page, and help links match the instructions given to customers.
+2. Create or request a key as permitted by the member role. Make a test call. Check that usage details and exports contain no records from B.
+3. Simulate an expired key. The error should direct the customer to the right support contact without exposing upstream credentials or information about other organizations. Ask support to locate the call using the reference shown to the customer.
+
+Consistent branding doesn’t remove the need for data disclosures. Explain who processes requests, which records are kept, and who handles deletion requests.
+
+## Rehearse leaving the service
+
+Have the operator export a test organization’s members, permissions, and usage. Check that you can map the records to the right customer in a new system. If keys can’t move, schedule replacements and a cutoff for the old keys.
+
+Confirm who controls domains and certificates, who tells customers about address changes, and who deletes data from the old environment. Add any steps that require the operator to the handover plan, with an owner and deadline for each.
+
+## Related reading
+
+- [Reselling model APIs: permissions, metering, and billing](/en/docs/relay/reseller)
+- [Build an API relay and test access by team](/en/docs/relay/build-relay)
+- [How to read a model API SLA: availability, exclusions, and credits](/en/docs/relay/sla)

@@ -1,0 +1,58 @@
+---
+title: "OpenAI-compatible APIs: switch relays in an existing app"
+sidebarTitle: "OpenAI compatibility"
+description: "Configure a separate relay URL, key, and model ID in the OpenAI SDK. Catch duplicate v1 paths and verify streaming, structured replies, and tool calls one at a time."
+---
+
+Before moving an OpenAI SDK app to a new relay, find the method your app calls. `chat.completions.create` and `responses.create` target different paths. A relay labeled “OpenAI-compatible” may not support both.
+
+## Check what the client appends
+
+Suppose the relay gives you the full request URL `https://relay.example/v1/chat/completions`.
+
+- For `chat.completions.create` in the OpenAI Node.js SDK, set `baseURL` to `https://relay.example/v1`.
+- If a client says it appends `/v1/chat/completions` automatically, use just `https://relay.example`.
+- For direct HTTP requests, use the complete address. Preserve any custom path prefix the relay places after the hostname.
+
+For a 404, inspect the outgoing path for `/v1/v1/` or a repeated `/chat/completions`. Log only the host and path, never the authorization header.
+
+## Create a separate test client
+
+Leave shared project credentials alone. Install `openai` on the server, put the new relay’s key and chat model ID in separate environment variables, and replace the sample address. Hvoy provides testing and rankings, not the relay URL or credentials for these calls.
+
+```js
+import OpenAI from "openai";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.RELAY_CHAT_MODEL;
+if (!apiKey || !model) throw Error("Missing config");
+const trial = new OpenAI({
+  baseURL: "https://relay.example/v1",
+  apiKey,
+  maxRetries: 0,
+});
+const answer = await trial.chat.completions.create({
+  model,
+  messages: [{
+    role: "user",
+    content: "Booking ID only: Monday morning, booking Q91.",
+  }],
+});
+console.log(answer.choices[0]?.message.content);
+```
+
+## Restore the features your app uses
+
+Once you get `Q91`, restore one feature at a time and rerun the same input.
+
+1. Enable [streaming](/en/docs/relay/chat-completions). Check that the UI updates incrementally and the final ID contains no duplicated fragments.
+2. If the app relies on structured replies, use a supported output format to request `booking_id`. Validate the field name, type, and value locally.
+3. If the app calls tools, use a read-only mock lookup and inspect the tool name and arguments. A sentence saying “lookup succeeded” doesn’t mean your app ran it.
+
+Keep the original client if any required feature fails. Switch the address, key, and model ID together on both rollout and rollback so an old credential never goes to a new host.
+
+## Related reading
+
+- [Chat Completions API: send messages and read streamed or complete replies](/en/docs/relay/chat-completions)
+- [How to choose and test OpenRouter alternatives](/en/docs/relay/openrouter-alternatives)
+- [API errors: change the request or wait and retry?](/en/docs/relay/error-codes)

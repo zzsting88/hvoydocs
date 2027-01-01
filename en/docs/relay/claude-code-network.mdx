@@ -1,0 +1,41 @@
+---
+title: "Troubleshoot Claude Code timeouts and interrupted streams"
+sidebarTitle: "Network and streaming"
+description: "Check DNS, HTTPS, and proxy settings where Claude Code runs. Tell connection failures apart from slow first responses and streams that stop midway."
+---
+
+If the provider's website loads but Claude Code keeps waiting, check whether the browser and terminal are contacting the same hostname. The dashboard and API may run on different hosts, and your browser and terminal may use different proxies.
+
+## Test where the CLI runs
+
+If you connect to a remote machine and start Claude Code there, run the checks on that machine. The same applies to containers and WSL. Replace the sample hostname with the provider's API host. Leave out credentials, query parameters, and workspace details.
+
+```bash
+nslookup relay.example
+curl -q -sS -I --max-time 12 https://relay.example/
+```
+
+`nslookup` checks name resolution. The second command sends a HEAD request to the root path without submitting a model task. The timeout applies only to this check. Response headers can contain cookies, so don't post them unedited.
+
+## Locate the failure
+
+- **Host not found:** Check the spelling. For internal domains, ask which DNS resolver the environment should use. A proxy may resolve the destination on your behalf.
+- **Connection timeout:** Check whether the environment allows access to the destination host and port. Review the scope of `HTTPS_PROXY` and `NO_PROXY`. Don't share proxy URLs that contain credentials.
+- **Certificate error:** Check the system clock and the hostname on the certificate. If your company requires a trusted root certificate, follow the administrator's instructions rather than disabling verification.
+- **HTTP status:** Even a 404 or 405 at the root means a server answered. It doesn't establish that the Messages endpoint or your credential works.
+
+## Slow start or broken stream?
+
+In a fresh session without work data, ask a short question, then ask for a few lines of text. Keep the model the same. Record when you sent the request, saw the first text, and saw output stop. Model calls may incur charges.
+
+If the entire reply appears at once, ask whether the gateway buffers streaming responses. If the connection drops after a similar stretch of silence each time, check the proxy's idle timeout. If only long sessions fail, also check [context usage](/en/docs/relay/claude-code-context).
+
+## Compare external measurements
+
+When reading Hvoy results, check the measurement time, network location, and endpoint. A probe's time to reach a gateway isn't your wait for the model to answer. If you received a [429](/en/docs/relay/claude-code-429), follow the wait instructions rather than repeatedly changing DNS settings.
+
+## Related reading
+
+- [Is the connection slow, or is the model slow to respond?](/en/docs/relay/latency)
+- [Why is the model API timing out when the status page looks normal?](/en/docs/relay/status)
+- [Claude Code stopped connecting after an update. What changed?](/en/docs/relay/claude-code-updates)

@@ -1,0 +1,37 @@
+---
+title: "How to compare two groups serving the same model"
+sidebarTitle: "Group comparison worksheet"
+description: "Run matching tasks and record usable results, retry costs, and wait times."
+---
+
+If you try one group on a weekday morning and another on a Saturday night, a twofold difference may have as much to do with timing as routing. Run a paired trial instead.
+
+## Define a pass before you start
+
+Suppose you extract dates, currencies, and totals from receipts. Make up a few receipts and leave one total blank. Require `null` for missing values. Count the wrong currency, an invented amount, or unparseable output as a failure even if the API returns HTTP 200.
+
+Use the same device, client version, and model version. Match inputs, output limits, and tools. Start fresh conversations, alternate which group goes first, and record cache hits when available. Set a spending limit for the trial.
+
+## Keep one record per task
+
+```text
+Time and time zone:
+Site / group / model ID:
+Sample ID, client, endpoint:
+First attempt passed? / Final result passed?
+Time to first text / Time to completion:
+Retries / Total charge:
+Request IDs / Reason for failure:
+```
+
+## Calculate the cost per usable result
+
+For example, each group handles 10 receipts. A costs ¥0.80 and gets 8 right. B costs ¥0.90 and gets all 10 right. Including failures, A costs ¥0.10 per usable result and B costs ¥0.09. If none pass, mark the run as having no usable results.
+
+A small sample helps narrow the field. Keep the hardest receipts and repeat at another time you normally work. For longer-term performance, check [how success and latency are measured](/en/docs/relay/reliability).
+
+## Related reading
+
+- [Why do requests fail on a route with high availability?](/en/docs/relay/reliability)
+- [Is the connection slow, or is the model slow to respond?](/en/docs/relay/latency)
+- [Compare model replies with a task in a playground](/en/docs/relay/playground)

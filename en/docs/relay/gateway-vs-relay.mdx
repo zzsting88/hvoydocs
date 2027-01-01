@@ -1,0 +1,39 @@
+---
+title: "What’s the difference between an LLM gateway and an API relay?"
+sidebarTitle: "Gateway vs. relay"
+description: "Compare who owns the upstream account, who handles data, and who can resolve a disputed charge when you use a gateway or buy API access from a relay."
+---
+
+“Gateway” describes how an application accesses models. “Relay” emphasizes who forwards the requests. One service can do both. Labels like “official” or “enterprise” don’t tell you who owns the upstream account or handles a billing dispute.
+
+## Follow the account and the payment
+
+Suppose you’re buying model access for a contract review tool. You might consider these arrangements:
+
+- **Self-hosted gateway with your own upstream account.** You pay the model provider and maintain the gateway. When troubleshooting, you can compare your gateway records with the upstream statement.
+- **Managed gateway with your own key.** Check gateway fees separately from model charges. Find out how the operator stores your key, who can use it, and how to revoke access.
+- **Credits purchased from a relay.** If the relay owns the upstream account, you may not see the original bill. Ask for a sample statement, the dispute process, and refund terms for unused credit before paying.
+
+If a seller claims authorization from a model provider, ask about its scope and expiration. Confirm with the issuer that it covers the service you plan to buy. A matching API format doesn’t establish authorization.
+
+## Try a billing dispute before buying
+
+Imagine the review tool reports a failed generation, but the bill shows a charge. Ask each candidate how they would investigate.
+
+1. Can the request ID saved by your application identify the time received, requested model, final status, and billable usage?
+2. After a disconnect, can they distinguish what the upstream generated from what the client received? Which amount do they charge for?
+3. Who can correct the bill? What records are required, and when must you submit them?
+
+Ask for the relevant terms or a redacted example. A balance change alone won’t tell you whether the charge came from generation before the disconnect or a second request from your app.
+
+## Decide which documents can leave your system
+
+Contracts may contain customer information. Check how the gateway operator and each upstream handle attachments, text, and error logs. Include backup routes in that review. Use fictional contracts until you have answers.
+
+Hvoy’s tests and rankings can help you shortlist candidates. They don’t establish authorization or replace data processing terms or a [service level agreement](/en/docs/relay/sla).
+
+## Related reading
+
+- [How an LLM API gateway handles a model request](/en/docs/relay/gateway)
+- [How to choose and test OpenRouter alternatives](/en/docs/relay/openrouter-alternatives)
+- [Build an API relay and test access by team](/en/docs/relay/build-relay)

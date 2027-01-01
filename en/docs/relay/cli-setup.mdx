@@ -1,0 +1,56 @@
+---
+title: "Manual CLI setup: connect different tools to one gateway"
+sidebarTitle: "Manual CLI setup"
+description: "Configure Messages and Responses base URLs and credentials for Claude Code and Codex, then check access from Bash, PowerShell, and background services."
+---
+
+Copying one tool's URL and key into another can produce a 404 or send requests to the wrong endpoint. Check the gateway documentation for the protocol, target model, and authentication method each tool needs. If [CC Switch](/en/docs/relay/cc-switch) already manages a tool, edit that profile instead of overwriting its settings by hand.
+
+## Prepare separate credentials
+
+Where possible, give each tool a credential scoped to the projects and models it needs. This makes usage easier to track and lets you revoke access independently. The examples assume a credential manager supplies variables to each tool's own launch environment. Replace `.example` URLs with verified gateway addresses.
+
+Check that `claude --version` or `codex --version` works. If a new installation works in a system terminal but not in your editor, restart the editor and compare which executable each terminal finds.
+
+## Claude Code: Messages
+
+Suppose the request goes to `https://relay.example/ai/v1/messages` and the gateway requires a Bearer token. Have your credential manager supply `ANTHROPIC_AUTH_TOKEN`, then run this in Bash:
+
+```bash
+(
+  unset ANTHROPIC_API_KEY
+  export ANTHROPIC_BASE_URL='https://relay.example/ai'
+  test -n "$ANTHROPIC_AUTH_TOKEN" && claude
+)
+```
+
+If nothing starts, check whether this environment received the token. For manual entry, see [first connection](/en/docs/relay/claude-code-quickstart). In PowerShell, set `$env:ANTHROPIC_BASE_URL = 'https://relay.example/ai'` and run `claude` from the same window.
+
+## Codex: Responses
+
+Suppose the gateway provides `https://relay.example/ai/v1/responses`. Back up `~/.codex/config.toml` and replace the example model name with an ID this endpoint accepts. In an existing file, put the two top-level settings before the first table header. Update existing entries or tables rather than duplicating them.
+
+```toml
+model_provider = "team"
+model = "example-coding-model"
+
+[model_providers.team]
+name = "Team gateway"
+base_url = "https://relay.example/ai/v1"
+wire_api = "responses"
+env_key = "TEAM_CODEX_KEY"
+```
+
+`env_key` takes a variable name, not the key itself. Have your credential manager supply `TEAM_CODEX_KEY` to the environment that launches Codex. In PowerShell, `Test-Path Env:TEAM_CODEX_KEY` checks whether the variable exists without displaying or validating its value.
+
+## Verify each tool separately
+
+Start the tools one at a time and send each a short message without work data. Check the gateway records by time and key label to verify the endpoint and model. Test calls may incur charges.
+
+If the terminal test works but a background tool reports missing credentials, check which account starts the service. A service may not inherit terminal variables. Configure credentials through the service manager and restart the service. Keep keys out of launch arguments.
+
+## Related reading
+
+- [Your first Claude Code session: from installation check to first reply](/en/docs/relay/claude-code-quickstart)
+- [Connect Codex CLI to a relay API](/en/docs/relay/codex-relay)
+- [Switch Claude Code and Codex gateways with CC Switch](/en/docs/relay/cc-switch)

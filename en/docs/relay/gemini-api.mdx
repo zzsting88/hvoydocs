@@ -1,0 +1,56 @@
+---
+title: "Gemini API image input: test a relay with two sample labels"
+sidebarTitle: "Gemini image input"
+description: "Send a local PNG to Gemini through an OpenAI-compatible endpoint. Change one character to test image delivery and troubleshoot format or size errors."
+---
+
+Suppose your inventory app reads box IDs from photos. Asking “What’s in this picture?” once makes it hard to tell whether the model read the label or guessed from the prompt. Use two images that differ by one character.
+
+## Check the supported image format
+
+Send a text-only request from the actual server to check connectivity, credentials, and your Gemini model ID. For deployments in mainland China, also check the relay’s service regions and data handling terms. A successful test on a laptop says little about the deployment network.
+
+This example requires an [OpenAI-compatible endpoint](/en/docs/relay/openai-compatible) that explicitly accepts `image_url` with inline data. For a native Gemini `generateContent` endpoint, follow its `contents` and `parts` format instead.
+
+## Put a local image in the message
+
+Create `box.png` with just `K-042` in black on white. Don’t put the answer in the filename or prompt. This server-side Node.js example requires `openai`. Replace the example address and set the relay key in `RELAY_API_KEY` and the model ID in `GEMINI_MODEL_ID`.
+
+```js
+import OpenAI from "openai";
+import { readFile } from "node:fs/promises";
+
+const apiKey = process.env.RELAY_API_KEY;
+const model = process.env.GEMINI_MODEL_ID;
+if (!apiKey || !model) throw Error("Missing config");
+const client = new OpenAI({
+  apiKey, baseURL: "https://relay.example/v1",
+});
+const bytes = await readFile("box.png");
+const url = "data:image/png;base64," + bytes.toString("base64");
+const result = await client.chat.completions.create({
+  model,
+  messages: [{
+    role: "user",
+    content: [
+      { type: "text", text: "Box ID only. If unclear: unknown." },
+      { type: "image_url", image_url: { url } },
+    ],
+  }],
+});
+console.log(result.choices[0]?.message.content);
+```
+
+## Change the picture, not the question
+
+Replace `box.png` with an image reading `K-047` and rerun. The answer should change and retain the leading zero both times. Then cover the last digit to check whether the model returns “unknown.”
+
+- **Same old ID twice:** Verify that the app read the new file and didn’t cache the answer by prompt alone.
+- **Text works, images fail:** Check model support, confirm the file is actually a PNG, and verify that the route accepts data URLs.
+- **413:** Check the encoded request size and try cropping to just the label. Keep full image strings out of debug logs.
+
+## Related reading
+
+- [Image generation API: create and retrieve a mobile cover](/en/docs/relay/image-api)
+- [How to read an API relay's model catalog](/en/docs/relay/model-catalog)
+- [OpenAI-compatible APIs: switch relays in an existing app](/en/docs/relay/openai-compatible)

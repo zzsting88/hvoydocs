@@ -1,0 +1,48 @@
+---
+title: "Keep your progress when Claude Code runs low on context"
+sidebarTitle: "Context and compaction"
+description: "Inspect usage with /context, preserve decisions with /compact, and compare Claude Code's estimate with gateway limits when a prompt is too long."
+---
+
+Even a message as short as “Continue?” can trigger `prompt is too long`. The request may include previous turns, project instructions, tool definitions, and logs just read. The context window limits what the model can process in this turn, not the character count of your last message.
+
+## Find what's taking up space
+
+Run `/context` in the session to inspect the model, estimated window, and usage breakdown. Compare the readings before and after a log read to see where the growth comes from.
+
+If a fresh session starts nearly full, review the project instructions and tool definitions loaded at startup. If usage jumps after reading a log, request only the failing test and the lines around the first exception next time. Leave room for the reply and the next tool result.
+
+## Compact an ongoing task
+
+Write down the constraints and verified findings you can't afford to lose. Then use `/compact` to tell Claude Code what to prioritize in the summary:
+
+```text
+/compact Keep the import failure reproduction steps, causes ruled out, edited files, and pending tests. Omit repeated build logs.
+```
+
+After compaction, ask Claude Code to restate the next step and what must stay unchanged. Check this against the files and test results before allowing further edits. A summary can miss details. Keep the actual diff and test records.
+
+## Hand off to a fresh session
+
+If compaction itself fails or you're moving to unrelated work, open a new session. Here's an example of a handoff you could write yourself:
+
+```text
+Goal: Preserve original line numbers when importing a list with blank lines.
+Confirmed: The parser renumbers lines after skipping blanks.
+Open question: Does the error report renumber them too?
+Constraint: Keep the export format. Start with the parser and its tests.
+```
+
+Add only the files needed for the next step. Starting a new session doesn't undo changes already written to disk.
+
+## Why a request can fail with space left
+
+`/context` reflects what the client knows. A gateway may impose a smaller per-request limit or use a model alias the client doesn't recognize. Check the [selected model](/en/docs/relay/claude-code-models), then ask whether the administrator limits tokens or request body bytes.
+
+If your client supports `/autocompact`, you can schedule compaction earlier to suit the actual limit. Changing the timing won't increase gateway capacity. If a single attachment is too large, split or trim it first.
+
+## Related reading
+
+- [How much can prompt caching save on Claude API calls?](/en/docs/relay/claude-cost)
+- [Claude Code error 429: when to retry and how to resume work](/en/docs/relay/claude-code-429)
+- [Where to look when model API costs suddenly rise](/en/docs/relay/reduce-costs)

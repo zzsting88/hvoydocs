@@ -1,0 +1,37 @@
+---
+title: "Add a custom provider in Chatbox and Cherry Studio"
+sidebarTitle: "Chatbox & Cherry Studio"
+description: "Compare the Chatbox API host with Cherry Studio endpoint settings, decide when to include /v1, and troubleshoot empty model lists and older chats."
+---
+
+Copying a working Chatbox URL directly into Cherry Studio can leave you with an extra `/v1`. Both clients support custom providers, but the path each one appends depends on the selected protocol.
+
+Suppose your provider lists `https://relay.example/v1/chat/completions` as the full endpoint. Use the same chat model in both apps for this test. Replace the example domain with your provider’s actual host.
+
+## Chatbox: check the API host
+
+1. Open the model provider list in settings, add a custom provider, and select the OpenAI API-compatible mode.
+2. If the client appends `/chat/completions`, use `https://relay.example/v1` as the API host. If the request path has its own field, check whether that field already includes `/v1`.
+3. Enter a dedicated key in the key field and add the provider’s model ID. Save, start a new chat, and select the provider and model you just added.
+
+## Cherry Studio: check the endpoint type
+
+Add a custom provider under model services in settings. If you see separate OpenAI, Responses, and Anthropic endpoints, choose the OpenAI endpoint that uses Chat Completions for this example.
+
+If the preview shows that the app appends `/v1/chat/completions`, enter just `https://relay.example`. Supply the key, enable the provider and model, and check which model the current assistant uses. An existing assistant may retain its earlier selection.
+
+## What if only one app works?
+
+Start a blank chat in each app without attachments, knowledge bases, or web search. Send both the same message, such as “Turn ‘No weekend shipping’ into a one-sentence store notice.”
+
+- **Empty model list:** Check whether the key can list models. If the client allows manual entry, enter the exact model ID and try a chat request.
+- **Only one app returns `404`:** Compare the actual request paths. Look for an extra `/v1` or a missing provider-specific path prefix.
+- **New chats work but older chats fail:** Check the model and assistant selected in the older chat. Then check whether the model supports images, files, or tool messages in the history. You don’t need to delete the conversation to test this.
+
+If you have a full request URL but the field only says “Address,” use the [client URL and protocol guide](/en/docs/relay/client-settings) to work out which part to keep.
+
+## Related reading
+
+- [Set the API URL, protocol, and model ID in a client](/en/docs/relay/client-settings)
+- [Why is my API key invalid even though I copied it correctly?](/en/docs/relay/invalid-key)
+- [Set up your own API key in Cursor and verify the model](/en/docs/relay/cursor)

@@ -1,0 +1,37 @@
+---
+title: "Chatbox 和 Cherry Studio 接入中转站"
+sidebarTitle: "Chatbox 与 Cherry Studio"
+description: "对照 Chatbox 和 Cherry Studio 添加自定义服务商的填法，搞清地址要不要加 /v1，排查拉不到模型和旧对话报错。"
+---
+
+把在 Chatbox 里好用的 API 地址原封不动复制到 Cherry Studio，经常会多拼出一段 `/v1` 导致 `404`。两款软件都支持添加自定义服务商，差别在于所选协议会自动往末尾补哪一段路径。
+
+下面以服务商提供的完整接口 `https://relay.example/v1/chat/completions` 为例（使用时请换成你的真实域名）。
+
+## Chatbox 怎么填
+
+1. 打开设置里的模型提供方列表，添加**自定义提供商**，模式选 **OpenAI API 兼容**。
+2. 看清楚界面是否会自动补 `/chat/completions`：如果会自动补，**API 主机**就填 `https://relay.example/v1`；如果界面里单独列了“请求路径”一栏，确认那栏里是不是已经带了 `/v1`，避免重复。
+3. 填入你的 API Key，添加服务商文档里的完整模型 ID，保存后新开对话并手动选中刚配好的模型。
+
+## Cherry Studio 怎么填
+
+1. 在设置里的“模型服务”区域添加**自定义提供商**。如果界面分出了 OpenAI、Responses、Anthropic 等端点类型，这里选走 Chat Completions 的 **OpenAI 端点**。
+2. 留意地址输入框下方的预览提示：如果预览显示它会自动补 `/v1/chat/completions`，**API 地址**只填 `https://relay.example`（不带 `/v1`）。
+3. 填好 Key，启用这个服务商和目标模型，最后检查当前聊天助手实际选中的是不是刚配的新模型——已有的助手经常还停留在旧配置上。
+
+## 一边能用、另一边报错怎么查？
+
+先在两边都新开空白对话，关掉附件、知识库和联网搜索，发一句短文本测试：
+
+- **拉不到模型列表**：先看这把 Key 有没有 `GET /v1/models` 权限；如果客户端允许手动新增模型，直接把完整的模型 ID 填进去再试聊天。
+- **只有一边报 `404`**：对照两边的实际请求路径，十有八九是多了一层 `/v1`，或者漏掉了服务商自带的路径前缀。
+- **新对话正常，旧对话报错**：核对旧对话绑定的助手和模型有没有切过来，再看历史消息里是不是带着新线路不支持的图片、文件或工具记录，先别急着删历史。
+
+如果你拿到的是带自定义前缀的完整 URL，可以参考[客户端地址反推方法](/cn/docs/relay/client-settings)。
+
+## 相关阅读
+
+- [客户端的 API 地址、协议和模型 ID 怎么填？](/cn/docs/relay/client-settings)
+- [API 错误码、Key 无效与服务故障排查](/cn/docs/relay/error-codes)
+- [在 Cursor 中配置自带 API Key 并验证模型](/cn/docs/relay/cursor)

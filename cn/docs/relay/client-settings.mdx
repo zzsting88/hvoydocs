@@ -1,0 +1,54 @@
+---
+title: "客户端的 API 地址、协议和模型 ID 怎么填？"
+sidebarTitle: "客户端设置"
+description: "从完整请求地址反推 Base URL 和路径前缀，选对协议和模型 ID，搞清密钥栏要不要加 Bearer。"
+---
+
+中转站文档一般会给一条完整的接口网址，而不同客户端的输入框五花八门——有的叫“API 主机”，有的叫“Base URL”，有的把域名和路径拆成两栏。填之前先弄清**客户端会自动往后面拼哪一段**，就能避开 90% 的 `404` 报错。
+
+提醒一句：Hvoy 是检测和榜单平台，榜单页面的网址不能拿去当 API 地址。
+
+## 一、从完整网址反推该填哪一段
+
+假设服务商文档里的完整接口是 `https://api.example/team/v1/chat/completions`（其中 `/team` 是服务商要求的路径前缀）：
+
+| 客户端字段要求 | 客户端会自动追加 | 你应该填写的内容 |
+| --- | --- | --- |
+| 完整请求 URL | 不追加 | `https://api.example/team/v1/chat/completions` |
+| Base URL | `/chat/completions` | `https://api.example/team/v1` |
+| 服务地址 / 主机 | `/v1/chat/completions` | `https://api.example/team` |
+| 主机和路径分开 | 两者拼接 | 主机填 `https://api.example`，路径填 `/team/v1/chat/completions` |
+
+光看输入框名字不一定准，优先看界面下方有没有“实际请求地址预览”或字段提示。如果主机栏不允许带路径、又没地方填 `/team`，先问服务商有没有不带前缀的入口。
+
+## 二、协议和模型 ID 要成对核对
+
+- **选对协议**：看站点文档的示例路径。`/chat/completions`、`/responses` 和 `/messages` 是三套不同的协议格式，哪怕挂在同一个域名下，也不能只改网址不改协议。
+- **复制完整模型 ID**：从该接口对应的模型目录里复制完整 ID，保留所有前缀和版本后缀。客户端里给你自己看的“显示别名”可以随便起，但发给接口的模型 ID 必须一字不差。
+
+## 三、密钥栏要不要手写 `Bearer`？
+
+- 客户端如果专门提供了“API Key”输入框，通常会自动拼装请求头，**只填 Key 本身**就行。
+- 如果需要手写 HTTP 请求头，按站点文档区分 `Authorization: Bearer ...` 和 `x-api-key: ...`，不要两种叠在一起写。例如：
+
+```text
+Authorization: Bearer $RELAY_API_KEY
+```
+
+上面的 `$RELAY_API_KEY` 是环境变量占位符，只有支持变量替换的工具才会读取它；普通输入框会把这串字原样发出去，请把真实 Key 放进客户端自带的凭据存储里。
+
+## 四、保存后先用纯文本测通
+
+新开一段空白对话，手动选中刚配的模型，**先别传图、别开联网和工具**，发一句简短纯文本：
+
+- 报 `401`：检查 Key 是否属于当前站点、鉴权格式对不对。
+- 报 `404`：检查实际发出的路径有没有多出一层 `/v1`，或者模型 ID 拼错。
+- 纯文本跑通后，再逐项打开流式输出、识图或工具调用，哪步报错就定位哪一项。
+
+如果你用桌面聊天软件，可以直接对照 [Chatbox 与 Cherry Studio 接入指南](/cn/docs/relay/chatbox-cherry-studio)。
+
+## 相关阅读
+
+- [Chatbox 和 Cherry Studio 接入中转站](/cn/docs/relay/chatbox-cherry-studio)
+- [中转站 API 端点速查：从模型目录到第一次请求](/cn/docs/relay/api-endpoints)
+- [API 错误码、Key 无效与服务故障排查](/cn/docs/relay/error-codes)

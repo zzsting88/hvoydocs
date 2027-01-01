@@ -1,0 +1,87 @@
+---
+title: "Codex CLI 接入中转 API 与网络排查"
+sidebarTitle: "Codex 接入与排错"
+description: "在 config.toml 里给 Codex CLI 配中转 Responses 接口、环境变量传 Key、只读验收，以及排查连接超时和输出断流。"
+---
+
+同一把 API Key 在聊天软件里好好的，填进 Codex CLI 却报错，多半是协议没对上。下面的配置走 **Responses API**；如果中转站只提供 Chat Completions，要先确认站点是否支持 Responses 和工具调用（也可以看[免费 Token 使用教程](/cn/docs/hvoyai/tokenUsage)里的 CCSwitch 本地路由映射方案）。
+
+## 一、修改 `~/.codex/config.toml`
+
+动手前先备份原配置文件。如果文件里已经有 `model` 或 `model_provider`，直接改原值，**不要在文件末尾重复写**——这两项是顶层字段，必须放在第一个 `[...]` 表头之前：
+
+```toml
+model = "your-model-id"
+model_provider = "work_api"
+
+[model_providers.work_api]
+name = "Work API"
+base_url = "https://relay.example/v1"
+wire_api = "responses"
+env_key = "CODEX_WORK_KEY"
+```
+
+核对这几个地方：
+
+- `your-model-id` 换成站点给这把 Key 开放的完整模型 ID。
+- `work_api` 是本地标识，顶层 `model_provider` 和表头 `[model_providers.work_api]` 必须一致；如果已有同名段落，另起名字并同步修改两处。
+- 如果站点完整接口是 `https://relay.example/v1/responses`，`base_url` 写到 `/v1` 即可，把示例域名换成实际地址。
+
+## 二、用环境变量传入 Key
+
+`env_key` 里填的是**环境变量名**，不是 Key 本身。先用本机凭据工具或终端把 Key 注入 `CODEX_WORK_KEY`。在要启动 Codex 的终端里验证子进程能否读到非空值（不会打印明文）：
+
+```sh
+# macOS / Linux
+sh -c 'test -n "$CODEX_WORK_KEY" && printf "set\n"'
+```
+
+```powershell
+# PowerShell
+Test-Path Env:CODEX_WORK_KEY
+```
+
+没有输出或返回 `False`，检查变量有没有 `export`，尤其注意从编辑器内置终端或远程主机启动时是不是继承了环境变量。
+
+## 三、做一次只读验收
+
+在不含项目代码的临时目录新建一个 `note.txt`，随便写一句话。从同一终端运行 `codex`，新开对话发送：
+
+```text
+只读 note.txt，复述第一行。不要改文件。
+```
+
+确认三件事：Codex 触发了文件读取、复述内容准确、中转站后台日志里有对应模型的成功记录。
+
+- **能聊天但读不到文件**：先看终端权限提示，再查站点是否支持工具调用。
+- **路径里出现 `/responses/responses`**：把 `base_url` 多写的 `/responses` 去掉。
+- **报错仍指向旧账号或旧模型**：检查启动参数和当前生效配置，修改配置后彻底关闭并重开终端再试。需要回退时，退出 Codex 还原备份文件即可。
+
+## 四、排查连接超时与中途断流
+
+网页能打开中转站官网，但远程开发机或终端里的 Codex 一直超时，往往是**实际运行终端的网络/代理**出了问题（Hvoy 榜单测的是探测节点网络，不代表你本机或远程机的连通性）。
+
+### 1. 在实际运行 `codex` 的终端测 HTTPS
+
+把示例地址换成你配置里的 `base_url`，发一条不带 Key 的 `HEAD` 请求（macOS / Linux）：
+
+```sh
+curl -q -sSI \
+  --connect-timeout 5 --max-time 15 \
+  https://relay.example/v1 | grep '^HTTP/'
+```
+
+- **`Could not resolve host`**：核对域名拼写，检查当前环境的 DNS。
+- **连接超时**：检查终端有没有配代理（`HTTPS_PROXY`），以及防火墙或公司策略是否放行该主机。
+- **证书校验失败**：核对系统时间和受信任根证书，不要为了省事关闭证书校验发 Key。
+- **返回 `401` / `404` / `405`**：说明网络已经打通、服务器有应答，只是这个路径不接受 `HEAD` 探测。
+
+### 2. 分清“等不到首字”和“说到一半断了”
+
+在 Codex 新开空白对话，先让它只回一个词；通了之后再让它分段写一段长文本（不读仓库）。如果短回复没问题、长回复总在差不多时长处中断，记下开始时间、首字时间和断开时间，联系网络管理员或服务商查代理空闲超时和流式日志。断线前如果执行过命令，先看工作区改动和后台进程再决定要不要重试，别重复执行。
+
+## 相关阅读
+
+- [用 CC Switch 管理切换 Claude Code 和 Codex 配置](/cn/docs/relay/cc-switch)
+- [API 包月和按量付费怎么选？](/cn/docs/relay/subscriptions)
+- [API 错误码、Key 无效与服务故障排查](/cn/docs/relay/error-codes)

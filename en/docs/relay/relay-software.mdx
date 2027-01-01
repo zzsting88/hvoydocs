@@ -1,0 +1,29 @@
+---
+title: "What do New API, Sub2API, and CLI Proxy API do?"
+sidebarTitle: "Relay panels and adapters"
+description: "Distinguish channel management, subscription adapters, and CLI access, and decide whether similar-looking sites are interchangeable."
+---
+
+Two dashboards look identical, down to the button for creating a token. A model works on one site but returns a permission error on the other. The operators may use the same software with different upstreams and group permissions.
+
+## What does each name tell you?
+
+**New API** is often used to manage channels, groups, keys, and billing. The operator’s configuration determines the models, credits, and multipliers you see.
+
+**Sub2API** and similar tools often adapt subscription access. Even if your client sees an API, the original product’s usage limits and terms may still apply.
+
+**CLI Proxy API** and similar tools can expose command-line client access through an interface other programs can call. A text reply doesn’t establish that tool calls, streaming events, and files survive the translation.
+
+Roles can overlap and vary by version and deployment. A project name doesn’t prove model provenance or resale rights. Even a public repository can’t tell you which code a particular site runs.
+
+## What should you recheck before switching?
+
+Verify the new site’s domain and operator. Don’t enter the old site’s key. Select a group with a test key issued by the new site, run a small task with a known answer, and check the recorded model and debit.
+
+If you want to use the second site as a backup, test the switch with the primary unavailable. Sites sharing an upstream can fail together despite having separate dashboards.
+
+## Related reading
+
+- [How to choose an API relay for the work you actually do](/en/docs/relay/choose)
+- [Does an “official upstream” mean API access or a subscription?](/en/docs/relay/upstream)
+- [What’s the difference between an LLM gateway and an API relay?](/en/docs/relay/gateway-vs-relay)

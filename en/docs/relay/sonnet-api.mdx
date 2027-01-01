@@ -1,0 +1,51 @@
+---
+title: "Claude Sonnet API: verify a code fix with regression tests"
+sidebarTitle: "Sonnet code fixes"
+description: "Use a Python bug that drops leading zeros from stop IDs to test a Sonnet API patch. Limit the change and run local assertions before switching versions."
+---
+
+A transit import turns stop `007` into `7`, merging two distinct stops. To check whether Claude Sonnet can fix the bug, start with a test that fails on the old code.
+
+## Reduce the bug to one function
+
+This simplified importer converts strings to integers and back. It loses leading zeros and fails on IDs containing letters.
+
+```python
+def stop_ids(rows):
+    return list(dict.fromkeys(str(int(x)) for x in rows))
+```
+
+Look up the Sonnet entry you want to test on the relay. If the catalog says “Claude Sonnet 5.5,” use the ID that entry actually accepts in `model`. If you use Claude Code, also note the selected alias and check what it resolves to after a client upgrade.
+
+## Ask for a narrowly scoped change
+
+On a relay that supports the [Messages API](/en/docs/relay/claude-api), send the function and these instructions together in one `user` message. There’s no need to upload the repository or grant permission to edit files.
+
+```text
+rows is a list of strings. IDs are case-sensitive text.
+Trim surrounding whitespace. Skip empty entries.
+Keep only the first occurrence of each ID, in input order.
+Return only the revised stop_ids function.
+Do not add dependencies.
+```
+
+Check that the reply is complete, then review the code. Watch for `sorted` or a direct conversion such as `list(set(...))`. All the IDs could be present but in the wrong order.
+
+## Test with inputs the model hasn’t seen
+
+Put these assertions below the function. Reproduce the failure with the original code first. Then substitute the reviewed patch in an isolated test environment and rerun from the beginning.
+
+```python
+assert stop_ids(["007", "7"]) == ["007", "7"]
+assert stop_ids([" B ", "A", "B"]) == ["B", "A"]
+assert stop_ids(["", "  ", "0"]) == ["0"]
+assert stop_ids(["a", "A"]) == ["a", "A"]
+```
+
+The second assertion catches deduplication before trimming. The third catches code that discards `0` as empty. If only your editor gives worse results after a version change, try the same input directly through the API. Compare the editor’s extra context and the model name in the outgoing request before rolling back.
+
+## Related reading
+
+- [Claude Opus API: review a database migration and rollback plan](/en/docs/relay/opus-api)
+- [How Claude Code selects models: aliases, defaults, and overrides](/en/docs/relay/claude-code-models)
+- [Choosing between DeepSeek Harness, Claude Code, and Codex CLI](/en/docs/relay/compare-cli)

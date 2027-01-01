@@ -1,0 +1,43 @@
+---
+title: "How to budget an API key for a background job"
+sidebarTitle: "Key budgets"
+description: "Set nightly and project spending limits for a batch job, test what happens at the cap and check whether shared plan usage counts toward it."
+---
+
+An overnight script gets stuck on a corrupt file and keeps calling the model. If the script shares an API key with live support, revoking that key in the morning will take support offline too.
+
+Give the job a separate key. Record its owner, purpose and retirement date. Store the secret in a server-side secret manager and log only its alias.
+
+## Work back from a typical night
+
+Suppose the job processes 240 files a night and a trial suggests a cost of CNY 0.03 per file. That's about CNY 7.20 a night. For a hypothetical eight-night project with a CNY 68 ceiling, you could allocate:
+
+```text
+Nightly budget: CNY 8.50
+Project cap: CNY 68
+Nightly margin: 8.50 − 7.20 = CNY 1.30
+```
+
+The margin covers longer files and occasional retries. Limit attempts per file as well. Move persistent failures to a review queue so one file can't consume the whole margin.
+
+## Check what the relay actually limits
+
+Look up the following controls before setting the budget. If the relay lacks one, limit dispatches in your own queue and reserve funds for requests already in flight.
+
+- Does hitting the budget trigger an alert or block new requests? When do pending requests settle?
+- Which time zone determines the daily reset? A job that crosses midnight might draw on two days of funds. Does the project cap also reset?
+- Does the cap cover only balance deductions or shared plan usage too? Can you restrict the key to the required model and have it expire when the project ends?
+
+A requests-per-minute limit controls pace. A script can stay under that limit every minute and still spend all night.
+
+## Test the stop condition
+
+Use a low temporary cap and nonsensitive samples in a test environment. Check the alerts, charges and outcome of the next request as you reach the cap. Have the job recognize the relay's budget error, pause the queue and notify the owner rather than automatically switching keys.
+
+If unrelated usage suggests a leak, revoke the old key immediately, review activity during the affected period and issue a replacement to trusted services. Lowering the budget is no substitute for revocation.
+
+## Related reading
+
+- [Your first Hvoy relay check: do you need an account, and can it cost money?](/en/docs/relay/first-test)
+- [Where to look when model API costs suddenly rise](/en/docs/relay/reduce-costs)
+- [Why is my API key invalid even though I copied it correctly?](/en/docs/relay/invalid-key)

@@ -1,0 +1,27 @@
+---
+title: "Why do requests fail on a route with high availability?"
+sidebarTitle: "Availability and success rates"
+description: "Check which 2xx, 429, and 5xx results count and distinguish probe availability from completed tasks."
+---
+
+Imagine a monitor gets 99 expected replies from 100 short requests. In the same period, 3 of your 10 long summaries cut off. Both records can be accurate: the workloads and definitions of success differ.
+
+## Check the denominator
+
+[Hvoy availability](/en/docs/hvoyai/rank) measures successful automated probes. A site may report success based on customer traffic instead. Does it count rate limits (429), server errors (5xx), and timeouts with no response? If a request succeeds after two retries, is that one success or three attempts?
+
+For example, take 100 attempts with 90 responses in the 2xx range, eight 429s, and two 5xx errors. Counting all attempts gives 90%. Excluding rate limits gives 90 out of 92, or about 97.8%. Match the denominators before comparing percentages.
+
+## Pick a measure that fits the work
+
+- **Chat:** Time the first readable text. A fast start can still lead to a long wait between chunks.
+- **Batch jobs:** Count complete, parseable outputs before the deadline. Track streams missing a final event separately.
+- **Coding assistants:** One task can take several tool calls. Note which step failed and how long the user waited, including retries.
+
+A short window shows recent changes. A longer one helps reveal recurring failures. Check sample sizes too: a dash for missing data doesn’t mean zero failures. For a live incident, see [API errors and broken streams](/en/docs/relay/error-codes).
+
+## Related reading
+
+- [Is the connection slow, or is the model slow to respond?](/en/docs/relay/latency)
+- [Why is the model API timing out when the status page looks normal?](/en/docs/relay/status)
+- [How to read Hvoy’s leaderboard: coverage, quotes, and test times](/en/docs/relay/read-rankings)

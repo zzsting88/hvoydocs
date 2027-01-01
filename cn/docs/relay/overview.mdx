@@ -1,0 +1,85 @@
+---
+title: "中转站知识"
+sidebarTitle: "全部文章"
+description: "按主题查找 API 中转站的基础概念、选站比价、密钥安全、工具接入、接口开发和常见排错教程。"
+mode: wide
+---
+
+刚接触 API 中转站？建议先看[认识 API 中转站](/cn/docs/relay/basics)，再了解[怎么选站](/cn/docs/relay/choose)和[倍率怎么换算单价](/cn/docs/relay/billing-multiplier)。拿到 Key 之后，按[第一次检测](/cn/docs/relay/first-test)确认接口可用，再配到自己的客户端或项目里。
+
+如果已经确定要接哪款工具，可以直接跳到 [Claude Code 接入](/cn/docs/relay/claude-code-relay)、[Codex CLI 接入](/cn/docs/relay/codex-relay)或 [Chatbox 与 Cherry Studio](/cn/docs/relay/chatbox-cherry-studio)；调用报错时先翻[错误码与故障排查](/cn/docs/relay/error-codes)。
+
+<Accordion title="基础概念">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/basics" title="认识 API 中转站"><span>什么是 AI API 中转站？和官方 API 有什么区别？</span><small>讲清官方 API、中转站、聚合平台和“Token 站”的区别，弄明白请求发给谁、钱付给谁、出问题找谁。</small></a>
+    <a href="/cn/docs/relay/upstream" title="官方 API 与订阅上游"><span>中转站说的“官方上游”，是 API 还是订阅额度？</span><small>分清你在中转站的付费方式和站点上游的来源，问清楚配额、并发、切线路和数据规则。</small></a>
+    <a href="/cn/docs/relay/relay-software" title="面板与接入工具"><span>New API、Sub2API、CLI Proxy API 分别做什么？</span><small>分清中转面板、订阅适配和命令行代理各自的职责，搞懂为什么两个界面一样的站点不能直接互替。</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="选站、榜单与计费">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/choose" title="怎么选中转站"><span>API 中转站怎么选？防坑与实测方法</span><small>从 Hvoy 榜单挑候选分组、看懂模型目录、识别低价风险，再用同一任务实测对比效果、速度和扣费。</small></a>
+    <a href="/cn/docs/relay/read-rankings" title="看懂榜单数据"><span>怎样读 Hvoy 榜单：监测数、报价和检测时间</span><small>分清监测数、展示数和有报价站点的区别，看懂探测时间、报价时间、广告位和人工评测。</small></a>
+    <a href="/cn/docs/relay/billing-multiplier" title="计费倍率"><span>中转站倍率怎么换算成实际单价？</span><small>从基准价、模型倍率、分组倍率到充值汇率，算清真实调用单价，看懂为什么同样标 0.1 倍花钱却差好几倍。</small></a>
+    <a href="/cn/docs/relay/subscriptions" title="订阅与按量"><span>API 包月和按量付费怎么选？</span><small>分清网页会员、编程订阅和 API 套餐，避开“等值额度”误区，按每日实际用量算清包月到底划不划算。</small></a>
+    <a href="/cn/docs/relay/billing-details" title="账单明细复算"><span>API 账单对不上，怎么逐条复算？</span><small>按请求 ID 核对单条调用的用量和扣款，分清缓存读取的统计口径，排查长上下文阶梯价、重试和舍入差额。</small></a>
+    <a href="/cn/docs/relay/reduce-costs" title="排查暴涨与降本"><span>API 费用突然暴涨？排查思路与降本方法</span><small>排查 API 账单突然上涨的三大原因，算清提示词缓存何时回本，识别低报价背后的重试隐性成本。</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="密钥、安全与检测">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/faq" title="中转站入门问答"><span>第一次用 API 中转站：地址、Key 和余额去哪找？</span><small>新手入门四问：选好站点后去哪配客户端、必填三项是什么、网页会员能不能通用、扣费出错找谁。</small></a>
+    <a href="/cn/docs/relay/key-safety" title="密钥安全与隐私"><span>API Key 安全指南：域名核对、防泄露与数据留存</span><small>识别仿冒与迁站域名、按使用场景安全保管 API Key、泄露后快速止损，以及搞清数据留存和删除范围。</small></a>
+    <a href="/cn/docs/relay/key-budgets" title="密钥预算与团队管理"><span>怎么给 API Key 设预算，防止脚本和团队用超？</span><small>按任务和工具拆分独立 API Key，倒推合理的预算上限，核对限额熔断机制，防止后台脚本或自动审查把余额刷空。</small></a>
+    <a href="/cn/docs/relay/first-test" title="第一次检测"><span>第一次用 Hvoy 检测中转站：要登录吗，会扣费吗？</span><small>免登录即可在 Hvoy 首页测中转站：准备测试 Key、区分连通性与综合检测、读懂结果并核对扣费。</small></a>
+    <a href="/cn/docs/relay/authenticity" title="模型真伪与掺水率"><span>怀疑中转站换模型或掺水，怎么核对？</span><small>结合 Hvoy 检测、长文检索和工具调用做交叉核验，分清是真的被换模型，还是客户端截断或协议转换出了问题。</small></a>
+    <a href="/cn/docs/relay/latency" title="在线率与延迟实测"><span>在线率、延迟与首字时间怎么测才准？</span><small>搞懂榜单在线率高但你依然报错的原因，用 curl 分段测 DNS/TCP/TLS 和首字节，分清慢在网络还是慢在生成。</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="客户端与编程工具">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/client-settings" title="客户端设置"><span>客户端的 API 地址、协议和模型 ID 怎么填？</span><small>从完整请求地址反推 Base URL 和路径前缀，选对协议和模型 ID，搞清密钥栏要不要加 Bearer。</small></a>
+    <a href="/cn/docs/relay/chatbox-cherry-studio" title="Chatbox 与 Cherry Studio"><span>Chatbox 和 Cherry Studio 接入中转站</span><small>对照 Chatbox 和 Cherry Studio 添加自定义服务商的填法，搞清地址要不要加 /v1，排查拉不到模型和旧对话报错。</small></a>
+    <a href="/cn/docs/relay/cursor" title="Cursor 自带密钥"><span>在 Cursor 中配置自带 API Key 并验证模型</span><small>在 Cursor 中配置 OpenAI 兼容地址和模型 ID，分别验证聊天、引用文件和 Agent，排查验证通过却没走中转的原因。</small></a>
+    <a href="/cn/docs/relay/codex-relay" title="Codex 接入与排错"><span>Codex CLI 接入中转 API 与网络排查</span><small>在 config.toml 里给 Codex CLI 配中转 Responses 接口、环境变量传 Key、只读验收，以及排查连接超时和输出断流。</small></a>
+    <a href="/cn/docs/relay/cc-switch" title="CC Switch 与多工具切换"><span>用 CC Switch 管理切换 Claude Code 和 Codex 配置</span><small>用 CC Switch 分别管理 Claude Code 和 Codex 的中转配置，区分直连与本地路由，核对生效结果并安全回退。</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="Claude Code">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/claude-code-install" title="安装与首次测试"><span>Claude Code 安装与首次测试</span><small>按运行位置选择本机、编辑器或远程安装方式，检查命令路径，并用临时环境变量安全发通第一条测试消息。</small></a>
+    <a href="/cn/docs/relay/claude-code-relay" title="中转接入"><span>Claude Code 接入中转 API：地址、认证与验收</span><small>从 Messages 路径反推 ANTHROPIC_BASE_URL，选对认证环境变量，并用只读文件任务验收工具调用和扣费。</small></a>
+    <a href="/cn/docs/relay/claude-code-models" title="模型切换与上下文"><span>Claude Code 模型切换、Opus 试用与上下文管理</span><small>理清 --model、/model 和环境变量的优先级，按需单独试用 Opus，并用 /context 和 /compact 防止上下文超限。</small></a>
+    <a href="/cn/docs/relay/claude-code-api-error" title="报错与网络排查"><span>Claude Code 报错排查：401/403、429、断流与升级异常</span><small>按 HTTP 状态码快速定位 Claude Code 的 API Error、401/403 鉴权冲突、429 限流、网络断流和升级后异常。</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="API 开发与调用">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/api-endpoints" title="API 端点速查"><span>中转站 API 端点速查：从查模型到第一次调用</span><small>一张表分清 Models、Chat Completions、Responses、Messages 和 Images 接口的用途与路径，附拉取模型列表代码和首次排错。</small></a>
+    <a href="/cn/docs/relay/openai-compatible" title="OpenAI 兼容与流式"><span>OpenAI 兼容接口接入与流式回复处理</span><small>给现有应用切换 OpenAI 兼容中转站，核对 Base URL 拼接，用 SDK 或 fetch 正确读取普通回复与 SSE 流式回复。</small></a>
+    <a href="/cn/docs/relay/claude-api" title="Claude API 与工具验证"><span>Claude Messages API 接入与服务端工具验证</span><small>用 Anthropic SDK 接入中转站 /v1/messages，核对 stop_reason、内容块与单笔扣费，并验证联网搜索和代码执行是否真正运行。</small></a>
+    <a href="/cn/docs/relay/gemini-api" title="多模态识图接入"><span>多模态识图 API 接入（以 Gemini 兼容接口为例）</span><small>通过 OpenAI 兼容接口给 Gemini 等多模态模型传本地 Base64 图片，用两张对照图验证识图链路并排查 413 报错。</small></a>
+    <a href="/cn/docs/relay/image-api" title="生图与取图"><span>图像生成 API 接入：文生图、改图与结果保存</span><small>区分文生图和参考图编辑接口，用 OpenAI SDK 调用 Images API，并正确处理 url、b64_json 和异步任务返回值。</small></a>
+  </div>
+</Accordion>
+
+<Accordion title="排错、充值与运营">
+  <div className="help-home-list relay-topic">
+    <a href="/cn/docs/relay/error-codes" title="错误码与故障排查"><span>API 错误码、Key 无效与服务故障排查</span><small>速查 400/401/402/403/404/429/5xx 与流式中断，排查 Key 复制无误却报错、状态页正常但超时以及模型下架迁移。</small></a>
+    <a href="/cn/docs/relay/alipay" title="充值与支付核对"><span>充值与支付防坑：支付宝、加密货币与返佣活动</span><small>核对支付宝和加密货币充值订单、处理扣款未到账、防范假客服和二次转账骗局，以及看懂邀请返佣和首充赠送规则。</small></a>
+    <a href="/cn/docs/relay/refunds" title="退款与扣费争议"><span>扣费异常与退款申诉：怎么留存和提交凭证？</span><small>区分重复付款、重复扣调用费、未用余额和自动续费四类争议，整理有效凭证模板并跟进退款到账。</small></a>
+    <a href="/cn/docs/relay/gateway-vs-relay" title="网关、路由与企业选型"><span>LLM 网关、智能路由、故障转移与企业选型</span><small>分清自建网关、托管网关和第三方中转，理清智能路由和故障转移的安全边界，以及企业采购需核对的合规、对账和 SLA 要点。</small></a>
+    <a href="/cn/docs/relay/build-relay" title="自建与转售运维"><span>自建中转站与 API 转售注意事项</span><small>从零搭建内部 API 中转的接入与分组验收步骤，以及对外转售模型 API 时必须核对的授权、算账与对账要点。</small></a>
+  </div>
+</Accordion>
+
+## 相关阅读
+
+- [什么是 AI API 中转站？和官方 API 有什么区别？](/cn/docs/relay/basics)
+- [API 中转站怎么选？防坑与实测方法](/cn/docs/relay/choose)
+- [第一次用 Hvoy 检测中转站：要登录吗，会扣费吗？](/cn/docs/relay/first-test)

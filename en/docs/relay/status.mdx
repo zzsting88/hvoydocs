@@ -1,0 +1,44 @@
+---
+title: "Why is the model API timing out when the status page looks normal?"
+sidebarTitle: "Status page checks"
+description: "Check incident scope and update times, isolate API timeouts with controlled requests, and verify recovery from the environment that failed."
+---
+
+Product search at a store starts timing out, but a colleague at headquarters can still sign in to the provider’s console. That only confirms access to the console at that moment. Search may also need an embedding model to turn keywords into vectors. Check that step separately.
+
+## Find out what the page measures
+
+Open the actual provider’s status page. Compare the incident window, time zone, and last update with your failure. Expand any incident reports to check the affected regions, models, and endpoints. “Investigating” and “monitoring recovery” mean different things. Even during recovery, test your own requests.
+
+Check how the provider determines status. A reachability probe may never run inference. Statistics from recent traffic may include few or no samples from your region. Missing data doesn’t establish that a service is healthy.
+
+## Run controlled requests from the affected environment
+
+Reproduce the failure with a search term that contains no customer information. Note which step times out. If search includes a model call and a local lookup, time them separately to decide where to investigate.
+
+1. Send a minimal request from the affected environment using the same project and model. If it works, restore the original input length and batch size one at a time.
+2. Repeat the same test from another approved environment. If only the store fails, check its network, proxy settings, and DNS resolution first.
+3. If both fail, check project permissions, balance, and rate limit messages. Compare provider notices with any relevant Hvoy tests from the same period, noting differences in test conditions.
+
+These comparisons narrow the search. One successful or failed test can’t establish which party is responsible.
+
+## Report the issue and verify recovery
+
+Send the provider a short incident record:
+
+```text
+Time and time zone:
+Affected region, model, and endpoint:
+Failure stage and error message:
+Request ID, if available:
+Control test results:
+Related incident notice:
+```
+
+Remove keys, authorization headers, and customer input. Once the provider marks the incident resolved, run a full search from the store and check that the results are usable. Resume queued work in batches and watch for new timeouts.
+
+## Related reading
+
+- [Is the connection slow, or is the model slow to respond?](/en/docs/relay/latency)
+- [Why do requests fail on a route with high availability?](/en/docs/relay/reliability)
+- [Model API failover: when is a retry safe?](/en/docs/relay/failover)
